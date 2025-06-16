@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Short1
   m_EditorClassIdentifier: 
   type: 2
-  prefab: {fileID: 4349354540560748716, guid: 349fed3cf3512f0478d3f50c22920c3f, type: 3}
-  leftPosOffset: {x: 0, y: 0, z: 0}
-  leftRotOffset: {x: 0, y: 0, z: 0}
+  prefab: {fileID: 8983123658765035477, guid: ccda8b419ee8d634fbd263d688859eb3, type: 3}
+  leftPosOffset: {x: 0, y: -0.03, z: 0.09}
+  leftRotOffset: {x: 0, y: 0, z: 90}
   leftScale: {x: 1, y: 1, z: 1}
-  rightPosOffset: {x: 0, y: 0, z: 0}
-  rightRotOffset: {x: 0, y: 0, z: 0}
+  rightPosOffset: {x: 0, y: -0.02, z: 0.07}
+  rightRotOffset: {x: 180, y: 180, z: 90}
   rightScale: {x: 1, y: 1, z: 1}
