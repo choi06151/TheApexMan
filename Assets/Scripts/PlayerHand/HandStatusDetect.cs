@@ -118,7 +118,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _rightDetectedGesture = HandGesture.Fist;
         }
-
+        //rightHand.GetFingerIsPinching(OVRHand.HandFinger.Ring)
 
         if (_leftDetectedGesture != _leftCurrentGesture)
         {

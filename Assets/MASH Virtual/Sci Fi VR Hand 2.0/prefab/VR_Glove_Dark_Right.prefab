@@ -918,8 +918,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2022204482666593739}
-  - component: {fileID: 2022204482659390063}
-  - component: {fileID: 2022204482362467054}
   m_Layer: 0
   m_Name: VR_Glove_Dark_Right
   m_TagString: Untagged
@@ -944,38 +942,3 @@ Transform:
   - {fileID: 2022204482666593737}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &2022204482659390063
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022204482666684907}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: dedf655482a677a40877cc2c71431991, type: 3}
-  m_Controller: {fileID: 9100000, guid: 75e99f5203239334381f16595c3dae7c, type: 2}
-  m_CullingMode: 1
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2022204482362467054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022204482666684907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e80f7fc27152ab54bb7fe31b57208ebf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  L_Hand: {fileID: 0}
-  R_Hand: {fileID: 0}
