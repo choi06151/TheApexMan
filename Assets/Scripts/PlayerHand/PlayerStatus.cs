@@ -147,6 +147,6 @@ public class PlayerStatus : MonoBehaviour
         EquipNewWeapon(true, WeaponType.ThrowObject, ArmoryScript.instance.throwObjects[0]);
         EquipNewWeapon(false, WeaponType.ShortSword, ArmoryScript.instance.shortSwords[0]);
         EquipNewWeapon(false, WeaponType.ThrowObject, ArmoryScript.instance.throwObjects[0]);
-        EquipNewWeapon(true, WeaponType.LongSword, ArmoryScript.instance.longSwords[0]);
+        EquipNewWeapon(false, WeaponType.LongSword, ArmoryScript.instance.longSwords[0]);
     }
 }

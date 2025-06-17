@@ -14,11 +14,7 @@ public class DissolveController : MonoBehaviour
     void Start()
     {
         
-        if (dissolveMat == null)
-        {
-            var ren = GetComponent<Renderer>();
-            if (ren != null) dissolveMat = ren.material;   // 인스턴스 복제
-        }
+        
 
 
      
@@ -41,9 +37,16 @@ public class DissolveController : MonoBehaviour
 
     public void OnEffect(float wantDelay)
     {
-        if (dissolveMat == null) return;
+        
+        if (dissolveMat == null)
+        {
+            var ren = GetComponent<Renderer>();
+            if (ren != null) dissolveMat = ren.material;   // 인스턴스 복제
+        }
+        
         StopAllCoroutines();
         _duration = wantDelay;
+        
         StartCoroutine(AnimateDissolve(1f, 0f,false));   // from 1 to 0
     }
 

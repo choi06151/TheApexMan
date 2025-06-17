@@ -38,12 +38,14 @@ public class HandStatusDetectScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        PlayerStatus.instance.Testsetting();
     }
 
     // Update is called once per frame
     void Update()
     { 
+        
+        
         
         
         if (0.5> leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Index)) //접어진다면
@@ -54,6 +56,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _leftIndex = false;
         }
+        
         if (0.3 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle)) //접어진다면
         {
             _leftMiddle = true;
@@ -62,6 +65,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _leftMiddle = false;
         }
+        
         if (0.0001 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring)) //접어진다면
         {
             _leftRing = true;
@@ -96,6 +100,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _rightIndex = false;
         }
+        
         if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle)) //접어진다면
         {
             _rightMiddle = true;
@@ -104,6 +109,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _rightMiddle = false;
         }
+        
         if (0.0001 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring)) //접어진다면
         {
             _rightRing = true;
@@ -125,7 +131,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _rightDetectedGesture = HandGesture.Fist;
         }
-        //rightHand.GetFingerIsPinching(OVRHand.HandFinger.Ring)
+        
 
       
 
@@ -152,6 +158,7 @@ public class HandStatusDetectScript : MonoBehaviour
            }
        }
        
+       
        if (_rightPreviousGesture != _rightDetectedGesture) //만약 전 틱에 검사한 제스쳐랑 지금이랑 일치하지 않는다면
        {
            _rightPreviousGesture= _rightDetectedGesture;//최신화
@@ -176,40 +183,18 @@ public class HandStatusDetectScript : MonoBehaviour
        }
        
        
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+     
+        if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            /*
-            Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index));
-            Debug.Log(_rightIndex);
-            Debug.Log("_rightIndex");
-            Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle));
-            Debug.Log(_rightMiddle);
-            Debug.Log("_rightMiddle");
-            Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring));
-            Debug.Log(_rightRing);
-            Debug.Log("_rightring");
-            Debug.Log(_rightDetectedGesture);
-            */
-            PlayerStatus.instance.Testsetting();
+            Debug.Log(_leftCurrentGesture);
+            
         }
         
     }
 
     public void CheckCanModifyWeapon(bool isLeftChange)
     {
-    
         
-        
-        Vector3 leftFistPos  = leftHandWrist.position;   // 필요하면 leftHandPointerPose.position 등으로 교체
-        Vector3 rightFistPos = rightHandWrist.position;
-
-        // 거리 계산
-        float fistDistance = Vector3.Distance(leftFistPos, rightFistPos);
-       
-        // 가까우면 true
-        const float closeThreshold = 0.2f; 
-        // 15 cm 정도(원하시는 값으로 조절)
-		Debug.Log(fistDistance);
 		
 		if(isLeftChange) //왼손 변화라면 왼손만 
         {
@@ -224,17 +209,8 @@ public class HandStatusDetectScript : MonoBehaviour
                 }
                 case HandGesture.Fist:
                 {
-                 ;
-                    if (_leftCurrentGesture == HandGesture.Fist && _rightCurrentGesture == HandGesture.Fist&&fistDistance<=closeThreshold) //둘다 주먹이고 거리가 엄청 가깝다면 
-                    {
-                        WeaponControl.instance.CreateWeapon(true, PlayerStatus.WeaponType.LongSword);
-                    }
-                    else
-                    {
-                        WeaponControl.instance.CreateWeapon(true, PlayerStatus.WeaponType.ShortSword);
-                       
-                    }
                     
+                    WeaponControl.instance.CreateWeapon(true, PlayerStatus.WeaponType.ShortSword);
                     break;
                 }
                 case HandGesture.Scissors:
@@ -260,15 +236,7 @@ public class HandStatusDetectScript : MonoBehaviour
                 case HandGesture.Fist:
                 {
                     
-                    if (_leftCurrentGesture == HandGesture.Fist && _rightCurrentGesture == HandGesture.Fist&&fistDistance<=closeThreshold) //둘다 주먹이고 거리가 엄청 가깝다면 
-                    {
-                        WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.LongSword);
-                    }
-                    else
-                    {
-                        WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.ShortSword);
-                       
-                    }
+                    WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.ShortSword);
                     break;
                 }
                 case HandGesture.Scissors:
