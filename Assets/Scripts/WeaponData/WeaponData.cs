@@ -10,11 +10,11 @@ public class WeaponData : ScriptableObject
 
     [Header("왼손 오프셋")]
     public Vector3 leftPosOffset  = Vector3.zero;
-    public Vector3 leftRotOffset  = Vector3.zero;   // Euler 각
+    public Quaternion leftRotOffset  = Quaternion.Euler(0, 0, 0);   // Euler 각
     public Vector3 leftScale      = Vector3.one;
 
     [Header("오른손 오프셋")]
     public Vector3 rightPosOffset = Vector3.zero;
-    public Vector3 rightRotOffset = Vector3.zero;
+    public Quaternion rightRotOffset = Quaternion.Euler(0, 0, 0);
     public Vector3 rightScale     = Vector3.one;
 }

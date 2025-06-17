@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 3
   prefab: {fileID: 1383664353715021191, guid: 192cb7bf92e63ad41bbd6e4b0364caff, type: 3}
-  leftPosOffset: {x: 0, y: -0.04, z: 0.15}
-  leftRotOffset: {x: 0, y: 0, z: 90}
+  leftPosOffset: {x: -0.17, y: -0.02, z: -0.04}
+  leftRotOffset: {x: 0, y: 0, z: 0, w: 1}
   leftScale: {x: 3, y: 3, z: 3}
-  rightPosOffset: {x: 0, y: -0.04, z: 0.15}
-  rightRotOffset: {x: 0, y: 0, z: 90}
+  rightPosOffset: {x: -0.17, y: 0.01, z: -0.04}
+  rightRotOffset: {x: 0, y: 0, z: 0, w: 1}
   rightScale: {x: 3, y: 3, z: 3}

@@ -10,7 +10,7 @@ public class HandStatusDetectScript : MonoBehaviour
     [SerializeField]public OVRHand leftHand;
     [SerializeField]public Transform leftHandWrist;
     
-    private HandGesture _leftPrivateGesture = HandGesture.None;
+    private HandGesture _leftPreviousGesture = HandGesture.None;
     private HandGesture _leftCurrentGesture = HandGesture.None;
     private HandGesture _leftDetectedGesture = HandGesture.None;
     //손가락이 펴져있으면 false 접어져 있으면 true
@@ -21,7 +21,7 @@ public class HandStatusDetectScript : MonoBehaviour
     [SerializeField]public OVRHand rightHand;
     [SerializeField]public Transform rightHandWrist;
     
-    private HandGesture _rightPrivateGesture = HandGesture.None;
+    private HandGesture _rightPreviousGesture = HandGesture.None;
     private HandGesture _rightCurrentGesture = HandGesture.None;
     private HandGesture _rightDetectedGesture = HandGesture.None;
     
@@ -29,6 +29,12 @@ public class HandStatusDetectScript : MonoBehaviour
     private bool _rightMiddle = false;
     private bool _rightRing = false;
     
+    
+    private float _leftGestureTimer = 0f;
+    private float _rightGestureTimer = 0f;
+
+    private const float _gestureHoldThreshold = 0.2f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -77,7 +83,8 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _leftDetectedGesture = HandGesture.Fist;
         }
-
+        
+        
 
     
        
@@ -120,33 +127,55 @@ public class HandStatusDetectScript : MonoBehaviour
         }
         //rightHand.GetFingerIsPinching(OVRHand.HandFinger.Ring)
 
-        if (_leftDetectedGesture != _leftCurrentGesture)
-        {
-            _leftPrivateGesture = _leftCurrentGesture;
-            _leftCurrentGesture=_leftDetectedGesture;
-            
-            CheckCanModifyWeapon(true);
-            return;
-        }
-        
-        
-        
-        
-        if (_rightDetectedGesture != _rightCurrentGesture)//이전과 다른 새로운 제스쳐가 들어온다면
-        {
-           
-            _rightPrivateGesture=_rightCurrentGesture;
-            _rightCurrentGesture=_rightDetectedGesture;
-            
-            CheckCanModifyWeapon(false);
-            return;
-        }
-        
       
-        
-        
-        
-        
+
+       if (_leftPreviousGesture != _leftDetectedGesture) //만약 전 틱에 검사한 제스쳐랑 지금이랑 일치하지 않는다면
+       {
+           _leftPreviousGesture= _leftDetectedGesture;//최신화
+           _leftGestureTimer = 0;//타이머도 최신화
+       }
+       else//일치한다면
+       {
+           if (_leftGestureTimer >= _gestureHoldThreshold) //임계값까지 gesture 인식타임을 증가시키고 일정치를 넘긴다면
+           {
+               if (_leftDetectedGesture != _leftCurrentGesture)//현재 인식값이 이전과 다른지 확인후 
+               {
+                   _leftCurrentGesture=_leftDetectedGesture;//다르다면 인식값을 초신화하고 
+            
+                   CheckCanModifyWeapon(true); //무기변경
+                   return;
+               }
+           }
+           else
+           {
+               _leftGestureTimer+=Time.deltaTime;
+           }
+       }
+       
+       if (_rightPreviousGesture != _rightDetectedGesture) //만약 전 틱에 검사한 제스쳐랑 지금이랑 일치하지 않는다면
+       {
+           _rightPreviousGesture= _rightDetectedGesture;//최신화
+           _rightGestureTimer = 0;//타이머도 최신화
+       }
+       else//일치한다면
+       {
+           if (_rightGestureTimer >= _gestureHoldThreshold) //임계값까지 gesture 인식타임을 증가시키고 일정치를 넘긴다면
+           {
+               if (_rightDetectedGesture != _rightCurrentGesture)//현재 인식값이 이전과 다른지 확인후 
+               {
+                   _rightCurrentGesture=_rightDetectedGesture;//다르다면 인식값을 초신화하고 
+            
+                   CheckCanModifyWeapon(false); //무기변경
+                   return;
+               }
+           }
+           else
+           {
+               _rightGestureTimer+=Time.deltaTime;
+           }
+       }
+       
+       
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             /*
@@ -168,6 +197,9 @@ public class HandStatusDetectScript : MonoBehaviour
 
     public void CheckCanModifyWeapon(bool isLeftChange)
     {
+    
+        
+        
         Vector3 leftFistPos  = leftHandWrist.position;   // 필요하면 leftHandPointerPose.position 등으로 교체
         Vector3 rightFistPos = rightHandWrist.position;
 
@@ -180,8 +212,9 @@ public class HandStatusDetectScript : MonoBehaviour
 		Debug.Log(fistDistance);
 		
 		if(isLeftChange) //왼손 변화라면 왼손만 
-		{		
-
+        {
+            
+            
  			switch (_leftCurrentGesture)
  	           {
                 case HandGesture.Open:
@@ -191,6 +224,7 @@ public class HandStatusDetectScript : MonoBehaviour
                 }
                 case HandGesture.Fist:
                 {
+                 ;
                     if (_leftCurrentGesture == HandGesture.Fist && _rightCurrentGesture == HandGesture.Fist&&fistDistance<=closeThreshold) //둘다 주먹이고 거리가 엄청 가깝다면 
                     {
                         WeaponControl.instance.CreateWeapon(true, PlayerStatus.WeaponType.LongSword);
@@ -205,13 +239,17 @@ public class HandStatusDetectScript : MonoBehaviour
                 }
                 case HandGesture.Scissors:
                 {
+                    
                     WeaponControl.instance.CreateWeapon(true, PlayerStatus.WeaponType.ThrowObject);
                     break;
                 }
             }
         }
 		else
-		{
+        {
+
+            
+            
             switch (_rightCurrentGesture)
             {
                 case HandGesture.Open:
@@ -221,6 +259,7 @@ public class HandStatusDetectScript : MonoBehaviour
                 }
                 case HandGesture.Fist:
                 {
+                    
                     if (_leftCurrentGesture == HandGesture.Fist && _rightCurrentGesture == HandGesture.Fist&&fistDistance<=closeThreshold) //둘다 주먹이고 거리가 엄청 가깝다면 
                     {
                         WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.LongSword);
@@ -234,6 +273,7 @@ public class HandStatusDetectScript : MonoBehaviour
                 }
                 case HandGesture.Scissors:
                 {
+                    
                     WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.ThrowObject);
                     break;
                 }

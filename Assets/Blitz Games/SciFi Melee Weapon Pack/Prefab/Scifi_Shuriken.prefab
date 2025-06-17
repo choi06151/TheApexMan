@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4726024994980944613}
   - component: {fileID: 4520860703327470383}
   - component: {fileID: -3639149640570245758}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Scifi_Shuriken
   m_TagString: Untagged
   m_Icon: {fileID: 0}
