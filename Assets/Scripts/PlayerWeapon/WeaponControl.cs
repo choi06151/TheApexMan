@@ -8,7 +8,9 @@ public class WeaponControl : MonoBehaviour
     public static WeaponControl instance { get; private set; }
 
     
-
+    public GameObject throwEffect;
+    public GameObject throwHitEffect;
+    
     public GameObject leftHand;
     public GameObject rightHand;
 
@@ -58,31 +60,38 @@ public class WeaponControl : MonoBehaviour
     void Update()
     {
         
-        leftHandVelocity = (leftHand.transform.position - _lastLeftPos) / Time.deltaTime;
-        rightHandVelocity = (rightHand.transform.position - _lastRightPos) / Time.deltaTime;
-
-        _lastLeftPos = leftHand.transform.position;
-        _lastRightPos = rightHand.transform.position;
         
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            
-           
-        }
-        RigTest.instance.callDebug(leftHandVelocity.magnitude.ToString());
         if (_isLeftEquipThrowObject)
         {
-            if ( leftHandVelocity.magnitude>= 500.0f)
+            leftHandVelocity = (leftHand.transform.position - _lastLeftPos) / Time.deltaTime;
+            _lastLeftPos = leftHand.transform.position;
+            
+            if ( leftHandVelocity.magnitude>= 2f)
             {
                 
+                
+                if ((_leftSpawnedWeapon.GetComponent<DissolveController>().isFinised))
+                {
+                    
+                    ThrowWeapon(true);
+                }
             }
             
         }
 
         if (_isRightEquipThrowObject)
         {
-            if (rightHandVelocity.magnitude >= 500.0f)
+            rightHandVelocity = (rightHand.transform.position - _lastRightPos) / Time.deltaTime;
+            _lastRightPos = rightHand.transform.position;
+            
+            if (rightHandVelocity.magnitude >= 2f)
             {
+                
+                if ((_rightSpawnedWeapon.GetComponent<DissolveController>().isFinised))
+                {
+                    
+                    ThrowWeapon(false);
+                }
                 
             }
         }
@@ -168,6 +177,29 @@ public class WeaponControl : MonoBehaviour
         }
 
 
+        }
+
+        private void ThrowWeapon(bool isLeftHand)
+        {
+            if (isLeftHand)
+            {
+                _isLeftEquipThrowObject = false;
+
+                _leftSpawnedWeapon.AddComponent<ThrowObjectControll>().ThrowStart(leftHandVelocity);
+                
+                _leftSpawnedWeapon = null;
+                
+            }
+            else
+            {
+                _isRightEquipThrowObject = false;
+                
+                _rightSpawnedWeapon.AddComponent<ThrowObjectControll>().ThrowStart(rightHandVelocity);
+                
+                _rightSpawnedWeapon = null;
+            }
+            
+            
         }
     }
 

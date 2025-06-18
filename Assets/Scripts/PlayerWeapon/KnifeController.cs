@@ -1,0 +1,104 @@
+using System.Collections;
+using UnityEngine;
+
+public class KnifeController : MonoBehaviour
+{
+    [SerializeField] private GameObject sparkEffect;
+    private Rigidbody _rb;
+
+    private Vector3 _initialLocalPosition;
+    private Quaternion _initialLocalRotation;
+    private Transform _originalParent;
+
+    public float currentSpeed { get; private set; }
+    private Vector3 _lastPosition;
+
+    private float _lastSparkTime = 0f;
+    private float _sparkCooldown = 0.05f;
+
+    
+    private void Start()
+    {
+        _rb = GetComponent<Rigidbody>();
+        _rb.isKinematic = false;
+
+        _lastPosition = transform.position;
+        // 위치, 회전 저장
+        _originalParent = transform.parent;
+        _initialLocalPosition = transform.localPosition;
+        _initialLocalRotation = transform.localRotation;
+    }
+
+    private void Update()
+    {
+        Vector3 delta = transform.position - _lastPosition;
+        currentSpeed = delta.magnitude / Time.deltaTime;
+        _lastPosition = transform.position;
+    }
+    
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("PlayerWeapon") && collision.gameObject != this.gameObject)
+        {
+            
+        }
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        if (Time.time - _lastSparkTime < _sparkCooldown) return;
+
+        KnifeController otherKnife = collision.gameObject.GetComponent<KnifeController>();
+        if (otherKnife == null) return;
+
+        if (this.currentSpeed > otherKnife.currentSpeed)
+        {
+            _lastSparkTime = Time.time;
+
+            ContactPoint contact = collision.contacts[0];
+            Vector3 between = (transform.position - collision.transform.position).normalized;
+
+            Quaternion rotation = Quaternion.LookRotation(between, Vector3.up);
+            GameObject spark = Instantiate(sparkEffect, contact.point, rotation);
+
+            Destroy(spark, 0.05f);
+        }
+    }
+    
+    private void OnCollisionExit(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("PlayerWeapon") && collision.gameObject != this.gameObject)
+        {
+            // 복귀 루틴 시작
+            StartCoroutine(RestoreToInitialTransform());
+        }
+    }
+
+    private IEnumerator RestoreToInitialTransform()
+    {
+        _rb.isKinematic = true;
+
+        float duration = 0.3f;
+        float elapsed = 0f;
+
+        Vector3 startLocalPos = transform.localPosition;
+        Quaternion startLocalRot = transform.localRotation;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+
+            transform.localPosition = Vector3.Lerp(startLocalPos, _initialLocalPosition, t);
+            transform.localRotation = Quaternion.Slerp(startLocalRot, _initialLocalRotation, t);
+
+            yield return null;
+        }
+
+        transform.localPosition = _initialLocalPosition;
+        transform.localRotation = _initialLocalRotation;
+
+        _rb.isKinematic = false;
+    }
+
+}

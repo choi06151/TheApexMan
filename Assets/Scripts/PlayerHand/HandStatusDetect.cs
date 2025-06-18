@@ -133,7 +133,7 @@ public class HandStatusDetectScript : MonoBehaviour
         }
         
 
-      
+        //RigTest.instance.callDebug(_leftDetectedGesture.ToString());
 
        if (_leftPreviousGesture != _leftDetectedGesture) //만약 전 틱에 검사한 제스쳐랑 지금이랑 일치하지 않는다면
        {
@@ -147,7 +147,7 @@ public class HandStatusDetectScript : MonoBehaviour
                if (_leftDetectedGesture != _leftCurrentGesture)//현재 인식값이 이전과 다른지 확인후 
                {
                    _leftCurrentGesture=_leftDetectedGesture;//다르다면 인식값을 초신화하고 
-            
+                   
                    CheckCanModifyWeapon(true); //무기변경
                    return;
                }

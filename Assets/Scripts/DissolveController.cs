@@ -7,7 +7,7 @@ public class DissolveController : MonoBehaviour
     
     [SerializeField] private Material dissolveMat;
     [SerializeField] private float _duration = 0.3f;
-    
+    public bool isFinised;
     private static readonly int DissolveID = Shader.PropertyToID("_Dissolve");
     
     // Start is called before the first frame update
@@ -30,6 +30,7 @@ public class DissolveController : MonoBehaviour
     {
         if (dissolveMat == null) return;
         StopAllCoroutines();
+        isFinised = false;
         _duration = wantDelay;
         StartCoroutine(AnimateDissolve(0f, 1f,true));   // from 0 to 1
     }
@@ -43,7 +44,8 @@ public class DissolveController : MonoBehaviour
             var ren = GetComponent<Renderer>();
             if (ren != null) dissolveMat = ren.material;   // 인스턴스 복제
         }
-        
+
+        isFinised = false;
         StopAllCoroutines();
         _duration = wantDelay;
         
@@ -66,6 +68,7 @@ public class DissolveController : MonoBehaviour
         }
 
         dissolveMat.SetFloat(DissolveID, to); // 최종 값 스냅
+        isFinised = true;
         if (isDestroy)
             Destroy(gameObject);
     }
