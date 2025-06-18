@@ -6,7 +6,7 @@ using UnityEngine;
 public class HandStatusDetectScript : MonoBehaviour
 {
     public enum HandGesture { None, Fist, Scissors, Open }
-    
+    [SerializeField]public OVRSkeleton leftHandSkeleton;
     [SerializeField]public OVRHand leftHand;
     [SerializeField]public Transform leftHandWrist;
     
@@ -17,7 +17,7 @@ public class HandStatusDetectScript : MonoBehaviour
     private bool _leftIndex = false;
     private bool _leftMiddle = false;
     private bool _leftRing = false;
-    
+    [SerializeField]public OVRSkeleton rightHandSkeleton;
     [SerializeField]public OVRHand rightHand;
     [SerializeField]public Transform rightHandWrist;
     
@@ -28,13 +28,17 @@ public class HandStatusDetectScript : MonoBehaviour
     private bool _rightIndex = false;
     private bool _rightMiddle = false;
     private bool _rightRing = false;
-    
+   
     
     private float _leftGestureTimer = 0f;
     private float _rightGestureTimer = 0f;
-
+    private float _distanceTimer = 0f;
     private const float _gestureHoldThreshold = 0.2f;
+    private const float _longSwordThreshold = 1f;
 
+ 
+    
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -48,7 +52,7 @@ public class HandStatusDetectScript : MonoBehaviour
         
         
         
-        if (0.5> leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Index)) //접어진다면
+        if (0.5> leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Index)&&IsIndexFingerTracked(leftHandSkeleton)) //접어진다면
         {
             _leftIndex = true;
         }
@@ -57,7 +61,7 @@ public class HandStatusDetectScript : MonoBehaviour
             _leftIndex = false;
         }
         
-        if (0.3 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle)) //접어진다면
+        if (0.3 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle)&&IsMiddleFingerTracked(leftHandSkeleton)) //접어진다면
         {
             _leftMiddle = true;
         }
@@ -66,7 +70,7 @@ public class HandStatusDetectScript : MonoBehaviour
             _leftMiddle = false;
         }
         
-        if (0.0001 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring)) //접어진다면
+        if (0.0001 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring)&&IsRingFingerTracked(leftHandSkeleton)) //접어진다면
         {
             _leftRing = true;
         }
@@ -90,9 +94,9 @@ public class HandStatusDetectScript : MonoBehaviour
         
         
 
-    
        
-        if (0.5> rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index)) //접어진다면
+       
+        if (0.5> rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index)&&IsIndexFingerTracked(rightHandSkeleton)) //접어진다면
         {
             _rightIndex = true;
         }
@@ -101,7 +105,7 @@ public class HandStatusDetectScript : MonoBehaviour
             _rightIndex = false;
         }
         
-        if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle)) //접어진다면
+        if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle)&&IsMiddleFingerTracked(rightHandSkeleton)) //접어진다면
         {
             _rightMiddle = true;
         }
@@ -110,7 +114,7 @@ public class HandStatusDetectScript : MonoBehaviour
             _rightMiddle = false;
         }
         
-        if (0.0001 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring)) //접어진다면
+        if (0.0001 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring)&&IsRingFingerTracked(rightHandSkeleton)) //접어진다면
         {
             _rightRing = true;
         }
@@ -118,8 +122,9 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _rightRing = false;
         }
-
-        if (_rightIndex && _rightMiddle && _rightRing) //전부 접었을때
+        
+       
+        if (_rightIndex && _rightMiddle && _rightRing) //보
         {
             _rightDetectedGesture= HandGesture.Open;
         }
@@ -127,13 +132,39 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             _rightDetectedGesture = HandGesture.Scissors;
         }
-        else if (!_rightIndex && !_rightMiddle && !_rightRing) //보 
+        else if (!_rightIndex && !_rightMiddle && !_rightRing) //주먹
         {
             _rightDetectedGesture = HandGesture.Fist;
         }
         
+        
+       
+        
+        
+        
 
-        //RigTest.instance.callDebug(_leftDetectedGesture.ToString());
+        float distance = Vector3.Distance(leftHandWrist.position, rightHandWrist.position);
+        RigTest.instance.callDebug(distance.ToString()+"\n"+_leftDetectedGesture.ToString());
+        if (_leftDetectedGesture == HandGesture.Fist && _rightDetectedGesture == HandGesture.Fist&&distance<=0.14f)
+        {
+            _distanceTimer += Time.deltaTime;
+
+            if (_distanceTimer >= _longSwordThreshold &&
+                PlayerStatus.instance._leftWeapon != PlayerStatus.WeaponType.LongSword &&
+                PlayerStatus.instance._rightWeapon != PlayerStatus.WeaponType.LongSword)
+            {
+                WeaponControl.instance.EquipLongSword(false); // 예시: 오른손 주손으로 장착
+                _distanceTimer = 0; // 재장착 방지용 초기화
+            }
+        }
+        else
+        {
+            _distanceTimer = 0;
+        }
+            
+        
+        
+      
 
        if (_leftPreviousGesture != _leftDetectedGesture) //만약 전 틱에 검사한 제스쳐랑 지금이랑 일치하지 않는다면
        {
@@ -157,6 +188,10 @@ public class HandStatusDetectScript : MonoBehaviour
                _leftGestureTimer+=Time.deltaTime;
            }
        }
+       
+
+      
+       
        
        
        if (_rightPreviousGesture != _rightDetectedGesture) //만약 전 틱에 검사한 제스쳐랑 지금이랑 일치하지 않는다면
@@ -251,5 +286,39 @@ public class HandStatusDetectScript : MonoBehaviour
         
     }
     
+    
+    bool IsFingerBoneTracked(OVRSkeleton skeleton, OVRSkeleton.BoneId boneId)
+    {
+        foreach (var bone in skeleton.Bones)
+        {
+            if (bone.Id == boneId)
+                return bone.Transform != null;
+        }
+        return false; // 못 찾았거나 추적 안 됨
+    }
+    
+    
+    bool IsMiddleFingerTracked(OVRSkeleton skeleton)
+    {
+        return IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Middle1) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Middle2) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Middle3) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_MiddleTip);
+    }
 
+    bool IsRingFingerTracked(OVRSkeleton skeleton)
+    {
+        return IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Ring1) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Ring2) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Ring3) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_RingTip);
+    }
+    
+    bool IsIndexFingerTracked(OVRSkeleton skeleton)
+    {
+        return IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Index1) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Index2) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Index3) &&
+               IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_IndexTip);
+    }
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 public class KnifeController : MonoBehaviour
 {
     [SerializeField] private GameObject sparkEffect;
+    [SerializeField] private GameObject hitEffect;
     private Rigidbody _rb;
 
     private Vector3 _initialLocalPosition;
@@ -38,9 +39,13 @@ public class KnifeController : MonoBehaviour
     
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("PlayerWeapon") && collision.gameObject != this.gameObject)
+        if (collision.gameObject.CompareTag("Enemy"))
         {
+            _rb.isKinematic = true;
             
+            ContactPoint contact = collision.contacts[0];
+            GameObject HitEffect = Instantiate(hitEffect, contact.point, Quaternion.identity);
+            Destroy(HitEffect,0.5f);
         }
     }
 
@@ -71,6 +76,11 @@ public class KnifeController : MonoBehaviour
         {
             // 복귀 루틴 시작
             StartCoroutine(RestoreToInitialTransform());
+        }
+        else
+        {
+            StartCoroutine(RestoreToInitialTransform());
+           
         }
     }
 

@@ -21,9 +21,9 @@ public class WeaponControl : MonoBehaviour
     private GameObject _leftSpawnedWeapon;
     private GameObject _rightSpawnedWeapon;
 
-    private bool _isLeftEquipThrowObject; 
-    private bool _isRightEquipThrowObject; 
-    
+ 
+
+  
     public Vector3 leftHandVelocity { get; private set; }
     public Vector3 rightHandVelocity { get; private set; }
     
@@ -61,7 +61,7 @@ public class WeaponControl : MonoBehaviour
     {
         
         
-        if (_isLeftEquipThrowObject)
+        if (PlayerStatus.instance._leftWeapon==PlayerStatus.WeaponType.ThrowObject)
         {
             leftHandVelocity = (leftHand.transform.position - _lastLeftPos) / Time.deltaTime;
             _lastLeftPos = leftHand.transform.position;
@@ -79,7 +79,7 @@ public class WeaponControl : MonoBehaviour
             
         }
 
-        if (_isRightEquipThrowObject)
+        if (PlayerStatus.instance._rightWeapon==PlayerStatus.WeaponType.ThrowObject)
         {
             rightHandVelocity = (rightHand.transform.position - _lastRightPos) / Time.deltaTime;
             _lastRightPos = rightHand.transform.position;
@@ -99,11 +99,30 @@ public class WeaponControl : MonoBehaviour
 
     public void CreateWeapon(bool isLeftHand, PlayerStatus.WeaponType type)
     {
-        
+        //만약 장검상태에서 바꾼경우
+        if (PlayerStatus.instance._leftWeapon == PlayerStatus.WeaponType.LongSword ||
+            PlayerStatus.instance._leftWeapon == PlayerStatus.WeaponType.LongSword)
+        {
+            PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.None;
+            if (_leftSpawnedWeapon != null)
+            {
+                _leftSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+            }
+
+            PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.None;
+
+            if (_rightSpawnedWeapon != null)
+            {
+                _rightSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+            }
+        }
+
+
 
         if (isLeftHand)
         {
-            _isLeftEquipThrowObject = false;
+            PlayerStatus.instance._leftWeapon=PlayerStatus.WeaponType.None;
+          
             if (_leftSpawnedWeapon != null)
             {
                 _leftSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
@@ -111,7 +130,8 @@ public class WeaponControl : MonoBehaviour
         }
         else
         {
-            _isRightEquipThrowObject = false;
+            PlayerStatus.instance._rightWeapon=PlayerStatus.WeaponType.None;
+            
             if (_rightSpawnedWeapon != null)
             {
                 _rightSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
@@ -133,12 +153,12 @@ public class WeaponControl : MonoBehaviour
             if (type == PlayerStatus.WeaponType.ThrowObject)// 부모 설정
             {
                 _leftSpawnedWeapon.transform.SetParent(leftThrowObjectSlot.transform);
-                _isLeftEquipThrowObject = true;
+                PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.ThrowObject;
             }
             else
             {
                 _leftSpawnedWeapon.transform.SetParent(leftHand.transform); 
-                
+                PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.ShortSword;
             }
             
             _leftSpawnedWeapon.transform.localPosition = data.leftPosOffset;
@@ -157,12 +177,12 @@ public class WeaponControl : MonoBehaviour
             if (type == PlayerStatus.WeaponType.ThrowObject)// 부모 설정
             {
                 _rightSpawnedWeapon.transform.SetParent(rightThrowObjectSlot.transform);
-                _isRightEquipThrowObject = true;
+                PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.ThrowObject;
             }
             else
             {
                 _rightSpawnedWeapon.transform.SetParent(rightHand.transform);
-                
+                PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.ShortSword;
             }
             
             
@@ -179,11 +199,64 @@ public class WeaponControl : MonoBehaviour
 
         }
 
+
+    public void EquipLongSword(bool isLeftHand)
+    {
+        //우선 양손에 장착되있는 무기 삭제 
+        PlayerStatus.instance._leftWeapon=PlayerStatus.WeaponType.None; 
+        if (_leftSpawnedWeapon != null)
+        {
+            _leftSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+        }
+        PlayerStatus.instance._rightWeapon=PlayerStatus.WeaponType.None;
+            
+        if (_rightSpawnedWeapon != null)
+        {
+            _rightSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+        }
+        
+        WeaponData data = PlayerStatus.instance.GetWeaponData(isLeftHand, PlayerStatus.WeaponType.LongSword);
+        
+        if (isLeftHand) //왼손 무기 생성일때
+        {
+            
+            _leftSpawnedWeapon = Instantiate(data.prefab);
+            
+            PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.LongSword;
+            
+            
+            _leftSpawnedWeapon.transform.localPosition = data.leftPosOffset;
+            _leftSpawnedWeapon.transform.localRotation = data.leftRotOffset;
+            _leftSpawnedWeapon.transform.localScale = data.leftScale;
+            
+            _leftSpawnedWeapon.AddComponent<LongSwordController>().Activate(true);
+            _leftSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
+
+        }
+        else //오른손 무기 생성일때
+        {
+            _rightSpawnedWeapon = Instantiate(data.prefab);
+            _leftSpawnedWeapon.AddComponent<LongSwordController>().Activate(false);
+            
+            PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.LongSword;
+            
+            
+            _rightSpawnedWeapon.transform.localPosition = data.rightPosOffset;
+            _rightSpawnedWeapon.transform.localRotation = data.rightRotOffset;
+            _rightSpawnedWeapon.transform.localScale = data.rightScale;
+            
+            
+            _rightSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
+            
+        }
+    }
+    
+    
         private void ThrowWeapon(bool isLeftHand)
         {
             if (isLeftHand)
             {
-                _isLeftEquipThrowObject = false;
+                PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.None;
 
                 _leftSpawnedWeapon.AddComponent<ThrowObjectControll>().ThrowStart(leftHandVelocity);
                 
@@ -192,7 +265,7 @@ public class WeaponControl : MonoBehaviour
             }
             else
             {
-                _isRightEquipThrowObject = false;
+                PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.None;
                 
                 _rightSpawnedWeapon.AddComponent<ThrowObjectControll>().ThrowStart(rightHandVelocity);
                 

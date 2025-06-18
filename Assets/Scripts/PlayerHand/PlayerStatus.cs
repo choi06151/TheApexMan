@@ -21,8 +21,8 @@ public class PlayerStatus : MonoBehaviour
     private float _longSwordDamageRate = 1;
     private float _throwObjectDamageRate = 1;
 
-    private WeaponType _leftWeapon = WeaponType.None;
-    private WeaponType _rightWeapon = WeaponType.None;
+    public WeaponType _leftWeapon = WeaponType.None;
+    public WeaponType _rightWeapon = WeaponType.None;
 
     private WeaponData _leftShortSword=null;
     private WeaponData _rightShortSword=null;

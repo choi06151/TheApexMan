@@ -3944,6 +3944,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffdc6cfaf9a42494e9b9ab00b0736a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _leftWeapon: 0
+  _rightWeapon: 0
 --- !u!114 &1729734897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3956,8 +3958,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e93b9537178ee0e449ad5b08a100465a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  leftHandSkeleton: {fileID: 1149574490}
   leftHand: {fileID: 1707302093}
   leftHandWrist: {fileID: 645488374}
+  rightHandSkeleton: {fileID: 460707082}
   rightHand: {fileID: 190764203}
   rightHandWrist: {fileID: 1309820660}
 --- !u!4 &1794508484 stripped
