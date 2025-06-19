@@ -99,6 +99,7 @@ public class WeaponControl : MonoBehaviour
 
     public void CreateWeapon(bool isLeftHand, PlayerStatus.WeaponType type)
     {
+       
         //만약 장검상태에서 바꾼경우
         if (PlayerStatus.instance._leftWeapon == PlayerStatus.WeaponType.LongSword ||
             PlayerStatus.instance._leftWeapon == PlayerStatus.WeaponType.LongSword)
@@ -225,27 +226,23 @@ public class WeaponControl : MonoBehaviour
             PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.LongSword;
             
             
-            _leftSpawnedWeapon.transform.localPosition = data.leftPosOffset;
-            _leftSpawnedWeapon.transform.localRotation = data.leftRotOffset;
-            _leftSpawnedWeapon.transform.localScale = data.leftScale;
+           
             
-            _leftSpawnedWeapon.AddComponent<LongSwordController>().Activate(true);
+            _leftSpawnedWeapon.AddComponent<LongSwordController>().Activate(true,data.leftPosOffset,data.leftRotOffset,data.leftScale);
             _leftSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
 
         }
         else //오른손 무기 생성일때
         {
             _rightSpawnedWeapon = Instantiate(data.prefab);
-            _leftSpawnedWeapon.AddComponent<LongSwordController>().Activate(false);
+            
             
             PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.LongSword;
             
             
-            _rightSpawnedWeapon.transform.localPosition = data.rightPosOffset;
-            _rightSpawnedWeapon.transform.localRotation = data.rightRotOffset;
-            _rightSpawnedWeapon.transform.localScale = data.rightScale;
             
             
+            _rightSpawnedWeapon.AddComponent<LongSwordController>().Activate(false,data.rightPosOffset,data.rightRotOffset,data.rightScale);
             _rightSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
             
         }

@@ -12,6 +12,8 @@ public class LongSwordController : MonoBehaviour
     private bool _isActive;
 
     private Vector3 _direction;
+    private Vector3 _positionOffset;
+    private Quaternion _rotationOffset;
     // Start is called before the first frame update
     void Start()
     {
@@ -23,15 +25,20 @@ public class LongSwordController : MonoBehaviour
     {
         if (_isActive)
         {
-            transform.position = _mainHand.position;
+            
+            transform.position = _mainHand.position + _positionOffset;
+
             _direction = (_subHand.position - _mainHand.position).normalized;
-            transform.rotation = Quaternion.LookRotation(_direction);
+            Quaternion lookRot = Quaternion.LookRotation(_direction);
+            transform.rotation = lookRot * _rotationOffset;
+            
         }
     }
 
 
-    public void Activate(bool isLeftHand)
+    public void Activate(bool isLeftHand,Vector3 posoffset,Quaternion rotoffset,Vector3 scale)
     {
+        RigTest.instance.callDebug("isActive");
         _leftHand=WeaponControl.instance.leftHand.transform;
         _rightHand=WeaponControl.instance.rightHand.transform;
         
@@ -45,7 +52,10 @@ public class LongSwordController : MonoBehaviour
             _mainHand=_rightHand;
             _subHand=_leftHand;
         }
-        
+
+        _positionOffset = posoffset;
+        _rotationOffset=rotoffset;
+        transform.localScale = scale;
         _isActive = true;
 
     }

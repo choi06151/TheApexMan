@@ -15,8 +15,8 @@ MonoBehaviour:
   type: 1
   prefab: {fileID: 6136832706772249848, guid: eefaa8a570622b140b66197f2e3cb7d1, type: 3}
   leftPosOffset: {x: 0, y: 0, z: 0}
-  leftRotOffset: {x: 0, y: 0, z: 0}
-  leftScale: {x: 1, y: 1, z: 1}
+  leftRotOffset: {x: 0, y: 0, z: 0, w: 1}
+  leftScale: {x: 3, y: 3, z: 3}
   rightPosOffset: {x: 0, y: 0, z: 0}
-  rightRotOffset: {x: 0, y: 0, z: 0}
-  rightScale: {x: 1, y: 1, z: 1}
+  rightRotOffset: {x: 0, y: 0, z: 0, w: 1}
+  rightScale: {x: 3, y: 3, z: 3}
