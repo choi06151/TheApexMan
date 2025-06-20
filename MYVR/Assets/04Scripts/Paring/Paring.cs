@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class Paring : MonoBehaviour
 {
-   
     private Coroutine _scalingCoroutine;
     private GameObject _caller;
+
     public void ShrinkOverTime(float duration, GameObject caller)
     {
         if (_scalingCoroutine != null)

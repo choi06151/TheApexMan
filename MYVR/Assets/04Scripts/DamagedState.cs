@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class DamagedState : State<Enemy>
 {
-    private int _maxAvoidCount;
-    private int _curAvoidCount;
     public override void Enter(Enemy enemy)
     {
         Debug.Log("DamagedState");
@@ -14,30 +12,17 @@ public class DamagedState : State<Enemy>
 
         int random = Random.Range(0, 5);
         enemy.Animator.Play($"Damaged{random}", 0, 0);
-        //enemy.Animator.SetInteger("damagedIndex", index);
-        //enemy.Animator.SetTrigger("doDamaged");
     }
 
     public override void Execute(Enemy enemy)
     {
-        if(enemy.IsAvoid)
+        if (!enemy.AvoidHandler.IsAvoid)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
-                if (_curAvoidCount < _maxAvoidCount)
-                {
-                    enemy.ChangeState(EnemyState.Damaged);
-                    _curAvoidCount++;
-                    return;
-                }
-                else
-                {
-                    enemy.IsAvoid = true;
-                    _maxAvoidCount = Random.Range(2, 8);
-                    _curAvoidCount = 0;
-                }
+                enemy.AvoidHandler.GetDamagedWhileDamagedState();
             }
-        }       
+        }
     }
 
     public override void FixedExecute(Enemy enemy)

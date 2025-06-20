@@ -15,7 +15,7 @@ public class ParingTester : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            ParingMaker.instance.SpawnSwordParing(2, gameObject);
+            ParingMaker.instance.SpawnSwordParing(2, gameObject,0);
             
         }
         

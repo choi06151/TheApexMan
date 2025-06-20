@@ -17,5 +17,4 @@ public class AnimationEvent : MonoBehaviour
         Destroy(Enemy.GetComponent<Rigidbody>());
         Enemy.ChangeState(EnemyState.Walk);
     }
-    public void ResetAvoidStack() => Enemy.IsAvoid = false;
 }

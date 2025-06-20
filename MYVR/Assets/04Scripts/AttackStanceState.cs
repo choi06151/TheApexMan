@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class AttackStanceState : State<Enemy>
 {
-    private float _waitTime;
-    private float _curWaitTime;
-
     public override void Enter(Enemy enemy)
     {
         Debug.Log("AttackStanceState");
@@ -22,7 +19,7 @@ public class AttackStanceState : State<Enemy>
 
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
-        if(!enemy.IsAvoid)
+        if(!enemy.AvoidHandler.IsAvoid)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
@@ -32,19 +29,15 @@ public class AttackStanceState : State<Enemy>
 
         if (distance <= enemy.attackDistance)
         {
-            if (_curWaitTime > _waitTime)
+            if(enemy.AttackTimeHandler.CanAttack)
             {
                 enemy.ChangeState(EnemyState.Attack);
-                _waitTime = Random.Range(2f, 4f);
-                _curWaitTime = 0f;
-                return;
+                enemy.AttackTimeHandler.ResetAttackFlag();
             }
 
             enemy.NavMeshAgent.isStopped = true;
             enemy.NavMeshAgent.speed = 0;
             enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
-
-            _curWaitTime += Time.deltaTime;
             return;
         }
         else if (distance >= enemy.AttackStanceToMoveDistance)

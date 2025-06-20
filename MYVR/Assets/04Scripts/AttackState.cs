@@ -7,8 +7,7 @@ public class AttackState : State<Enemy>
     private float _curTime;
     private float _maxTime = 0.5f;
 
-    private int _maxAvoidCount;
-    private int _curAvoidCount;
+    int randomAttackIndex;
 
     public override void Enter(Enemy enemy)
     {
@@ -21,7 +20,18 @@ public class AttackState : State<Enemy>
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        ParingMaker.instance.SpawnSwordParing(0.5f, enemy.gameObject);
+        randomAttackIndex = Random.Range(0, 2);
+        float rot = 0;
+        switch(randomAttackIndex)
+        {
+            case 0:
+                rot = 15f;
+                break;
+            case 1:
+                rot = -40f;
+                break;
+        }
+        ParingMaker.instance.SpawnSwordParing(0.5f, enemy.gameObject, rot);
     }
 
     public override void Execute(Enemy enemy)
@@ -30,8 +40,7 @@ public class AttackState : State<Enemy>
 
         if(_curTime>_maxTime)
         {            
-            int random = Random.Range(0, 2);
-            enemy.Animator.Play($"Attack{random}", 0, 0);
+            enemy.Animator.Play($"Attack{randomAttackIndex}", 0, 0);
             _curTime = -10f;
         }
 
@@ -40,24 +49,12 @@ public class AttackState : State<Enemy>
             enemy.ChangeState(EnemyState.Stuned);
         }
 
-        if(!enemy.IsAvoid)
+
+        if (!enemy.AvoidHandler.IsAvoid)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {
-                if (_curAvoidCount < _maxAvoidCount)
-                {
-                    enemy.ChangeState(EnemyState.Damaged);
-                    _curAvoidCount++;
-                    return;
-                }
-                else
-                {
-                    //enemy.ChangeState(EnemyState.AvoidAttack);
-                    enemy.IsAvoid = true;
-                    _maxAvoidCount = Random.Range(2, 4);
-                    _curAvoidCount = 0;
-                    return;
-                }
+                enemy.AvoidHandler.GetDamagedWhileAttackState();
             }
         }
     }
@@ -68,5 +65,9 @@ public class AttackState : State<Enemy>
 
     public override void Exit(Enemy enemy)
     {
+        if (enemy.AvoidHandler.IsAvoid)
+        {
+            enemy.AvoidHandler.ResetIsAvoid();
+        }
     }
 }

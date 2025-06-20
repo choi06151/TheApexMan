@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum EnemyState
 {
-    Idle, Walk, AttackStance, Attack, AvoidAttack, Damaged, Stuned 
+    Idle, Walk, AttackStance, Attack, Damaged, Stuned 
 }
 public class Enemy : BaseObject
 {
@@ -18,12 +18,12 @@ public class Enemy : BaseObject
     public float AttackStanceToMoveDistance;
     public float attackDistance;
 
-    public bool IsAvoid;
-
     public Animator Animator;
     public NavMeshAgent NavMeshAgent;
 
     [SerializeField] public StunHandler StunHandler;
+    [SerializeField] public AttackTimeHandler AttackTimeHandler;
+    [SerializeField] public AvoidHandler AvoidHandler;
 
     protected override void Awake()
     {
@@ -40,12 +40,11 @@ public class Enemy : BaseObject
 
     public override void SetUp()
     {
-        states = new State<Enemy>[7];
+        states = new State<Enemy>[6];
         states[(int)EnemyState.Idle] = new IdleState();
         states[(int)EnemyState.Walk] = new WalkState();
         states[(int)EnemyState.AttackStance] = new AttackStanceState();
         states[(int)EnemyState.Attack] = new AttackState();
-        states[(int)EnemyState.AvoidAttack] = new AvoidAttackState();
         states[(int)EnemyState.Damaged] = new DamagedState();
         states[(int)EnemyState.Stuned] = new StunedState();
 

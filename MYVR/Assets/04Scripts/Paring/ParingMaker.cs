@@ -26,20 +26,8 @@ public class ParingMaker : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
     }
-    
-    
-    void Start()
-    {
-        
-    }
 
-
-    
-    
-    
-    
-
-    public void SpawnSwordParing( float paringTime, GameObject caller)
+    public void SpawnSwordParing(float paringTime, GameObject caller, float zAngle)
     {
         if (caller == null) return;
 
@@ -57,16 +45,17 @@ public class ParingMaker : MonoBehaviour
         plane.transform.position = spawnPos;
 
         // 🔹 caller 쪽 바라보기
+        // z값 매개변수 인자로 초기화 추가함.
         Quaternion lookRotation = Quaternion.LookRotation(caller.transform.position - spawnPos);
-        float randomZ = Random.Range(0f, 360f);
-        Quaternion zRoll = Quaternion.AngleAxis(randomZ, (caller.transform.position - spawnPos).normalized);
+        Quaternion zRoll = Quaternion.AngleAxis(zAngle, (caller.transform.position - spawnPos).normalized);
         plane.transform.rotation = zRoll * lookRotation;
 
-        plane.GetComponent<Paring>().ShrinkOverTime(paringTime,caller);
+        plane.GetComponent<Paring>().ShrinkOverTime(paringTime, caller);
         plane.transform.SetParent(transform, worldPositionStays: true);
     }
 
-    
+
+
 
     public void SpawnBulletParing(float paringTime, GameObject caller)
     {
