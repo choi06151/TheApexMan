@@ -18,6 +18,10 @@ public class WeaponControl : MonoBehaviour
     public GameObject leftThrowObjectSlot;
     public GameObject rightThrowObjectSlot;
     
+    public GameObject leftLongWordSlot;
+    public GameObject rightLongWordSlot;
+    
+    
     private GameObject _leftSpawnedWeapon;
     private GameObject _rightSpawnedWeapon;
 
@@ -101,21 +105,28 @@ public class WeaponControl : MonoBehaviour
     {
        
         //만약 장검상태에서 바꾼경우
-        if (PlayerStatus.instance._leftWeapon == PlayerStatus.WeaponType.LongSword ||
-            PlayerStatus.instance._leftWeapon == PlayerStatus.WeaponType.LongSword)
+        if (PlayerStatus.instance.CheckPlayerHasLongSword())// 장검을 장착중이라면 
         {
-            PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.None;
-            if (_leftSpawnedWeapon != null)
+            if (type == PlayerStatus.WeaponType.None)
             {
-                _leftSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+                PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.None;
+                if (_leftSpawnedWeapon != null)
+                {
+                    _leftSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+                }
+
+                PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.None;
+
+                if (_rightSpawnedWeapon != null)
+                {
+                    _rightSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+                }
             }
-
-            PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.None;
-
-            if (_rightSpawnedWeapon != null)
+            else
             {
-                _rightSpawnedWeapon.GetComponent<DissolveController>().OffEffect(0.2f);
+                return;
             }
+           
         }
 
 
@@ -224,7 +235,7 @@ public class WeaponControl : MonoBehaviour
             _leftSpawnedWeapon = Instantiate(data.prefab);
             
             PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.LongSword;
-            
+            PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.LongSword;
             
            
             
@@ -236,7 +247,7 @@ public class WeaponControl : MonoBehaviour
         {
             _rightSpawnedWeapon = Instantiate(data.prefab);
             
-            
+            PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.LongSword;
             PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.LongSword;
             
             

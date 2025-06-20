@@ -41,8 +41,18 @@ public class DissolveController : MonoBehaviour
         
         if (dissolveMat == null)
         {
-            var ren = GetComponent<Renderer>();
-            if (ren != null) dissolveMat = ren.material;   // 인스턴스 복제
+            Renderer ren = GetComponent<Renderer>();
+
+            if (ren == null)
+            {
+                // 자식 중에서 Renderer 찾아오기
+                ren = GetComponentInChildren<Renderer>();
+            }
+
+            if (ren != null)
+            {
+                dissolveMat = ren.material; // material은 인스턴스 복제
+            }
         }
 
         isFinised = false;

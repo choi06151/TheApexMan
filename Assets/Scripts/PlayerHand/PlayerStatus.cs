@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Net.Http.Headers;
 using UnityEngine;
 
 public class PlayerStatus : MonoBehaviour
@@ -141,6 +140,14 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
+    public bool CheckPlayerHasLongSword()
+    {
+        if (_leftWeapon == WeaponType.LongSword || _rightWeapon == WeaponType.LongSword) //플레이어가 장검장착인지
+        {
+            return true;
+        }
+        return false;
+    }
     public void Testsetting()
     {
         EquipNewWeapon(true, WeaponType.ShortSword, ArmoryScript.instance.shortSwords[0]);

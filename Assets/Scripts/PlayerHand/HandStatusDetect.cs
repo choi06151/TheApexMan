@@ -144,16 +144,23 @@ public class HandStatusDetectScript : MonoBehaviour
         
 
         float distance = Vector3.Distance(leftHandWrist.position, rightHandWrist.position);
-        RigTest.instance.callDebug(distance.ToString()+"\n"+_leftDetectedGesture.ToString());
+        RigTest.instance.callDebug(_leftIndex+"\n"+_leftMiddle+"\n"+_leftRing+"\n"+_leftDetectedGesture);
         if (_leftDetectedGesture == HandGesture.Fist && _rightDetectedGesture == HandGesture.Fist&&distance<=0.14f)
         {
             _distanceTimer += Time.deltaTime;
 
             if (_distanceTimer >= _longSwordThreshold &&
-                PlayerStatus.instance._leftWeapon != PlayerStatus.WeaponType.LongSword &&
-                PlayerStatus.instance._rightWeapon != PlayerStatus.WeaponType.LongSword)
+                !PlayerStatus.instance.CheckPlayerHasLongSword())
             {
-                WeaponControl.instance.EquipLongSword(false); // 예시: 오른손 주손으로 장착
+                if (leftHandWrist.transform.position.y > rightHandWrist.transform.position.y)//주손결정
+                {
+                    WeaponControl.instance.EquipLongSword(true); 
+                }
+                else
+                {
+                    WeaponControl.instance.EquipLongSword(false); 
+                }
+                
                 _distanceTimer = 0; // 재장착 방지용 초기화
             }
         }
@@ -244,8 +251,10 @@ public class HandStatusDetectScript : MonoBehaviour
                 }
                 case HandGesture.Fist:
                 {
-                    
+                 
                     WeaponControl.instance.CreateWeapon(true, PlayerStatus.WeaponType.ShortSword);
+                    
+                        
                     break;
                 }
                 case HandGesture.Scissors:
