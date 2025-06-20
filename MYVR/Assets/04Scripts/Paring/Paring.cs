@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class Paring : MonoBehaviour
@@ -51,18 +51,18 @@ public class Paring : MonoBehaviour
         
         foreach (Collider hit in hits)
         {
-            if (hit.CompareTag("PlayerWeapon"))
-            {
-                Debug.Log("🎯 패링 성공! " + hit.name);
-                // 필요하다면 이벤트나 연출 추가 가능
-                //caller.getcomponent 
-                return;
-            }
-            else if(hit.CompareTag("Player"))
-            {
-                Debug.Log("🎯 패링 실패 데미지 얻음! " + hit.name);
-                return;
-            }
+            //if (hit.CompareTag("PlayerWeapon"))
+            //{
+            //    Debug.Log("🎯 패링 성공! " + hit.name);
+            //    // 필요하다면 이벤트나 연출 추가 가능
+            //    //caller.getcomponent 
+            //    return;
+            //}
+            //else if(hit.CompareTag("Player"))
+            //{
+            //    Debug.Log("🎯 패링 실패 데미지 얻음! " + hit.name);
+            //    return;
+            //}
         }
     }
 }

@@ -39,20 +39,25 @@ public class AttackState : State<Enemy>
         {
             enemy.ChangeState(EnemyState.Stuned);
         }
-        if (Input.GetKeyDown(KeyCode.R))
+
+        if(!enemy.IsAvoid)
         {
-            if (_curAvoidCount < _maxAvoidCount)
+            if (Input.GetKeyDown(KeyCode.R))
             {
-                enemy.ChangeState(EnemyState.Damaged);
-                _curAvoidCount++;
-                return;
-            }
-            else
-            {
-                enemy.ChangeState(EnemyState.AvoidAttack);
-                _maxAvoidCount = Random.Range(2, 8);
-                _curAvoidCount = 0;
-                return;
+                if (_curAvoidCount < _maxAvoidCount)
+                {
+                    enemy.ChangeState(EnemyState.Damaged);
+                    _curAvoidCount++;
+                    return;
+                }
+                else
+                {
+                    //enemy.ChangeState(EnemyState.AvoidAttack);
+                    enemy.IsAvoid = true;
+                    _maxAvoidCount = Random.Range(2, 4);
+                    _curAvoidCount = 0;
+                    return;
+                }
             }
         }
     }

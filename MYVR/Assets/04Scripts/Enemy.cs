@@ -18,6 +18,8 @@ public class Enemy : BaseObject
     public float AttackStanceToMoveDistance;
     public float attackDistance;
 
+    public bool IsAvoid;
+
     public Animator Animator;
     public NavMeshAgent NavMeshAgent;
 

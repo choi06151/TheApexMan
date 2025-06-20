@@ -20,27 +20,24 @@ public class DamagedState : State<Enemy>
 
     public override void Execute(Enemy enemy)
     {
-        if (Input.GetKeyDown(KeyCode.R))
+        if(enemy.IsAvoid)
         {
-            if (_curAvoidCount < _maxAvoidCount)
+            if (Input.GetKeyDown(KeyCode.R))
             {
-                enemy.ChangeState(EnemyState.Damaged);
-                _curAvoidCount++;
-                return;
-            }
-            else
-            {
-                _maxAvoidCount = Random.Range(2, 8);
-                _curAvoidCount=0;
-                float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
-
-                if (distance <= enemy.attackDistance)
+                if (_curAvoidCount < _maxAvoidCount)
                 {
-                    enemy.ChangeState(EnemyState.AvoidAttack);
+                    enemy.ChangeState(EnemyState.Damaged);
+                    _curAvoidCount++;
                     return;
                 }
+                else
+                {
+                    enemy.IsAvoid = true;
+                    _maxAvoidCount = Random.Range(2, 8);
+                    _curAvoidCount = 0;
+                }
             }
-        }
+        }       
     }
 
     public override void FixedExecute(Enemy enemy)
