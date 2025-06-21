@@ -543,6 +543,7 @@ GameObject:
   - component: {fileID: 1418458453}
   - component: {fileID: 1418458454}
   - component: {fileID: 1418458455}
+  - component: {fileID: 1418458456}
   m_Layer: 0
   m_Name: StatusHandlers
   m_TagString: Untagged
@@ -609,6 +610,21 @@ MonoBehaviour:
   _minDamagedAvoidCount: 2
   _maxAttackAvoidCount: 4
   _minAttackAvoidCount: 2
+  _enemy: {fileID: 5866666021043172251}
+--- !u!114 &1418458456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418458451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5d5bfed67694264d8bddc6506155ac2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxHealth: 999999
+  IsDamaged: 0
   _enemy: {fileID: 5866666021043172251}
 --- !u!1 &1481371793
 GameObject:
@@ -786,6 +802,7 @@ MonoBehaviour:
   StunHandler: {fileID: 0}
   AttackTimeHandler: {fileID: 0}
   AvoidHandler: {fileID: 0}
+  DamageHandler: {fileID: 0}
 --- !u!195 &1764055046
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -14144,6 +14161,7 @@ MonoBehaviour:
   StunHandler: {fileID: 1418458453}
   AttackTimeHandler: {fileID: 1418458454}
   AvoidHandler: {fileID: 1418458455}
+  DamageHandler: {fileID: 1418458456}
 --- !u!114 &5866666021043172252
 MonoBehaviour:
   m_ObjectHideFlags: 0

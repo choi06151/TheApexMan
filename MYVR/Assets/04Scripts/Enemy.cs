@@ -24,6 +24,7 @@ public class Enemy : BaseObject
     [SerializeField] public StunHandler StunHandler;
     [SerializeField] public AttackTimeHandler AttackTimeHandler;
     [SerializeField] public AvoidHandler AvoidHandler;
+    [SerializeField] public DamageHandler DamageHandler;
 
     protected override void Awake()
     {

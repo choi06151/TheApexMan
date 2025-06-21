@@ -49,14 +49,8 @@ public class AttackState : State<Enemy>
             enemy.ChangeState(EnemyState.Stuned);
         }
 
-
-        if (!enemy.AvoidHandler.IsAvoid)
-        {
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                enemy.AvoidHandler.GetDamagedWhileAttackState();
-            }
-        }
+        if (enemy.DamageHandler.IsDamaged)
+            enemy.AvoidHandler.GetDamagedWhileAttackState();
     }
 
     public override void FixedExecute(Enemy enemy)
@@ -68,6 +62,7 @@ public class AttackState : State<Enemy>
         if (enemy.AvoidHandler.IsAvoid)
         {
             enemy.AvoidHandler.ResetIsAvoid();
+            enemy.DamageHandler.ResetIsDamaged();
         }
     }
 }

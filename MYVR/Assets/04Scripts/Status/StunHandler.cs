@@ -11,6 +11,11 @@ public class StunHandler : MonoBehaviour
 
     [SerializeField] private Enemy _enemy;
 
+    public void ParingSuccessed()
+    {
+
+    }
+
     public void StartStun(float duration = 0.5f)
     {
         if (_stunCoroutine != null)

@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class AttackTimeHandler : MonoBehaviour
 {
     [SerializeField] private Enemy _enemy;
 
-    [Header("ÃßÈÄ »óÀ§ °ü¸®ÀÚ°¡ ÃÊ±âÈ­")]
+    [Header("ì¶”í›„ ìƒìœ„ ê´€ë¦¬ìê°€ ì´ˆê¸°í™”")]
     [SerializeField] private float _minWaitTime = 1f;
     [SerializeField] private float _maxWaitTime = 2f;
 
@@ -17,6 +17,16 @@ public class AttackTimeHandler : MonoBehaviour
     private void OnEnable()
     {
         StartAttackTimer(); 
+    }
+
+    public void SetAvoidAttack()
+    {
+        if (_attackTimerRoutine != null)
+        {
+            StopCoroutine(_attackTimerRoutine);
+            _attackTimerRoutine = null;
+        }
+        _canAttack = true;
     }
 
     public void StartAttackTimer()

@@ -17,12 +17,14 @@ public class AvoidHandler : MonoBehaviour
     private int _curAttackAvoidCount;
 
     [SerializeField] private Enemy _enemy;
+    private AttackTimeHandler _attackTimeHandler;
 
     private bool _isAvoid;
     public bool IsAvoid => _isAvoid;
 
     private void Awake()
     {
+        _attackTimeHandler = GetComponent<AttackTimeHandler>();
         _damagedAvoidCount = Random.Range(_minDamagedAvoidCount, _maxDamagedAvoidCount);
         _attackAvoidCount = Random.Range(_minAttackAvoidCount, _maxAttackAvoidCount);
     }
@@ -46,11 +48,11 @@ public class AvoidHandler : MonoBehaviour
         else
         {
             _isAvoid = true;
+            _attackTimeHandler.SetAvoidAttack();
         }
     }
     public void GetDamagedWhileAttackState()
     {
-
         if (_curAttackAvoidCount < _attackAvoidCount)
         {
             _enemy.ChangeState(EnemyState.Damaged);

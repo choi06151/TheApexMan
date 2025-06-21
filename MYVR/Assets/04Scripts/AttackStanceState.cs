@@ -19,12 +19,10 @@ public class AttackStanceState : State<Enemy>
 
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
-        if(!enemy.AvoidHandler.IsAvoid)
+
+        if (enemy.DamageHandler.IsDamaged)
         {
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                enemy.ChangeState(EnemyState.Damaged);
-            }
+            enemy.ChangeState(EnemyState.Damaged);
         }
 
         if (distance <= enemy.attackDistance)

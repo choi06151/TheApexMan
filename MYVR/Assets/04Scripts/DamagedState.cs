@@ -16,12 +16,9 @@ public class DamagedState : State<Enemy>
 
     public override void Execute(Enemy enemy)
     {
-        if (!enemy.AvoidHandler.IsAvoid)
+        if (enemy.DamageHandler.IsDamaged)
         {
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                enemy.AvoidHandler.GetDamagedWhileDamagedState();
-            }
+            enemy.AvoidHandler.GetDamagedWhileDamagedState();
         }
     }
 
@@ -31,5 +28,6 @@ public class DamagedState : State<Enemy>
 
     public override void Exit(Enemy enemy)
     {
+        enemy.DamageHandler.ResetIsDamaged();
     }
 }
