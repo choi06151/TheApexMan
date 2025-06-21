@@ -226,10 +226,11 @@ public class HandStatusDetectScript : MonoBehaviour
        
        
      
-        if (Input.GetKeyDown(KeyCode.Alpha4))
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             Debug.Log(_leftCurrentGesture);
-            
+
+            DialogueText.Instance.ShowDialogue("Welcome Master, I'm Waiting..");
         }
         
     }
