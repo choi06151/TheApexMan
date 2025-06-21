@@ -22,16 +22,20 @@ public class AttackState : State<Enemy>
 
         randomAttackIndex = Random.Range(0, 2);
         float rot = 0;
+        Vector3 addPos = Vector3.zero;
         switch(randomAttackIndex)
         {
             case 0:
                 rot = 15f;
+                addPos = new Vector3(-0.1f,-0.7f,0f);
                 break;
             case 1:
-                rot = -40f;
+                rot = -49f;
+                addPos = new Vector3(0f, -0.7f, 0f);
                 break;
         }
-        ParingMaker.instance.SpawnSwordParing(0.5f, enemy.gameObject, rot);
+
+        ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, rot, addPos);
     }
 
     public override void Execute(Enemy enemy)
@@ -44,10 +48,8 @@ public class AttackState : State<Enemy>
             _curTime = -10f;
         }
 
-        if(Input.GetKeyDown(KeyCode.T))
-        {
+        if(enemy.StunHandler.IsStunned)
             enemy.ChangeState(EnemyState.Stuned);
-        }
 
         if (enemy.DamageHandler.IsDamaged)
             enemy.AvoidHandler.GetDamagedWhileAttackState();

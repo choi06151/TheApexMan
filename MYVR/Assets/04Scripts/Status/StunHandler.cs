@@ -11,9 +11,15 @@ public class StunHandler : MonoBehaviour
 
     [SerializeField] private Enemy _enemy;
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.T))
+            ParingSuccessed();
+    }
+
     public void ParingSuccessed()
     {
-
+        _isStunned = true;
     }
 
     public void StartStun(float duration = 0.5f)

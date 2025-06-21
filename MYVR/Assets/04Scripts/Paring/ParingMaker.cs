@@ -27,7 +27,7 @@ public class ParingMaker : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void SpawnSwordParing(float paringTime, GameObject caller, float zAngle)
+    public void SpawnSwordParing(float paringTime, GameObject caller, float zAngle, Vector3 addPos)
     {
         if (caller == null) return;
 
@@ -37,8 +37,7 @@ public class ParingMaker : MonoBehaviour
         // ✅ caller 방향으로 0.4m 전진한 위치
         Vector3 toCallerDir = (caller.transform.position - cam.position).normalized;
         float forwardDistance = 0.7f;
-        float yOffset = Random.Range(0f, 0.2f);
-        Vector3 spawnPos = cam.position + toCallerDir * forwardDistance + cam.up * yOffset;
+        Vector3 spawnPos = cam.position + toCallerDir * forwardDistance + cam.up + addPos;
 
         // 🔹 plane 생성
         GameObject plane = Instantiate(paringPrefab);
@@ -48,7 +47,6 @@ public class ParingMaker : MonoBehaviour
         // z값 매개변수 인자로 초기화 추가함.
         Quaternion lookRotation = Quaternion.LookRotation(caller.transform.position - spawnPos);
         Quaternion zRoll = Quaternion.AngleAxis(zAngle, (caller.transform.position - spawnPos).normalized);
-        //plane.transform.rotation = zRoll * lookRotation;
 
         //추가부분 x,y축 회전 0
         Vector3 rot = (zRoll * lookRotation).eulerAngles;

@@ -12,10 +12,11 @@ public class StunedState : State<Enemy>
 
     public override void Execute(Enemy enemy)
     {
-        if (Input.GetKeyDown(KeyCode.R))
+        if (enemy.DamageHandler.IsDamaged)
         {
             int random = Random.Range(0, 8);
             enemy.Animator.Play($"Stun{random}",0, 1);
+            enemy.DamageHandler.ResetIsDamaged();
         }
 
         if(!enemy.StunHandler.IsStunned)
