@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StunedState : State<Enemy>
+public class StunedState : State<Enemy1>
 {
-    public override void Enter(Enemy enemy)
+    public override void Enter(Enemy1 enemy)
     {
         Debug.Log("StunedState");
         enemy.StunHandler.StartStun(2f);
     }
 
-    public override void Execute(Enemy enemy)
+    public override void Execute(Enemy1 enemy)
     {
         if (enemy.DamageHandler.IsDamaged)
         {
@@ -21,15 +21,15 @@ public class StunedState : State<Enemy>
 
         if(!enemy.StunHandler.IsStunned)
         {
-            enemy.ChangeState(EnemyState.AttackStance);
+            enemy.ChangeState(Enemy1State.AttackStance);
         }
     }
 
-    public override void FixedExecute(Enemy enemy)
+    public override void FixedExecute(Enemy1 enemy)
     {
     }
 
-    public override void Exit(Enemy enemy)
+    public override void Exit(Enemy1 enemy)
     {
     }
 }

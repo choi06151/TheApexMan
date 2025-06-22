@@ -9,7 +9,7 @@ public class StunHandler : MonoBehaviour
 
     public bool IsStunned => _isStunned;
 
-    [SerializeField] private Enemy _enemy;
+    [SerializeField] private Enemy1 _enemy;
 
     private void Update()
     {

@@ -4,14 +4,14 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Playables;
 
-public enum EnemyState
+public enum Enemy3State
 {
-    Idle, Walk, AttackStance, Attack, Damaged, Stuned 
+    Idle, Walk, AttackStance, Attack, Damaged, Stuned
 }
-public class Enemy : BaseObject
+public class Enemy3 : BaseObject
 {
-    public State<Enemy>[] states;
-    public StateMachine<Enemy> stateMachine;
+    public State<Enemy3>[] states;
+    public StateMachine<Enemy3> stateMachine;
 
     public GameObject Target;
     public float moveToAttackStanceDistance;
@@ -41,16 +41,16 @@ public class Enemy : BaseObject
 
     public override void SetUp()
     {
-        states = new State<Enemy>[6];
-        states[(int)EnemyState.Idle] = new IdleState();
-        states[(int)EnemyState.Walk] = new WalkState();
-        states[(int)EnemyState.AttackStance] = new AttackStanceState();
-        states[(int)EnemyState.Attack] = new AttackState();
-        states[(int)EnemyState.Damaged] = new DamagedState();
-        states[(int)EnemyState.Stuned] = new StunedState();
+        states = new State<Enemy3>[6];
+        states[(int)Enemy1State.Idle] = new IdleState();
+        states[(int)Enemy1State.Walk] = new WalkState();
+        states[(int)Enemy1State.AttackStance] = new AttackStanceState();
+        states[(int)Enemy1State.Attack] = new AttackState();
+        states[(int)Enemy1State.Damaged] = new DamagedState();
+        states[(int)Enemy1State.Stuned] = new StunedState();
 
-        stateMachine = new StateMachine<Enemy>();
-        stateMachine.SetUp(this, states[(int)EnemyState.Idle]);
+        stateMachine = new StateMachine<Enemy3>();
+        stateMachine.SetUp(this, states[(int)Enemy1State.Idle]);
     }
 
     public override void Updated()
@@ -63,7 +63,7 @@ public class Enemy : BaseObject
         stateMachine.FixedExecute();
     }
 
-    public void ChangeState(EnemyState newState)
+    public void ChangeState(Enemy1State newState)
     {
         stateMachine.ChangeState(states[(int)newState]);
     }

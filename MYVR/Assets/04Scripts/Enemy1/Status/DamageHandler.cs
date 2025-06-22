@@ -12,7 +12,7 @@ public class DamageHandler : MonoBehaviour
     private bool _isDamaged;
     public bool IsDamaged => _isDamaged;
 
-    [SerializeField] private Enemy _enemy;
+    [SerializeField] private Enemy1 _enemy;
 
     private AvoidHandler _avoidHandler;
 

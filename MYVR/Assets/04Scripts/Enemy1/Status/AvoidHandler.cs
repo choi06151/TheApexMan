@@ -16,7 +16,7 @@ public class AvoidHandler : MonoBehaviour
     private int _attackAvoidCount;
     private int _curAttackAvoidCount;
 
-    [SerializeField] private Enemy _enemy;
+    [SerializeField] private Enemy1 _enemy;
     private AttackTimeHandler _attackTimeHandler;
 
     private bool _isAvoid;
@@ -42,7 +42,7 @@ public class AvoidHandler : MonoBehaviour
     {
         if (_curDamagedAvoidCount < _damagedAvoidCount)
         {
-            _enemy.ChangeState(EnemyState.Damaged);
+            _enemy.ChangeState(Enemy1State.Damaged);
             _curDamagedAvoidCount++;
         }
         else
@@ -55,7 +55,7 @@ public class AvoidHandler : MonoBehaviour
     {
         if (_curAttackAvoidCount < _attackAvoidCount)
         {
-            _enemy.ChangeState(EnemyState.Damaged);
+            _enemy.ChangeState(Enemy1State.Damaged);
             _curAttackAvoidCount++;
         }
         else

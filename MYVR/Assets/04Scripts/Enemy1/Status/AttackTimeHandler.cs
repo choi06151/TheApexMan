@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class AttackTimeHandler : MonoBehaviour
 {
-    [SerializeField] private Enemy _enemy;
+    [SerializeField] private Enemy1 _enemy;
 
     [Header("추후 상위 관리자가 초기화")]
     [SerializeField] private float _minWaitTime = 1f;

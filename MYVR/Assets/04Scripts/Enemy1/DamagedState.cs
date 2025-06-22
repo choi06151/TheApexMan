@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DamagedState : State<Enemy>
+public class DamagedState : State<Enemy1>
 {
-    public override void Enter(Enemy enemy)
+    public override void Enter(Enemy1 enemy)
     {
         Debug.Log("DamagedState");
         enemy.NavMeshAgent.isStopped = true;
@@ -14,7 +14,7 @@ public class DamagedState : State<Enemy>
         enemy.Animator.Play($"Damaged{random}", 0, 0);
     }
 
-    public override void Execute(Enemy enemy)
+    public override void Execute(Enemy1 enemy)
     {
         if (enemy.DamageHandler.IsDamaged)
         {
@@ -22,11 +22,11 @@ public class DamagedState : State<Enemy>
         }
     }
 
-    public override void FixedExecute(Enemy enemy)
+    public override void FixedExecute(Enemy1 enemy)
     {
     }
 
-    public override void Exit(Enemy enemy)
+    public override void Exit(Enemy1 enemy)
     {
         enemy.DamageHandler.ResetIsDamaged();
     }

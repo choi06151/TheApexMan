@@ -4,17 +4,17 @@ using UnityEngine;
 
 public class AnimationEvent : MonoBehaviour
 {
-    public Enemy Enemy;
+    public Enemy1 Enemy;
 
     private void Awake()
     {
-        Enemy = GetComponent<Enemy>();
+        Enemy = GetComponent<Enemy1>();
     }
 
-    public void ChangeToAttackStance() => Enemy.ChangeState(EnemyState.AttackStance);
+    public void ChangeToAttackStance() => Enemy.ChangeState(Enemy1State.AttackStance);
     public void DoRunAndRoll()
     {
         Destroy(Enemy.GetComponent<Rigidbody>());
-        Enemy.ChangeState(EnemyState.Walk);
+        Enemy.ChangeState(Enemy1State.Walk);
     }
 }

@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AttackStanceState : State<Enemy>
+public class AttackStanceState : State<Enemy1>
 {
-    public override void Enter(Enemy enemy)
+    public override void Enter(Enemy1 enemy)
     {
         Debug.Log("AttackStanceState");
         enemy.Animator.Play("Movement", 0, 0f);
@@ -13,7 +13,7 @@ public class AttackStanceState : State<Enemy>
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
-    public override void Execute(Enemy enemy)
+    public override void Execute(Enemy1 enemy)
     {
         if (enemy.Target == null) return;
 
@@ -22,14 +22,14 @@ public class AttackStanceState : State<Enemy>
 
         if (enemy.DamageHandler.IsDamaged)
         {
-            enemy.ChangeState(EnemyState.Damaged);
+            enemy.ChangeState(Enemy1State.Damaged);
         }
 
         if (distance <= enemy.attackDistance)
         {
             if(enemy.AttackTimeHandler.CanAttack)
             {
-                enemy.ChangeState(EnemyState.Attack);
+                enemy.ChangeState(Enemy1State.Attack);
                 enemy.AttackTimeHandler.ResetAttackFlag();
             }
 
@@ -40,7 +40,7 @@ public class AttackStanceState : State<Enemy>
         }
         else if (distance >= enemy.AttackStanceToMoveDistance)
         {
-            enemy.ChangeState(EnemyState.Walk);
+            enemy.ChangeState(Enemy1State.Walk);
             return;
         }
 
@@ -50,11 +50,11 @@ public class AttackStanceState : State<Enemy>
         enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
     }
 
-    public override void FixedExecute(Enemy enemy)
+    public override void FixedExecute(Enemy1 enemy)
     {
     }
 
-    public override void Exit(Enemy enemy)
+    public override void Exit(Enemy1 enemy)
     {
     }
 }
