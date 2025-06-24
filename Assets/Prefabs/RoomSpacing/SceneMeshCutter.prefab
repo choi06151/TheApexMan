@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6991249044879483158}
   - component: {fileID: 5457798091269879982}
   - component: {fileID: 5442122654514354639}
+  - component: {fileID: 4895156335728343249}
   m_Layer: 0
   m_Name: SceneMeshCutter
   m_TagString: Untagged
@@ -50,7 +51,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7685191679585889688}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -100,7 +101,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -118,3 +119,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ffa458cde0d38f40a16e758638a5e1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  brokenMaterial: {fileID: 2100000, guid: 269817710844ddc4fb07bc8ee29bae4f, type: 2}
+  brokenMesh: {fileID: 0}
+  explosionForce: 150
+  explosionRadius: 1.5
+  upwardsModifier: 0.2
+--- !u!54 &4895156335728343249
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7685191679585889688}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

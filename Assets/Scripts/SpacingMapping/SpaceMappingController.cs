@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using Meta.XR.MRUtilityKit;
 
 public class SpaceMappingController : MonoBehaviour
 {
@@ -13,125 +15,15 @@ public class SpaceMappingController : MonoBehaviour
     [Header("Generation Settings")]
     public bool generateOnStart = true;
 
+    private Vector2 roomGridSize;
+    private Vector3 roomGridCenter;
+
     private void Start()
     {
         if (generateOnStart)
         {
             GenerateFromTaggedSceneMesh();
         }
-    }
-
-    public void GenerateCubesFromMesh()
-    {
-        DialogueText.Instance.ShowDialogue("Welcome Master, I'm Waiting..");
-        if (_sceneMeshObject == null)
-        {
-            Debug.LogError("Scene mesh object is not assigned.");
-            return;
-        }
-
-        MeshFilter meshFilter = _sceneMeshObject.GetComponent<MeshFilter>();
-        if (meshFilter == null || meshFilter.sharedMesh == null)
-        {
-            Debug.LogError("Scene mesh does not have a valid MeshFilter.");
-            return;
-        }
-
-        Mesh mesh = meshFilter.sharedMesh;
-        Vector3[] vertices = mesh.vertices;
-        int[] triangles = mesh.triangles;
-
-        Transform parent = new GameObject("GeneratedCubes").transform;
-        parent.SetParent(transform);
-        parent.localPosition = Vector3.zero;
-
-        HashSet<Vector3> createdPositions = new HashSet<Vector3>();
-
-        Vector3 min = Vector3.positiveInfinity;
-        Vector3 max = Vector3.negativeInfinity;
-
-        // 1차 생성
-        for (int i = 0; i < triangles.Length; i += 3)
-        {
-            Vector3 v1 = _sceneMeshObject.transform.TransformPoint(vertices[triangles[i]]);
-            Vector3 v2 = _sceneMeshObject.transform.TransformPoint(vertices[triangles[i + 1]]);
-            Vector3 v3 = _sceneMeshObject.transform.TransformPoint(vertices[triangles[i + 2]]);
-
-            Vector3 center = (v1 + v2 + v3) / 3f;
-            Vector3 quantized = Quantize(center);
-
-            if (createdPositions.Contains(quantized))
-                continue;
-
-            createdPositions.Add(quantized);
-            CreateCube(quantized, parent);
-
-            min = Vector3.Min(min, quantized);
-            max = Vector3.Max(max, quantized);
-        }
-
-        // 2차 보정 (빈 공간 채우기)
-        for (float x = min.x; x <= max.x; x += cubeSize)
-        {
-            for (float y = min.y; y <= max.y; y += cubeSize)
-            {
-                for (float z = min.z; z <= max.z; z += cubeSize)
-                {
-                    Vector3 pos = new Vector3(x, y, z);
-                    if (!createdPositions.Contains(pos))
-                    {
-                        // 주변에 큐브가 일정 개수 이상 있으면 보충
-                        int neighborCount = CountNeighbors(pos, createdPositions);
-                        if (neighborCount >= 2) // 기준은 상황에 따라 조절
-                        {
-                            createdPositions.Add(pos);
-                            CreateCube(pos, parent);
-                        }
-                    }
-                }
-            }
-        }
-
-        Debug.Log($"Total Cubes Created: {createdPositions.Count}");
-    }
-
-    private Vector3 Quantize(Vector3 v)
-    {
-        return new Vector3(
-            Mathf.Round(v.x / cubeSize) * cubeSize,
-            Mathf.Round(v.y / cubeSize) * cubeSize,
-            Mathf.Round(v.z / cubeSize) * cubeSize
-        );
-    }
-
-    private void CreateCube(Vector3 position, Transform parent)
-    {
-        GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        cube.transform.SetParent(parent);
-        cube.transform.position = position;
-        cube.transform.localScale = Vector3.one * cubeSize;
-        cube.tag = "SceneCube"; 
-        if (cubeMaterial != null)
-            cube.GetComponent<Renderer>().material = cubeMaterial;
-    }
-
-    private int CountNeighbors(Vector3 center, HashSet<Vector3> positions)
-    {
-        int count = 0;
-        Vector3[] directions = {
-            Vector3.right, Vector3.left,
-            Vector3.up, Vector3.down,
-            Vector3.forward, Vector3.back
-        };
-
-        foreach (var dir in directions)
-        {
-            Vector3 neighbor = center + dir * cubeSize;
-            if (positions.Contains(neighbor))
-                count++;
-        }
-
-        return count;
     }
 
     public void GenerateFromTaggedSceneMesh()
@@ -144,6 +36,140 @@ public class SpaceMappingController : MonoBehaviour
             return;
         }
 
-        GenerateCubesFromMesh();
+        GenerateRoomCubes();
+    }
+
+    public void GenerateRoomCubes()
+    {
+        var room = MRUK.Instance.GetCurrentRoom();
+        if (room == null)
+        {
+            Debug.LogError("MRUK Room 정보를 찾을 수 없습니다.");
+            return;
+        }
+
+        Vector3? floorPos = null;
+        Vector3? ceilingPos = null;
+        List<Vector3> wallCenters = new List<Vector3>();
+
+        foreach (var anchor in room.Anchors)
+        {
+            if ((anchor.Label & MRUKAnchor.SceneLabels.FLOOR) != 0)
+                floorPos = anchor.transform.position;
+            else if ((anchor.Label & MRUKAnchor.SceneLabels.CEILING) != 0)
+                ceilingPos = anchor.transform.position;
+            else if ((anchor.Label & MRUKAnchor.SceneLabels.WALL_FACE) != 0)
+                wallCenters.Add(anchor.transform.position);
+        }
+
+        if (floorPos == null || ceilingPos == null || wallCenters.Count < 4)
+        {
+            Debug.LogWarning("FLOOR, CEILING 또는 WALL_FACE 앵커가 부족합니다.");
+            return;
+        }
+
+        float floorY = floorPos.Value.y;
+        float ceilingY = ceilingPos.Value.y;
+        float height = Mathf.Abs(ceilingY - floorY);
+
+        Transform parent = new GameObject("RoomCubeGrid").transform;
+        parent.SetParent(transform);
+
+        roomGridCenter = wallCenters.Aggregate(Vector3.zero, (acc, v) => acc + v) / wallCenters.Count;
+        float maxX = wallCenters.Max(p => Mathf.Abs(p.x - roomGridCenter.x));
+        float maxZ = wallCenters.Max(p => Mathf.Abs(p.z - roomGridCenter.z));
+        roomGridSize = new Vector2(maxX * 2f, maxZ * 2f);
+        roomGridSize *= 1.2f;
+        CreateFlatGridPlane(roomGridCenter, roomGridSize, floorY, parent, isCeiling: false);
+        CreateFlatGridPlane(roomGridCenter, roomGridSize, ceilingY, parent, isCeiling: true);
+
+        if (wallCenters.Count != 4)
+        {
+            Debug.LogError("벽 포인트는 정확히 4개여야 합니다.");
+            return;
+        }
+
+        // 거리 기반으로 마주보는 두 쌍 구하기
+        List<(Vector3 a, Vector3 b, float dist)> pairs = new();
+        for (int i = 0; i < wallCenters.Count; i++)
+        {
+            for (int j = i + 1; j < wallCenters.Count; j++)
+            {
+                float d = Vector3.Distance(wallCenters[i], wallCenters[j]);
+                pairs.Add((wallCenters[i], wallCenters[j], d));
+            }
+        }
+
+        var sorted = pairs.OrderByDescending(p => p.dist).ToList();
+        var pair1 = sorted[0]; // 가장 긴 쌍
+        var pair2 = sorted[1]; // 두 번째 긴 쌍
+
+        Transform wallParent = new GameObject("WallCubes").transform;
+        wallParent.SetParent(transform);
+
+        CreateWallPair(pair1.a, pair1.b, pair1.dist, height, floorY, wallParent);
+        CreateWallPair(pair2.a, pair2.b, pair2.dist, height, floorY, wallParent);
+    }
+
+    private void CreateFlatGridPlane(Vector3 center, Vector2 size, float y, Transform parent, bool isCeiling)
+    {
+        float step = cubeSize;
+        Vector3 origin = new Vector3(center.x - size.x / 2f, y, center.z - size.y / 2f);
+
+        for (float x = 0; x <= size.x; x += step)
+        {
+            for (float z = 0; z <= size.y; z += step)
+            {
+                Vector3 pos = origin + new Vector3(x, 0, z);
+                GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                cube.transform.SetParent(parent);
+                cube.transform.position = pos;
+                cube.transform.localScale = Vector3.one * step;
+                cube.tag = "SceneCube";
+
+                if (cubeMaterial != null)
+                    cube.GetComponent<Renderer>().material = cubeMaterial;
+            }
+        }
+    }
+
+    private void CreateWallPair(Vector3 a, Vector3 b, float length, float height, float floorY, Transform parent)
+    {
+        Vector3 mid = (a + b) / 2f;
+        Vector3 dir = (b - a).normalized;
+        Vector3 perp = Vector3.Cross(Vector3.up, dir).normalized;
+
+        float halfLength = length / 2f;
+
+        // 벽의 중심 기준으로 시작점 계산
+        Vector3 wall1Start = mid + perp * halfLength - dir * halfLength;
+        Vector3 wall2Start = mid - perp * halfLength - dir * halfLength;
+
+        CreateWallStretch(wall1Start, dir, length, height, floorY, parent);
+        CreateWallStretch(wall2Start, dir, length, height, floorY, parent);
+    }
+
+    private void CreateWallStretch(Vector3 startPos, Vector3 alongDir, float length, float height, float floorY, Transform parent)
+    {
+        int widthSteps = Mathf.CeilToInt(length / cubeSize);
+        int heightSteps = Mathf.CeilToInt(height / cubeSize);
+
+        for (int i = 0; i <= widthSteps; i++)
+        {
+            for (int j = 0; j <= heightSteps; j++)
+            {
+                Vector3 pos = startPos + alongDir * (i * cubeSize);
+                pos.y = floorY + j * cubeSize;
+
+                GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                cube.transform.SetParent(parent);
+                cube.transform.position = pos;
+                cube.transform.localScale = Vector3.one * cubeSize;
+                cube.tag = "SceneCube";
+
+                if (cubeMaterial != null)
+                    cube.GetComponent<Renderer>().material = cubeMaterial;
+            }
+        }
     }
 }

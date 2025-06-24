@@ -230,7 +230,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             Debug.Log(_leftCurrentGesture);
 
-            DialogueText.Instance.ShowDialogue("Welcome Master, I'm Waiting..");
+            
         }
         
     }

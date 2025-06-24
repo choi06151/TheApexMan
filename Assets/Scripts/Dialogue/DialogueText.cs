@@ -35,25 +35,46 @@ public class DialogueText : MonoBehaviour
         
     }
 
-    public void ShowDialogue(string dialogue)
+    public void PrintDebug(String debugText)
+    {
+       
+        subtitlePanel.SetActive(true);
+        subtitleText.text=debugText;
+    }
+    
+    
+    public void ShowDialogue(DialogueData data)
     {
         if (_typingCoroutine != null)
             StopCoroutine(_typingCoroutine);
 
+        AppereanceController.Instance.ChangeToSpeechMode();
+        
         subtitlePanel.SetActive(true);
-        _typingCoroutine = StartCoroutine(TypeText(dialogue));
+        _typingCoroutine = StartCoroutine(TypeAndSpeak(data));
     }
 
-    private IEnumerator TypeText(string text)
+    private IEnumerator TypeAndSpeak(DialogueData data)
     {
         subtitleText.text = "";
-        foreach (char c in text)
+
+        // 사운드 재생 (동시)
+        if (data.audioClip != null)
+        {
+            SoundManager.Instance.PlaySound(data.audioClip);
+        }
+
+        foreach (char c in data.text)
         {
             subtitleText.text += c;
             yield return new WaitForSeconds(typingSpeed);
         }
 
-        yield return new WaitForSeconds(2f);
+        // 음성 길이에 맞춰 유지 (없으면 2초 유지)
+        float waitTime = data.audioClip != null ? data.audioClip.length : 2f;
+        yield return new WaitForSeconds(waitTime);
+
         subtitlePanel.SetActive(false);
+        AppereanceController.Instance.ChangeToDefaultMode();
     }
 }
