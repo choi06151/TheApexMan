@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,7 +11,10 @@ public class DialogueText : MonoBehaviour
     
     public static DialogueText Instance { get; private set; }
 
+    
     [Header("UI Components")]
+    
+    public List<DialogueData>dialogueDatas=new List<DialogueData>();
     public GameObject subtitlePanel;    // 패널 오브젝트 (비활성화 가능)
     public TextMeshProUGUI  subtitleText;           // Text UI
     public float typingSpeed = 0.05f;   // 글자 출력 속도
@@ -43,15 +47,15 @@ public class DialogueText : MonoBehaviour
     }
     
     
-    public void ShowDialogue(DialogueData data)
+    public void ShowDialogue(int dataidx)
     {
         if (_typingCoroutine != null)
             StopCoroutine(_typingCoroutine);
 
         AppereanceController.Instance.ChangeToSpeechMode();
-        
+        ConsoleAppereanceControl.Instance.ChangeToSpeechMode();
         subtitlePanel.SetActive(true);
-        _typingCoroutine = StartCoroutine(TypeAndSpeak(data));
+        _typingCoroutine = StartCoroutine(TypeAndSpeak(dialogueDatas[dataidx]));
     }
 
     private IEnumerator TypeAndSpeak(DialogueData data)
@@ -75,6 +79,7 @@ public class DialogueText : MonoBehaviour
         yield return new WaitForSeconds(waitTime);
 
         subtitlePanel.SetActive(false);
+        ConsoleAppereanceControl.Instance.ChangeToSpeechMode();
         AppereanceController.Instance.ChangeToDefaultMode();
     }
 }

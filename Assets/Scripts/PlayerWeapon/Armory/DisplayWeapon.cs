@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class DisplayWeapon : MonoBehaviour
 {
-    private float _floatAmplitude = 0.1f; // 떠오르는 높이
-    private float _floatFrequency = 0.5f;    // 떠오르는 속도
+    public float _floatAmplitude = 0.1f; // 떠오르는 높이
+    public float _floatFrequency = 0.5f;    // 떠오르는 속도
 
     private Vector3 _startPos;
 

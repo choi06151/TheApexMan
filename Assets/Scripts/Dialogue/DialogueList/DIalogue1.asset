@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47868ae21faa22447bb9fa44ac6fe083, type: 3}
   m_Name: DIalogue1
   m_EditorClassIdentifier: 
-  text: WelCome,Master... I'm waiting yout..
+  text: WelCome,Master... I'm waiting you..
   audioClip: {fileID: 0}

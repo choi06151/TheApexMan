@@ -119,6 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ffa458cde0d38f40a16e758638a5e1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  barrierMaterial: {fileID: 2100000, guid: 64f6281f072bb52488ed3148c56aa8a9, type: 2}
   brokenMaterial: {fileID: 2100000, guid: 269817710844ddc4fb07bc8ee29bae4f, type: 2}
   brokenMesh: {fileID: 0}
   explosionForce: 150

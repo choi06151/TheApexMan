@@ -28,11 +28,15 @@ namespace ShapesFX
 
         void Start()
         {
-            rend = GetComponent<Renderer>();
-            mat = rend.material;
+           
 
         }
 
+        public void GetRenderer()
+        {
+            rend = GetComponent<Renderer>();
+            mat = rend.material;
+        }
         void Update()
         {
             if (Target)

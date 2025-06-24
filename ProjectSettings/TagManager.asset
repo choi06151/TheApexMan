@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - SceneMesh
   - SceneCube
+  - PlayerFinger
+  - BoundingCube
   layers:
   - Default
   - TransparentFX

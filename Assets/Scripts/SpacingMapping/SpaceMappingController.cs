@@ -17,7 +17,11 @@ public class SpaceMappingController : MonoBehaviour
 
     private Vector2 roomGridSize;
     private Vector3 roomGridCenter;
-
+    [Header("Bounding Cube")]
+    public GameObject boundingCube;
+    private Transform _boundingCubeTransform;
+    public Material boundingCubeMaterial;
+    
     private void Start()
     {
         if (generateOnStart)
@@ -109,6 +113,9 @@ public class SpaceMappingController : MonoBehaviour
 
         CreateWallPair(pair1.a, pair1.b, pair1.dist, height, floorY, wallParent);
         CreateWallPair(pair2.a, pair2.b, pair2.dist, height, floorY, wallParent);
+        
+        
+
     }
 
     private void CreateFlatGridPlane(Vector3 center, Vector2 size, float y, Transform parent, bool isCeiling)
@@ -172,4 +179,11 @@ public class SpaceMappingController : MonoBehaviour
             }
         }
     }
-}
+    
+    
+        
+      
+    }
+
+
+

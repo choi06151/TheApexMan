@@ -13,6 +13,12 @@ public class GameManager : MonoBehaviour
         GameEnded
     }
 
+    public enum TraitType
+    {
+        Apply,
+        Core
+    }
+    
     public enum StageType
     {
         Timed,
@@ -30,6 +36,7 @@ public class GameManager : MonoBehaviour
     {
         public StageType stageType;
         public EnemySpawnType enemySpawnType;
+        public TraitType traitType;
         public float timeLimit = 90f;
         public float spawnInterval = 5f;
         public List<GameObject> enemyPrefabs;
@@ -42,16 +49,20 @@ public class GameManager : MonoBehaviour
 
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
+    public TraitType traitType;
     public int currentStage = 1;
     public int maxStage = 8;
 
     [Header("Spawn Settings")]
-    public List<Transform> spawnPoints;         // 일반 적 스폰 위치들
+    public List<Transform> breakWallPoint = new List<Transform>();        // 일반 적 스폰 위치들
     public Transform bossSpawnPoint;            // 보스 전용 위치
 
     private float stageTimer = 0f;
     private bool bossDefeated = false;
 
+    private List<SceneMeshCutterApplier.SceneCubeReplica>destroyedCubes = new List<SceneMeshCutterApplier.SceneCubeReplica>(); 
+    
+    
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -105,6 +116,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator HandleGameStarting()
     {
         // 시작 연출
+        OffBarrier();
+        
         yield return new WaitForSeconds(3f);
         SetState(GameState.Playing);
     }
@@ -114,6 +127,7 @@ public class GameManager : MonoBehaviour
         StageInfo stage = stages[currentStage - 1];
         stageTimer = 0f;
         bossDefeated = false;
+        SetStageDetail();
 
         // 적 스폰 방식 처리
         if (stage.enemySpawnType == EnemySpawnType.RandomWave)
@@ -126,6 +140,50 @@ public class GameManager : MonoBehaviour
             StartCoroutine(TimedStageRoutine(stage.timeLimit));
         else if (stage.stageType == StageType.Boss)
             StartCoroutine(BossStageRoutine());
+    }
+
+    private void SetStageDetail()
+    {
+        switch (currentStage)
+        {
+            case 1:
+            {
+                FindWallAndBroker.Instance.BreakWall();
+                break;
+            }
+            case 2:
+            {
+                break;
+            }
+            case 3:
+            {
+                FindWallAndBroker.Instance.BreakWall();
+                break;
+            }
+            case 4:
+            {
+                break;
+            }
+            case 5:
+            {
+                break;
+            }
+            case 6:
+            {
+                break;
+            }
+            case 7:
+            {
+                break;
+            }
+            case 8:
+            {
+                
+                break;
+            }
+        }
+        
+        
     }
 
     private IEnumerator TimedStageRoutine(float timeLimit)
@@ -158,13 +216,13 @@ public class GameManager : MonoBehaviour
     {
         while (CurrentState == GameState.Playing)
         {
-            if (stage.enemyPrefabs.Count > 0 && spawnPoints.Count > 0)
+            if (stage.enemyPrefabs.Count > 0 && breakWallPoint.Count > 0)
             {
                 int enemyIndex = Random.Range(0, stage.enemyPrefabs.Count);
-                int spawnIndex = Random.Range(0, spawnPoints.Count);
+                int spawnIndex = Random.Range(0, breakWallPoint.Count);
 
                 GameObject enemy = stage.enemyPrefabs[enemyIndex];
-                Vector3 spawnPos = spawnPoints[spawnIndex].position;
+                Vector3 spawnPos = breakWallPoint[spawnIndex].position;
 
                 Instantiate(enemy, spawnPos, Quaternion.identity);
             }
@@ -187,6 +245,8 @@ public class GameManager : MonoBehaviour
 
     private void EndStage()
     {
+        
+        OnBarrier();
         if (currentStage < maxStage)
         {
             SetState(GameState.ChoosingTraits);
@@ -199,6 +259,15 @@ public class GameManager : MonoBehaviour
 
     private void HandleChoosingTraits()
     {
+
+        if (traitType==TraitType.Apply) // 적응형 능력치 
+        {
+            
+        }
+        else // 핵심 부품 
+        {
+            
+        }
         // 특성 선택 UI 활성화
         // 완료 시 OnTraitsSelected() 호출
     }
@@ -212,5 +281,41 @@ public class GameManager : MonoBehaviour
     private void HandleGameEnded()
     {
         // 최종 게임 종료 처리
+    }
+
+    public void AddNewDestroyedCube(List<SceneMeshCutterApplier.SceneCubeReplica> cubes)
+    {
+        destroyedCubes.AddRange(cubes);
+    }
+    public void OnBarrier()
+    {
+        // 기존 BarrierGroup 있으면 삭제
+        AssistAIController.Instance.ClearRoom();
+        
+        GameObject existing = GameObject.Find("BarrierGroup");
+        if (existing != null)
+            Destroy(existing);
+
+        // 새로 만들기
+        Transform barrierGroup = new GameObject("BarrierGroup").transform;
+
+        foreach (var cube in destroyedCubes)
+        {
+            if (cube.replicaObject != null)
+            {
+                cube.replicaObject.GetComponent<Renderer>().enabled = true;
+                cube.replicaObject.transform.SetParent(barrierGroup, worldPositionStays: true);
+            }
+        }
+    }
+    public void OffBarrier()
+    {
+        foreach (var cube in destroyedCubes)
+        {
+            if (cube.replicaObject != null)
+            {
+                cube.replicaObject.GetComponent<Renderer>().enabled = false;
+            }
+        }
     }
 }

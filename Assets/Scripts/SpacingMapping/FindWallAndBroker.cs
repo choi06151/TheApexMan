@@ -93,7 +93,9 @@ public class FindWallAndBroker : MonoBehaviour
         // 5. spawnObject 생성
         if (spawnObject != null)
         {
-            Instantiate(spawnObject, position, rotation, transform);
+            GameObject spawned = Instantiate(spawnObject, position, rotation, transform);
+            Transform spawnPoint = spawned.transform;
+            GameManager.instance.breakWallPoint.Add(spawnPoint);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AssistAIController : MonoBehaviour
@@ -9,6 +10,7 @@ public class AssistAIController : MonoBehaviour
     private Transform _playerCamera;    // 카메라 기준 (정면용)
     [SerializeField] private Transform _playerRig;   // 플레이어 기준 오브젝트 (오른쪽용)
 
+    
     private float _moveSpeed = 1f;
     private float _distanceForward = 0.4f;
     private float _distanceRight = 0.3f;
@@ -17,7 +19,9 @@ public class AssistAIController : MonoBehaviour
     
     private bool _isMovingToFront = true;
     private Vector3 _targetPosition;
-    public DialogueData Test;
+
+    public GameObject roomClearer;
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -53,7 +57,8 @@ public class AssistAIController : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.Alpha7))
         {
-            DialogueText.Instance.ShowDialogue(Test);
+            ClearRoom();
+            GameManager.instance.OnBarrier();
 
         }
         
@@ -61,6 +66,12 @@ public class AssistAIController : MonoBehaviour
         {
             DialogueText.Instance.PrintDebug("Destory the wall");
             FindWallAndBroker.Instance.BreakWall();
+
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha9))
+        {
+            DialogueText.Instance.PrintDebug("makeControlPanel");
+            SwitchToControlConsole();
 
         }
     }
@@ -125,7 +136,56 @@ public class AssistAIController : MonoBehaviour
         _isMovingToFront = false;
     }
 
+    public void SwitchToControlConsole()
+    {
+        SizeControl(true);
+        AppereanceController.Instance.ChangeToRoadingMode();
+    }
+    public void SwitchToAssistAI()
+    {
+        SizeControl(false);
+    }
+    public void SizeControl(bool shrink)
+    {
+        StopAllCoroutines();
+        StartCoroutine(ScaleOverTime(shrink));
+    }
 
+    private IEnumerator ScaleOverTime(bool shrink)
+    {
+        float duration = 1f;
+        float elapsed = 0f;
+
+        Vector3 startScale = transform.localScale;
+        Vector3 endScale = shrink ? Vector3.zero : Vector3.one*5;
+
+        while (elapsed < duration)
+        {
+            transform.localScale = Vector3.Lerp(startScale, endScale, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.localScale = endScale;
+        if (shrink)
+        {
+            ControlConsole.Instance.MakeControlConsole();
+        }
+        else
+        {
+            _isMovingToFront=!_isMovingToFront;
+            AppereanceController.Instance.ChangeToTryRecoverMode();
+            GameManager.instance.SetState(GameManager.GameState.GameStarting);
+        }
+        
+    }
+
+    public void ClearRoom()
+    {
+        Instantiate(roomClearer,transform.position,Quaternion.identity);
+       
+    }
+    
     private void OnTriggerEnter(Collider other)
     {
         
