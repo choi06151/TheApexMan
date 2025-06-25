@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class AttackTimeHandler : MonoBehaviour
+public class E1AttackTimeHandler : MonoBehaviour
 {
     [SerializeField] private Enemy1 _enemy;
 

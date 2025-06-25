@@ -2,23 +2,26 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DamagedState : State<Enemy1>
+public class E1StunedState : State<Enemy1>
 {
     public override void Enter(Enemy1 enemy)
     {
-        Debug.Log("DamagedState");
-        enemy.NavMeshAgent.isStopped = true;
-        enemy.NavMeshAgent.speed = 0;
-
-        int random = Random.Range(0, 5);
-        enemy.Animator.Play($"Damaged{random}", 0, 0);
+        Debug.Log("StunedState");
+        enemy.StunHandler.StartStun(2f);
     }
 
     public override void Execute(Enemy1 enemy)
     {
         if (enemy.DamageHandler.IsDamaged)
         {
-            enemy.AvoidHandler.GetDamagedWhileDamagedState();
+            int random = Random.Range(0, 8);
+            enemy.Animator.Play($"Stun{random}",0, 1);
+            enemy.DamageHandler.ResetIsDamaged();
+        }
+
+        if(!enemy.StunHandler.IsStunned)
+        {
+            enemy.ChangeState(Enemy1State.AttackStance);
         }
     }
 
@@ -28,6 +31,5 @@ public class DamagedState : State<Enemy1>
 
     public override void Exit(Enemy1 enemy)
     {
-        enemy.DamageHandler.ResetIsDamaged();
     }
 }

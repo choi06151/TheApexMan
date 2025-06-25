@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DamageHandler : MonoBehaviour
+public class E1DamageHandler : MonoBehaviour
 {
     [SerializeField] private float _maxHealth;
 
@@ -14,11 +14,11 @@ public class DamageHandler : MonoBehaviour
 
     [SerializeField] private Enemy1 _enemy;
 
-    private AvoidHandler _avoidHandler;
+    private E1AvoidHandler _avoidHandler;
 
     private void Awake()
     {
-        _avoidHandler = GetComponent<AvoidHandler>();
+        _avoidHandler = GetComponent<E1AvoidHandler>();
         _health = _maxHealth;
         _curHealth = _health;
     }

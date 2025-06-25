@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AttackStanceState : State<Enemy1>
+public class E1AttackStanceState : State<Enemy1>
 {
     public override void Enter(Enemy1 enemy)
     {

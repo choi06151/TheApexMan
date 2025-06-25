@@ -58,34 +58,30 @@ public class ParingMaker : MonoBehaviour
 
 
 
-    public void SpawnBulletParing(float paringTime, GameObject caller)
+    public void SpawnBulletParing(float paringTime, GameObject caller, Vector3 midPoint, float distance, Vector3 direction)
     {
-        if (caller == null) return;
-
-        Transform player = Camera.main.transform;
-
         // 🔹 caller 위치에 XYZ 오차 추가
-        Vector3 from = caller.transform.position;
-        from += new Vector3(
-            Random.Range(-0.1f, 0.1f),
-            Random.Range(-0.1f, 0.1f),
-            Random.Range(-0.1f, 0.1f)
-        );
-
-        // 🔹 player 위치에도 XYZ 오차 추가
-        Vector3 to = player.position;
-        to += new Vector3(
-            Random.Range(-0.1f, 0.1f),
-            Random.Range(-0.1f, 0.1f),
-            Random.Range(-0.1f, 0.1f)
-        );
-        to.y -= 0.1f;
-        // 🔹 중간 위치
-        Vector3 midPoint = (from + to) * 0.5f;
-
-        // 🔹 방향과 거리
-        Vector3 direction = (to - from).normalized;
-        float distance = Vector3.Distance(from, to);
+        //Vector3 from = caller.transform.position;
+        //from += new Vector3(
+        //    Random.Range(-0.1f, 0.1f),
+        //    Random.Range(-0.1f, 0.1f),
+        //    Random.Range(-0.1f, 0.1f)
+        //);
+        //
+        //// 🔹 player 위치에도 XYZ 오차 추가
+        //Vector3 to = player.position;
+        //to += new Vector3(
+        //    Random.Range(-0.1f, 0.1f),
+        //    Random.Range(-0.1f, 0.1f),
+        //    Random.Range(-0.1f, 0.1f)
+        //);
+        //to.y -= 0.1f;
+        //// 🔹 중간 위치
+        //Vector3 midPoint = (from + to) * 0.5f;
+        //
+        //// 🔹 방향과 거리
+        //Vector3 direction = (to - from).normalized;
+        //float distance = Vector3.Distance(from, to);
 
         // 🔹 생성
         GameObject bullet = Instantiate(paringPrefab);
@@ -99,7 +95,7 @@ public class ParingMaker : MonoBehaviour
 
         // 🔹 Shrink
         Paring paring = bullet.AddComponent<Paring>();
-        paring.ShrinkOverTime(paringTime,caller);
+        paring.ShrinkOverTime(paringTime, caller);
 
         // 🔹 부모 설정
         bullet.transform.SetParent(transform, worldPositionStays: true);

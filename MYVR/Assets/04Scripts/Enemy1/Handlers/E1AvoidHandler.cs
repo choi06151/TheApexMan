@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AvoidHandler : MonoBehaviour
+public class E1AvoidHandler : MonoBehaviour
 {
     [SerializeField] private int _maxDamagedAvoidCount = 6;
     [SerializeField] private int _minDamagedAvoidCount = 2;
@@ -17,14 +17,14 @@ public class AvoidHandler : MonoBehaviour
     private int _curAttackAvoidCount;
 
     [SerializeField] private Enemy1 _enemy;
-    private AttackTimeHandler _attackTimeHandler;
+    private E1AttackTimeHandler _attackTimeHandler;
 
     private bool _isAvoid;
     public bool IsAvoid => _isAvoid;
 
     private void Awake()
     {
-        _attackTimeHandler = GetComponent<AttackTimeHandler>();
+        _attackTimeHandler = GetComponent<E1AttackTimeHandler>();
         _damagedAvoidCount = Random.Range(_minDamagedAvoidCount, _maxDamagedAvoidCount);
         _attackAvoidCount = Random.Range(_minAttackAvoidCount, _maxAttackAvoidCount);
     }

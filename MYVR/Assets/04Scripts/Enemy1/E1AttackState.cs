@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AttackState : State<Enemy1>
+public class E1AttackState : State<Enemy1>
 {
     private float _curTime;
     private float _maxTime = 0.5f;

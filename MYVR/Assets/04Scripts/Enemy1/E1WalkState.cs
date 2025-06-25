@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class WalkState : State<Enemy1>
+public class E1WalkState : State<Enemy1>
 {
     public override void Enter(Enemy1 enemy)
     {

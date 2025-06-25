@@ -6,51 +6,52 @@ using UnityEngine.Playables;
 
 public enum Enemy3State
 {
-    Idle, Walk, AttackStance, Attack, Damaged, Stuned
+    Idle, Walk, MoveDownBeforeAttackStance, AttackStance, Attack
 }
 public class Enemy3 : BaseObject
 {
     public State<Enemy3>[] states;
     public StateMachine<Enemy3> stateMachine;
 
-    public GameObject Target;
     public float moveToAttackStanceDistance;
     public float AttackStanceToMoveDistance;
     public float attackDistance;
 
-    public Animator Animator;
-    public NavMeshAgent NavMeshAgent;
 
-    [SerializeField] public StunHandler StunHandler;
-    [SerializeField] public AttackTimeHandler AttackTimeHandler;
-    [SerializeField] public AvoidHandler AvoidHandler;
-    [SerializeField] public DamageHandler DamageHandler;
+    [SerializeField] private E3ShootHandler _shootHandler;
+    private NavMeshAgent _navMeshAgent;
+    private GameObject _target;
+
+    private E1AttackTimeHandler _attackTimeHandler;
+
+    public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public GameObject Target => _target;
+    public E1AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
+    public E3ShootHandler ShootHandler => _shootHandler;
 
     protected override void Awake()
     {
-        NavMeshAgent = GetComponent<NavMeshAgent>();
-        Animator = GetComponent<Animator>();
+        _navMeshAgent = GetComponent<NavMeshAgent>();
     }
 
     private void Start()
     {
-        Target = Player.instance.gameObject;
+        _target = Player.instance.gameObject;
 
         SetUp();
     }
 
     public override void SetUp()
     {
-        states = new State<Enemy3>[6];
-        states[(int)Enemy1State.Idle] = new IdleState();
-        states[(int)Enemy1State.Walk] = new WalkState();
-        states[(int)Enemy1State.AttackStance] = new AttackStanceState();
-        states[(int)Enemy1State.Attack] = new AttackState();
-        states[(int)Enemy1State.Damaged] = new DamagedState();
-        states[(int)Enemy1State.Stuned] = new StunedState();
+        states = new State<Enemy3>[5];
+        states[(int)Enemy3State.Idle] = new E3IdleState();
+        states[(int)Enemy3State.Walk] = new E3WalkState();
+        states[(int)Enemy3State.AttackStance] = new E3AttackStanceState();
+        states[(int)Enemy3State.MoveDownBeforeAttackStance] = new E3MoveDownBeforeAttackStanceState();
+        states[(int)Enemy3State.Attack] = new E3AttackState();
 
         stateMachine = new StateMachine<Enemy3>();
-        stateMachine.SetUp(this, states[(int)Enemy1State.Idle]);
+        stateMachine.SetUp(this, states[(int)Enemy3State.Walk]);
     }
 
     public override void Updated()
@@ -63,7 +64,7 @@ public class Enemy3 : BaseObject
         stateMachine.FixedExecute();
     }
 
-    public void ChangeState(Enemy1State newState)
+    public void ChangeState(Enemy3State newState)
     {
         stateMachine.ChangeState(states[(int)newState]);
     }
