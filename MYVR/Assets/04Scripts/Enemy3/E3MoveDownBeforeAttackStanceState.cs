@@ -48,7 +48,7 @@ public class E3MoveDownBeforeAttackStanceState : State<Enemy3>
         float finalY2 = Quaternion.LookRotation(finalDir2).eulerAngles.y;
         enemy.transform.localRotation = Quaternion.Euler(0f, finalY2, 0f);
 
-        enemy.ChangeState(Enemy3State.Attack);
+        enemy.ChangeState(Enemy3State.AttackStance);
     }
 }
 

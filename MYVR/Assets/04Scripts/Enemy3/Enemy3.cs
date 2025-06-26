@@ -17,7 +17,6 @@ public class Enemy3 : BaseObject
     public float AttackStanceToMoveDistance;
     public float attackDistance;
 
-
     [SerializeField] private E3ShootHandler _shootHandler;
     private NavMeshAgent _navMeshAgent;
     private GameObject _target;
