@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum Enemy3State
 {
-    Idle, Walk, MoveDownBeforeAttackStance, AttackStance, Attack
+    Idle, Fly, MoveDownBeforeAttackStance, AttackStance, Attack
 }
 public class Enemy3 : BaseObject
 {
@@ -44,13 +44,13 @@ public class Enemy3 : BaseObject
     {
         states = new State<Enemy3>[5];
         states[(int)Enemy3State.Idle] = new E3IdleState();
-        states[(int)Enemy3State.Walk] = new E3WalkState();
+        states[(int)Enemy3State.Fly] = new E3FlyState();
         states[(int)Enemy3State.AttackStance] = new E3AttackStanceState();
         states[(int)Enemy3State.MoveDownBeforeAttackStance] = new E3MoveDownBeforeAttackStanceState();
         states[(int)Enemy3State.Attack] = new E3AttackState();
 
         stateMachine = new StateMachine<Enemy3>();
-        stateMachine.SetUp(this, states[(int)Enemy3State.Walk]);
+        stateMachine.SetUp(this, states[(int)Enemy3State.Fly]);
     }
 
     public override void Updated()

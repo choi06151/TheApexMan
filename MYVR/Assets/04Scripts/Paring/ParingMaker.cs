@@ -100,14 +100,4 @@ public class ParingMaker : MonoBehaviour
         // 🔹 부모 설정
         bullet.transform.SetParent(transform, worldPositionStays: true);
     }
-
-
-
-
-
-    
-
-
-
-    
 }

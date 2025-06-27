@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class E3WalkState : State<Enemy3>
+public class E3FlyState : State<Enemy3>
 {
     float customFlyingY = 3f;
 
@@ -21,7 +21,7 @@ public class E3WalkState : State<Enemy3>
     float slowSpeed = 0.1f;
     float normalSpeed = 5f;
 
-    float damping = 2.5f; // 감쇠 계수
+    float damping = 2.5f; 
 
     public override void Enter(Enemy3 enemy)
     {
@@ -98,8 +98,6 @@ public class E3WalkState : State<Enemy3>
 
     public override void Exit(Enemy3 enemy)
     {
-        //enemy.NavMeshAgent.updatePosition = true;
-        //enemy.NavMeshAgent.updateRotation = true;
     }
 }
 

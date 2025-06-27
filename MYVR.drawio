@@ -1,14 +1,17 @@
-<mxfile host="Electron" modified="2025-06-21T14:12:47.199Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.0 Chrome/114.0.5735.289 Electron/25.8.3 Safari/537.36" etag="rzzAz9EnK3Xtcr7d83o-" version="22.0.0" type="device">
+<mxfile host="Electron" modified="2025-06-26T13:08:19.468Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.0 Chrome/114.0.5735.289 Electron/25.8.3 Safari/537.36" etag="1rzQlquktDgXp1ZYDajW" version="22.0.0" type="device">
   <diagram name="페이지-1" id="h5bfMNEdk9xgeyMd59FJ">
-    <mxGraphModel dx="2621" dy="894" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3024" dy="1267" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-24" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1808" width="2040" height="1020" as="geometry" />
+        </mxCell>
         <mxCell id="CyJGNlbNECebhUcRsAbf-10" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="460" y="170" width="880" height="320" as="geometry" />
+          <mxGeometry x="360" y="170" width="2040" height="1020" as="geometry" />
         </mxCell>
         <mxCell id="CyJGNlbNECebhUcRsAbf-1" value="상태표" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="100" y="80" width="250" height="110" as="geometry" />
+          <mxGeometry x="-120" y="60" width="250" height="110" as="geometry" />
         </mxCell>
         <mxCell id="CyJGNlbNECebhUcRsAbf-2" value="적 스탯 관리용" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="-1060" y="170" width="120" height="60" as="geometry" />
@@ -248,6 +251,93 @@
         </mxCell>
         <mxCell id="0Biz7Sxo40BhoCVh9i4O-47" value="핸들러&lt;br&gt;그냥 이것저것 감지하는&lt;br&gt;코드 분리해둔 클래스" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="-220" y="1140" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-12" value="3. 드론형" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-90" y="2310" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-13" target="5SD_F0rmOPsoVfyL6knp-17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="2195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-13" value="Idle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="180" y="2170" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-17" target="5SD_F0rmOPsoVfyL6knp-16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="2240" as="sourcePoint" />
+            <mxPoint x="595" y="2020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-16" target="5SD_F0rmOPsoVfyL6knp-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-16" value="Fly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="675" y="1970" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-17" value="최초 스폰 시 바로 전환." style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="2010" width="146" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-19" target="5SD_F0rmOPsoVfyL6knp-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-19" value="MoveDownBefore&lt;br&gt;AttackStance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="840" y="2420" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-25" target="5SD_F0rmOPsoVfyL6knp-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-25" value="가까워지면&lt;br&gt;(moveToAttack&lt;br&gt;StanceDistance 내로 접근 시)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="758" y="2100" width="126" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-27" target="5SD_F0rmOPsoVfyL6knp-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-27" value="이동 속도 줄이고&lt;br&gt;플레이어를 바라보며&lt;br&gt;X,Z축 회전&lt;br&gt;0으로 수렴시" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="758" y="2250" width="126" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-30" target="5SD_F0rmOPsoVfyL6knp-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-30" value="고도를 서서히 낮춤&lt;br&gt;목표 고도 도달 시" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="2405" width="126" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-32" target="5SD_F0rmOPsoVfyL6knp-36">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1256" y="2625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-32" value="AttackStance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="2420" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-34" target="5SD_F0rmOPsoVfyL6knp-39">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1780" y="2305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-34" value="Attack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="2410" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-36" target="5SD_F0rmOPsoVfyL6knp-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-36" value="플레이어 주변&lt;br&gt;순회 이동&lt;br&gt;순회 횟수 만족 시" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="2580" width="126" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="5SD_F0rmOPsoVfyL6knp-39" target="5SD_F0rmOPsoVfyL6knp-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-39" value="공격 종료 시" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="2260" width="126" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5SD_F0rmOPsoVfyL6knp-47" value="DamagedHandler의&lt;br&gt;isDamaged가 활성화되면&lt;br&gt;" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" vertex="1" parent="1">
+          <mxGeometry x="1012" y="2000" width="184" height="110" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

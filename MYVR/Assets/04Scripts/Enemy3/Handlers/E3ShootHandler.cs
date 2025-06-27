@@ -16,6 +16,6 @@ public class E3ShootHandler : MonoBehaviour
         E3Bullet paring = bullet.AddComponent<E3Bullet>();
         paring.ShrinkOverTime(paringTime);
 
-        bullet.transform.SetParent(transform, worldPositionStays: true);
+        //bullet.transform.SetParent(transform, worldPositionStays: true);
     }
 }

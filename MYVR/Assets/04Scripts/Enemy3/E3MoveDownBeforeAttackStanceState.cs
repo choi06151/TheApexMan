@@ -15,9 +15,6 @@ public class E3MoveDownBeforeAttackStanceState : State<Enemy3>
 
     public override void Exit(Enemy3 enemy)
     {
-        //enemy.NavMeshAgent.updatePosition = true;
-        //enemy.NavMeshAgent.updateRotation = true;
-        //enemy.NavMeshAgent.isStopped = false;
     }
 
     private IEnumerator RotateXZThenMoveDown(Enemy3 enemy)

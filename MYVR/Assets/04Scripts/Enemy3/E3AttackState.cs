@@ -4,8 +4,9 @@ using System.Collections;
 public class E3AttackState : State<Enemy3>
 {
     private float _curTime;
-    private float _maxTime = 2f;
+    private float _maxTime = 1.5f;
 
+    //얘녜는 패링이랑 공격 생성 용도
     private Vector3 _midPoint;
     private Vector3 _direction;
     private float _distance;
@@ -14,8 +15,6 @@ public class E3AttackState : State<Enemy3>
     private float wobbleAmplitude = 0.03f;
     private float wobbleFrequency = 2f;
 
-    private bool hasShot = false;
-
     public override void Enter(Enemy3 enemy)
     {
         Debug.Log("Enter AttackState");
@@ -23,10 +22,8 @@ public class E3AttackState : State<Enemy3>
         enemy.NavMeshAgent.velocity = Vector3.zero;
 
         _curTime = 0f;
-        hasShot = false;
         basePosition = enemy.transform.position;
 
-        // Y축만 즉시 타겟 방향으로 고정
         Vector3 toTarget = enemy.Target.transform.position - enemy.transform.position;
         Quaternion lookRot = Quaternion.LookRotation(toTarget);
         Vector3 lookEuler = lookRot.eulerAngles;
@@ -43,12 +40,11 @@ public class E3AttackState : State<Enemy3>
         _direction = (to - from).normalized;
         _distance = Vector3.Distance(from, to);
 
-        ParingMaker.instance.SpawnBulletParing(1f, enemy.gameObject, _midPoint, _distance, _direction);
+        ParingMaker.instance.SpawnBulletParing(1.5f, enemy.gameObject, _midPoint, _distance, _direction);
     }
 
     public override void Execute(Enemy3 enemy)
     {
-        // 흔들림 효과 유지
         float t = Time.time;
         Vector3 wobble = new Vector3(
             Mathf.Sin(t * wobbleFrequency) * wobbleAmplitude,
@@ -57,19 +53,17 @@ public class E3AttackState : State<Enemy3>
         );
         enemy.transform.position = basePosition + wobble;
 
-        // 공격 타이밍
         _curTime += Time.deltaTime;
-        if (_curTime > _maxTime && !hasShot)
+        if (_curTime > _maxTime)
         {
-            hasShot = true;
-            enemy.ShootHandler.SpawnBullet(1f, _midPoint, _distance, _direction);
+            enemy.ShootHandler.SpawnBullet(0.1f, _midPoint, _distance, _direction);
 
             enemy.StartCoroutine(KnockbackThenDelay(enemy, -_direction, 0.2f, 0.1f, 1f, () =>
             {
                 enemy.ChangeState(Enemy3State.AttackStance);
             }));
 
-            _curTime = -999; // 중복 방지
+            _curTime = -999;
         }
     }
 
