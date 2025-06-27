@@ -4,23 +4,23 @@ using UnityEngine;
 
 public class E1DamageHandler : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth;
-
-    private float _health;
+    private float _maxHealth;
+    
     private float _curHealth;
-
     private bool _isDamaged;
-    public bool IsDamaged => _isDamaged;
-
-    [SerializeField] private Enemy1 _enemy;
-
     private E1AvoidHandler _avoidHandler;
+
+    public bool IsDamaged => _isDamaged;
 
     private void Awake()
     {
         _avoidHandler = GetComponent<E1AvoidHandler>();
-        _health = _maxHealth;
-        _curHealth = _health;
+    }
+
+    public void Initialize(float maxHealth)
+    {
+        _maxHealth = maxHealth;
+        _curHealth = _maxHealth;
     }
 
     private void Update()

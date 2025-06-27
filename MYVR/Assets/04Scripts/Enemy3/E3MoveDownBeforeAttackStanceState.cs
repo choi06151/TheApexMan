@@ -30,7 +30,6 @@ public class E3MoveDownBeforeAttackStanceState : State<Enemy3>
             float newY = Mathf.Lerp(startPos.y, targetPos.y, t);
             enemy.transform.position = new Vector3(startPos.x, newY, startPos.z);
 
-            // y 회전 유지
             Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
             float yAngle = Quaternion.LookRotation(dir).eulerAngles.y;
             enemy.transform.localRotation = Quaternion.Euler(0f, yAngle, 0f);

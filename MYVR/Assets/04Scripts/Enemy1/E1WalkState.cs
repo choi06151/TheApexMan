@@ -5,11 +5,20 @@ using UnityEngine.AI;
 
 public class E1WalkState : State<Enemy1>
 {
+    private float _walkSpeed;
+    private float _moveToAttackStanceDistance;
+
+    public E1WalkState(float walkSpeed, float moveToAttackStanceDistance)
+    {
+        _walkSpeed = walkSpeed;
+        _moveToAttackStanceDistance = moveToAttackStanceDistance;
+    }
+
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("WalkState");
         enemy.NavMeshAgent.isStopped = false;
-        enemy.NavMeshAgent.speed = 3;
+        enemy.NavMeshAgent.speed = _walkSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
@@ -19,12 +28,12 @@ public class E1WalkState : State<Enemy1>
 
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
-        if (distance <= enemy.moveToAttackStanceDistance)
+        if (distance <= _moveToAttackStanceDistance)
         {
             enemy.ChangeState(Enemy1State.AttackStance);
             return;
         }
-        else if (Input.GetKeyDown(KeyCode.R))
+        else if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Enemy1State.Damaged);
         }

@@ -6,15 +6,18 @@ public class E1StunHandler : MonoBehaviour
 {
     private Coroutine _stunCoroutine;
     private bool _isStunned = false;
+    private Enemy1 _enemy;
 
     public bool IsStunned => _isStunned;
-
-    [SerializeField] private Enemy1 _enemy;
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.T))
             ParingSuccessed();
+    }
+    public void Initialize(Enemy1 enemy)
+    {
+        _enemy = enemy;
     }
 
     public void ParingSuccessed()

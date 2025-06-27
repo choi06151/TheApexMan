@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class E3FlyState : State<Enemy3>
 {
-    float customFlyingY = 3f;
+    float customFlyingY = 5f;
 
     float zigzagAmplitude = 3.0f;
     float zigzagFrequency = 2.0f;

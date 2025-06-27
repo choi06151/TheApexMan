@@ -4,38 +4,54 @@ using UnityEngine;
 
 public class E1AttackState : State<Enemy1>
 {
-    private float _curTime;
-    private float _maxTime = 0.5f;
+    private float _maxTime;
+    private float _parringExistTime;
+    private float _attack0Rot;
+    private Vector3 _attack0AddPos;
+    private float _attack1Rot;
+    private Vector3 _attack1AddPos;
 
-    int randomAttackIndex;
+    private int _randomAttackIndex;
+    private float _curTime;
+
+    public E1AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack1Rot, Vector3 attack1AddPos)
+    {
+        _maxTime = maxTime;
+        _parringExistTime = parringExistTime;
+        _attack0Rot = attack0Rot;
+        _attack1Rot = attack1Rot;
+        _attack0AddPos = attack0AddPos;
+        _attack1AddPos = attack1AddPos;
+    }
 
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("AttackState");
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
+        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
         _curTime = 0f;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        randomAttackIndex = Random.Range(0, 2);
+        _randomAttackIndex = Random.Range(0, 2);
         float rot = 0;
         Vector3 addPos = Vector3.zero;
-        switch(randomAttackIndex)
+        switch(_randomAttackIndex)
         {
             case 0:
-                rot = 15f;
-                addPos = new Vector3(-0.1f,-0.7f,0f);
+                rot = _attack0Rot;
+                addPos = _attack0AddPos;
                 break;
             case 1:
-                rot = -49f;
-                addPos = new Vector3(0f, -0.7f, 0f);
+                rot = _attack1Rot;
+                addPos = _attack1AddPos;
                 break;
         }
 
-        ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, rot, addPos);
+        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
     }
 
     public override void Execute(Enemy1 enemy)
@@ -44,7 +60,7 @@ public class E1AttackState : State<Enemy1>
 
         if(_curTime>_maxTime)
         {            
-            enemy.Animator.Play($"Attack{randomAttackIndex}", 0, 0);
+            enemy.Animator.Play($"Attack{_randomAttackIndex}", 0, 0);
             _curTime = -10f;
         }
 

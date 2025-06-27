@@ -4,10 +4,17 @@ using UnityEngine;
 
 public class E1StunedState : State<Enemy1>
 {
+    private float _stunTime;
+
+    public E1StunedState(float stunTime)
+    {
+        _stunTime = stunTime;
+    }
+
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("StunedState");
-        enemy.StunHandler.StartStun(2f);
+        enemy.StunHandler.StartStun(_stunTime);
     }
 
     public override void Execute(Enemy1 enemy)

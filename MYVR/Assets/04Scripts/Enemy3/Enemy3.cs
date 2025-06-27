@@ -14,10 +14,8 @@ public class Enemy3 : BaseObject
     public StateMachine<Enemy3> stateMachine;
 
     public float moveToAttackStanceDistance;
-    public float AttackStanceToMoveDistance;
-    public float attackDistance;
 
-    [SerializeField] private E3ShootHandler _shootHandler;
+    private E3ShootHandler _shootHandler;
     private NavMeshAgent _navMeshAgent;
     private GameObject _target;
 
@@ -31,13 +29,19 @@ public class Enemy3 : BaseObject
     protected override void Awake()
     {
         _navMeshAgent = GetComponent<NavMeshAgent>();
+
+        Transform handlerTransform = transform.GetChild(0);
+        _shootHandler = handlerTransform.GetComponent<E3ShootHandler>();
     }
 
     private void Start()
     {
-        _target = Player.instance.gameObject;
-
         SetUp();
+    }
+
+    public void Initialize(GameObject target)
+    {
+        this._target = target;
     }
 
     public override void SetUp()

@@ -45,7 +45,7 @@ public class E3AttackStanceState : State<Enemy3>
         enemy.NavMeshAgent.updatePosition = false;
         enemy.NavMeshAgent.updateRotation = false;
 
-        orbitRadius = Random.Range(5f, 8f);
+        orbitRadius = Random.Range(8f, 12f);
         orbitRepeatCount = Random.Range(2, 6);
         currentOrbitIndex = 0;
 
@@ -72,8 +72,6 @@ public class E3AttackStanceState : State<Enemy3>
 
     public override void Execute(Enemy3 enemy)
     {
-        if (enemy.Target == null) return;
-
         float deltaTime = Time.deltaTime;
         float time = Time.time;
 

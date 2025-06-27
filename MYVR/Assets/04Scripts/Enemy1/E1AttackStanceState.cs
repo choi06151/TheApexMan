@@ -4,12 +4,23 @@ using UnityEngine;
 
 public class E1AttackStanceState : State<Enemy1>
 {
+    private float _attackStanceSpeed;
+    private float _attackDistance;
+    private float _attackStanceToWalkDistance;
+
+    public E1AttackStanceState(float attackStanceSpeed, float attackDistance, float attackStanceToWalkDistance)
+    {
+        _attackStanceSpeed = attackStanceSpeed;
+        _attackDistance = attackDistance;
+        _attackStanceToWalkDistance = attackStanceToWalkDistance;
+    }
+
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("AttackStanceState");
         enemy.Animator.Play("Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
-        enemy.NavMeshAgent.speed = 1;
+        enemy.NavMeshAgent.speed = _attackStanceSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
@@ -25,27 +36,30 @@ public class E1AttackStanceState : State<Enemy1>
             enemy.ChangeState(Enemy1State.Damaged);
         }
 
-        if (distance <= enemy.attackDistance)
+        if (distance <= _attackDistance)
         {
             if(enemy.AttackTimeHandler.CanAttack)
             {
                 enemy.ChangeState(Enemy1State.Attack);
                 enemy.AttackTimeHandler.ResetAttackFlag();
             }
+            else
+            {
+                enemy.NavMeshAgent.isStopped = true;
+                enemy.NavMeshAgent.speed = 0;
+                enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
+            }
 
-            enemy.NavMeshAgent.isStopped = true;
-            enemy.NavMeshAgent.speed = 0;
-            enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
             return;
         }
-        else if (distance >= enemy.AttackStanceToMoveDistance)
+        else if (distance >= _attackStanceToWalkDistance)
         {
             enemy.ChangeState(Enemy1State.Walk);
             return;
         }
 
         enemy.NavMeshAgent.isStopped = false;
-        enemy.NavMeshAgent.speed = 1;
+        enemy.NavMeshAgent.speed = _attackStanceSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
         enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
     }

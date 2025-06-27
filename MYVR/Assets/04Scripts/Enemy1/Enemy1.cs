@@ -10,12 +10,10 @@ public enum Enemy1State
 }
 public class Enemy1 : BaseObject
 {
-    public State<Enemy1>[] states;
-    public StateMachine<Enemy1> stateMachine;
+    public State<Enemy1>[] _states;
+    public StateMachine<Enemy1> _stateMachine;
 
-    public float moveToAttackStanceDistance;
-    public float AttackStanceToMoveDistance;
-    public float attackDistance;
+    [SerializeField] private Enemy1Data _data;
 
     private Animator _animator;
     private NavMeshAgent _navMeshAgent;
@@ -44,6 +42,11 @@ public class Enemy1 : BaseObject
         _attackTimeHandler = handlerTransform.GetComponent<E1AttackTimeHandler>();
         _avoidHandler = handlerTransform.GetComponent<E1AvoidHandler>();
         _damageHandler = handlerTransform.GetComponent<E1DamageHandler>();
+
+        _stunHandler.Initialize(this);
+        _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
+        _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
+        _damageHandler.Initialize(_data.MaxHealth);
     }
 
     private void Start()
@@ -58,30 +61,30 @@ public class Enemy1 : BaseObject
 
     public override void SetUp()
     {
-        states = new State<Enemy1>[6];
-        states[(int)Enemy1State.Idle] = new E1IdleState();
-        states[(int)Enemy1State.Walk] = new E1WalkState();
-        states[(int)Enemy1State.AttackStance] = new E1AttackStanceState();
-        states[(int)Enemy1State.Attack] = new E1AttackState();
-        states[(int)Enemy1State.Damaged] = new E1DamagedState();
-        states[(int)Enemy1State.Stuned] = new E1StunedState();
+        _states = new State<Enemy1>[6];
+        _states[(int)Enemy1State.Idle] = new E1IdleState();
+        _states[(int)Enemy1State.Walk] = new E1WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
+        _states[(int)Enemy1State.AttackStance] = new E1AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
+        _states[(int)Enemy1State.Attack] = new E1AttackState(_data.MaxTime, _data.ParringExistTime, _data.Attack0Rot, _data.Attack0AddPos, _data.Attack1Rot, _data.Attack1AddPos);
+        _states[(int)Enemy1State.Damaged] = new E1DamagedState();
+        _states[(int)Enemy1State.Stuned] = new E1StunedState(_data.StunTime);
 
-        stateMachine = new StateMachine<Enemy1>();
-        stateMachine.SetUp(this, states[(int)Enemy1State.Idle]);
+        _stateMachine = new StateMachine<Enemy1>();
+        _stateMachine.SetUp(this, _states[(int)Enemy1State.Idle]);
     }
 
     public override void Updated()
     {
-        stateMachine.Execute();
+        _stateMachine.Execute();
     }
 
     public override void FixedUpdated()
     {
-        stateMachine.FixedExecute();
+        _stateMachine.FixedExecute();
     }
 
     public void ChangeState(Enemy1State newState)
     {
-        stateMachine.ChangeState(states[(int)newState]);
+        _stateMachine.ChangeState(_states[(int)newState]);
     }
 }
