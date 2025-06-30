@@ -14,6 +14,12 @@ public class GameManager : MonoBehaviour
         GameEnded
     }
 
+    public enum Difficulty
+    {
+        Easy,
+        Normal,
+        Hard,
+    }
     public enum TraitType
     {
         Apply,
@@ -62,7 +68,7 @@ public class GameManager : MonoBehaviour
     private bool bossDefeated = false;
     private bool _isFirstConneted;
     private List<SceneMeshCutterApplier.SceneCubeReplica>destroyedCubes = new List<SceneMeshCutterApplier.SceneCubeReplica>(); 
-    
+    public PlayerData playerData;
     
     private void Awake()
     {
@@ -78,6 +84,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        playerData=GetComponent<PlayerData>();
+        
         SetState(GameState.WaitingToStart);
     }
 
