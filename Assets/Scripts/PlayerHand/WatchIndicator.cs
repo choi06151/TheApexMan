@@ -1,0 +1,46 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class WatchIndicator : MonoBehaviour
+{
+    public Transform vfxSlot;
+    public GameObject vfx;
+    public WatchController.WatchType watchType;
+    
+    private List<ChipCreator.ChipType> _collectedChips = new List<ChipCreator.ChipType>();
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+    
+    public void MakeVFX()
+    {
+        GameObject makedVfx=Instantiate(vfx,vfxSlot.localPosition,vfxSlot.rotation);
+        Destroy(makedVfx,1f);
+    }
+
+    public void GetChip(ChipCreator.ChipType InputChip) // 해당 특성 획득
+    {
+        _collectedChips.Add((InputChip));
+
+        if (watchType==WatchController.WatchType.LeftWatch) //만약 왼손이였다면 
+        {
+            WatchController.Instance.GetNewChip(InputChip,true);
+        }
+        else
+        {
+            WatchController.Instance.GetNewChip(InputChip,false);
+        }
+    }
+
+
+    
+}

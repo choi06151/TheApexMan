@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public enum GameState
     {
         WaitingToStart,
+        WeaponSelect,
         GameStarting,
         Playing,
         ChoosingTraits,
@@ -59,7 +60,7 @@ public class GameManager : MonoBehaviour
 
     private float stageTimer = 0f;
     private bool bossDefeated = false;
-
+    private bool _isFirstConneted;
     private List<SceneMeshCutterApplier.SceneCubeReplica>destroyedCubes = new List<SceneMeshCutterApplier.SceneCubeReplica>(); 
     
     
@@ -90,6 +91,10 @@ public class GameManager : MonoBehaviour
                 HandleWaitingToStart();
                 break;
 
+            case GameState.WeaponSelect:
+                HandleWeaponSelect();
+                break;
+            
             case GameState.GameStarting:
                 StartCoroutine(HandleGameStarting());
                 break;
@@ -110,11 +115,31 @@ public class GameManager : MonoBehaviour
 
     private void HandleWaitingToStart()
     {
+        HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 생성 불가능 
+        if (_isFirstConneted)
+        {
+            
+        }
+        else
+        {
+            _isFirstConneted = true;
+            DialogueText.Instance.ShowDialogue(0);
+        }
+       
+        
         // 플레이어 입장 대기 등
+    }
+
+    private void HandleWeaponSelect()
+    {
+        // 플레이어 무기고에서 
+        HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
+        
     }
 
     private IEnumerator HandleGameStarting()
     {
+        HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
         // 시작 연출
         OffBarrier();
         
@@ -259,7 +284,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleChoosingTraits()
     {
-
+        HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
         if (traitType==TraitType.Apply) // 적응형 능력치 
         {
             
@@ -274,12 +299,14 @@ public class GameManager : MonoBehaviour
 
     public void OnTraitsSelected()
     {
+       
         currentStage++;
         SetState(GameState.GameStarting);
     }
 
     private void HandleGameEnded()
     {
+        HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
         // 최종 게임 종료 처리
     }
 

@@ -5,64 +5,114 @@ using UnityEngine.UI;
 
 public class DisplayControl : MonoBehaviour
 {
-    [SerializeField]
-    public List<Image> images = new List<Image>();
-
-    private int _currentidx;
     
+    public static DisplayControl Instance { get; private set; }
+    [SerializeField]
+    private List<GameObject> displayPanel=new List<GameObject>();
+    
+
+
+    private int _selectedIdx=-1;
+    public enum PanelType
+    {
+        Nothing,
+        DataSelect,
+        DataSelectConfirm,
+        MappingLoading,
+        DefaultUI,
+        SelectLevel,
+        Armory
+    }
+    private PanelType _currentPanelType;
     // Start is called before the first frame update
     void Start()
     {
         
     }
-
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
     // Update is called once per frame
     void Update()
     {
         
     }
 
-    public void SwitchCurrentSelect(bool isUp)
+    public void ExitGame()
     {
-        if (isUp)
-        {
-            if(_currentidx < 1)
-                _currentidx++;
-        }
-        else
-        {
-            if(_currentidx >-1)
-                _currentidx--;
-            
-        }
-
-        UpdateDisplay();
+        Application.Quit();
     }
-
-    public void UpdateDisplay()
+    public void ChangeDisplay(PanelType panelType)
     {
-        foreach (var image in images)
+        _currentPanelType=panelType;
+        foreach (GameObject panel in displayPanel)
         {
-           image.enabled=false;
+            panel.SetActive(false);
         }
-        images[_currentidx].enabled=true;
+        
+        switch (panelType)
+        {
+            case PanelType.Nothing:
+            {
+                
+                break;
+            }
+            case PanelType.DataSelect:
+            {
+                displayPanel[0].SetActive(true);
+                
+                break;
+            }
+            case PanelType.DataSelectConfirm:
+            {
+                displayPanel[0].SetActive(true);
+                displayPanel[1].SetActive(true);
+                break;
+            }
+            case PanelType.MappingLoading:
+            {
+                displayPanel[2].SetActive(true);
+                break;
+            }
+            case PanelType.DefaultUI:
+            {
+                displayPanel[3].SetActive(true);
+                break;
+            }
+            case PanelType.SelectLevel:
+            {
+                displayPanel[4].SetActive(true);
+                break;
+            }
+            case PanelType.Armory:
+            {
+                displayPanel[5].SetActive(true);
+                break;
+            }
+        }
+    }
+    
+   
+   
+
+    public void DeleteData()
+    {
         
     }
-    public void SelectCurrentIdx()
-    {
-        switch (_currentidx)
-        {
-            case 1: // 로그인 선택
-            {
-                ControlConsole.Instance.HackedStart();
-                break;
-            }
-            case 0: // 로그아웃 선택
-            {
 
-                break;
-            }
-        }
-       
+   
+
+    public void OpenDefaultUI()
+    {
+        ChangeDisplay(PanelType.DefaultUI);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
     }
+    
 }

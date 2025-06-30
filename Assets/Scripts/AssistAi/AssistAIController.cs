@@ -37,10 +37,8 @@ public class AssistAIController : MonoBehaviour
     {
         _playerCamera = Camera.main.transform;
 
-        if (_playerRig == null)
-        {
-            Debug.LogWarning("Player Rig (기준 오브젝트)가 지정되지 않았습니다.");
-        }
+        
+        //SwitchToControlConsole();
     }
 
     private void Update()
@@ -55,6 +53,8 @@ public class AssistAIController : MonoBehaviour
                 Debug.Log("AI가 오른쪽으로 돌아갑니다.");
         }
         
+      
+
         if (Input.GetKeyDown(KeyCode.Alpha7))
         {
             ClearRoom();

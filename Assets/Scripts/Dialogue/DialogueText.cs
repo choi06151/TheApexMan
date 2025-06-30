@@ -55,10 +55,10 @@ public class DialogueText : MonoBehaviour
         AppereanceController.Instance.ChangeToSpeechMode();
         ConsoleAppereanceControl.Instance.ChangeToSpeechMode();
         subtitlePanel.SetActive(true);
-        _typingCoroutine = StartCoroutine(TypeAndSpeak(dialogueDatas[dataidx]));
+        _typingCoroutine = StartCoroutine(TypeAndSpeak(dialogueDatas[dataidx],dataidx));
     }
 
-    private IEnumerator TypeAndSpeak(DialogueData data)
+    private IEnumerator TypeAndSpeak(DialogueData data,int idx)
     {
         subtitleText.text = "";
 
@@ -81,5 +81,19 @@ public class DialogueText : MonoBehaviour
         subtitlePanel.SetActive(false);
         ConsoleAppereanceControl.Instance.ChangeToSpeechMode();
         AppereanceController.Instance.ChangeToDefaultMode();
+
+        switch (idx)
+        {
+            case 0:
+            {
+                ShowDialogue(1);
+                break;
+            } 
+            case 1:
+            {
+                AssistAIController.Instance.SwitchToControlConsole();
+                break;
+            }
+        }
     }
 }

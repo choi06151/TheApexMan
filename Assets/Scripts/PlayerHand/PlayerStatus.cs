@@ -16,10 +16,12 @@ public class PlayerStatus : MonoBehaviour
 
     private float _maxHp = 100;
     private float _currentHp = 100;
-    private float _shortSwordDamageRate = 1;
+    private float _LshortSwordDamageRate = 1;
+    private float _RshortSwordDamageRate = 1;
     private float _longSwordDamageRate = 1;
-    private float _throwObjectDamageRate = 1;
-
+    private float _LthrowObjectDamageRate = 1;
+    private float _RthrowObjectDamageRate = 1;
+    
     public WeaponType _leftWeapon = WeaponType.None;
     public WeaponType _rightWeapon = WeaponType.None;
 
@@ -155,5 +157,92 @@ public class PlayerStatus : MonoBehaviour
         EquipNewWeapon(false, WeaponType.ShortSword, ArmoryScript.instance.shortSwords[0]);
         EquipNewWeapon(false, WeaponType.ThrowObject, ArmoryScript.instance.throwObjects[0]);
         EquipNewWeapon(false, WeaponType.LongSword, ArmoryScript.instance.longSwords[0]);
+    }
+
+
+    public float GetStatValue(PlayerStatus.WeaponType usingWeapon, WatchController.WatchType location)
+    {
+        float result;
+        
+        
+        if (usingWeapon == PlayerStatus.WeaponType.LongSword) //장검이라면
+        {
+            result = _longSwordDamageRate;  // 왼쑛 + 우쑛
+        }
+        
+        
+        
+        if (location == WatchController.WatchType.LeftWatch) //왼손에 대한 데미지 계산 
+        {
+            if (usingWeapon == PlayerStatus.WeaponType.ShortSword) // 왼손 단검이라면
+            {
+                result = _LshortSwordDamageRate;
+            }
+            else // 왼손 투척물이라면
+            {
+                result=_LthrowObjectDamageRate;
+            }
+        }
+        else // 오른손에 대한 데미지 계산  
+        {
+            if (usingWeapon == PlayerStatus.WeaponType.ShortSword) // 오른손 단검이라면
+            {
+                result = _RshortSwordDamageRate;
+            }
+            else // 왼손 투척물이라면
+            {
+                result=_RthrowObjectDamageRate;    
+            }
+        }
+        
+        
+        
+        return result;
+        
+    }
+
+
+    public void SetStatValue(float input, PlayerStatus.WeaponType usingWeapon, WatchController.WatchType location)
+    {
+        if (usingWeapon == PlayerStatus.WeaponType.LongSword) //장검이라면
+        {
+            _longSwordDamageRate+=input;  // 왼쑛 + 우쑛
+        }
+        
+        
+        
+        if (location == WatchController.WatchType.LeftWatch) //왼손에 대한 데미지 계산 
+        {
+            if (usingWeapon == PlayerStatus.WeaponType.ShortSword) // 왼손 단검이라면
+            {
+                _LshortSwordDamageRate+=input;
+            }
+            else // 왼손 투척물이라면
+            {
+                _LthrowObjectDamageRate+=input;
+            }
+        }
+        else // 오른손에 대한 데미지 계산  
+        {
+            if (usingWeapon == PlayerStatus.WeaponType.ShortSword) // 오른손 단검이라면
+            {
+               _RshortSwordDamageRate+=input;
+            }
+            else // 왼손 투척물이라면
+            {
+               _RthrowObjectDamageRate+=input;    
+            }
+        }
+    }
+
+    public void SetMaxHpValue(float input)
+    {
+        _maxHp+=input;
+        _currentHp += 100;
+    }
+
+    public void getHp(float input)
+    {
+        _currentHp += input;
     }
 }

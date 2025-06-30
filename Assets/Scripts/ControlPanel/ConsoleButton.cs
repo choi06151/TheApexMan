@@ -3,22 +3,17 @@ using UnityEngine;
 
 public class ConsoleButton : MonoBehaviour
 {
-    public enum Type
-    {
-        LeftButton,
-        RightButton,
-        SelectButton,
-    }
+ 
     
-    
+    public int buttonIdx;
     private Vector3 _originalPosition;
     private Vector3 _pressedPosition;
     private bool _isMoving = false;
     private bool _isPressed = false;
+    private bool _isJustButtonMode;
+    
     public float pressDistance = 0.01f;
     public float pressDuration = 0.6f;
-
-    public Type myType;
     
     private Coroutine _moveCoroutine;
     private Coroutine _colorCoroutine;
@@ -47,10 +42,50 @@ public class ConsoleButton : MonoBehaviour
     {
         if (!_isPressed && other.CompareTag("PlayerFinger"))
         {
-            DialogueText.Instance.PrintDebug("InputButton");
-            ControlConsole.Instance.PushedButton(myType);
-            StartCoroutine(PressButton());
+            
+
+            var group = DynamicButtonController.Instance.GetLinkedGroup(buttonIdx);
+            if (group != null)
+            {
+                foreach (int idx in group)
+                {
+                    var partner = DynamicButtonController.Instance.GetButtonByIdx(idx);
+                    if (partner != null && !partner._isPressed)
+                    {
+                        DynamicButtonController.Instance.PressedButton(idx); // 필요시 호출
+                        if (partner._isJustButtonMode)
+                            partner.StartCoroutine(partner.QuickPressEffect());
+                        else
+                            partner.StartCoroutine(partner.PressButton());
+                    }
+                }
+            }
+            else
+            {
+                DynamicButtonController.Instance.PressedButton(buttonIdx);
+
+                if (_isJustButtonMode)
+                    StartCoroutine(QuickPressEffect());
+                else
+                    StartCoroutine(PressButton());
+            }
         }
+    }
+
+    IEnumerator QuickPressEffect()
+    {
+        // 눌림
+        if (_moveCoroutine != null) StopCoroutine(_moveCoroutine);
+        _moveCoroutine = StartCoroutine(MoveButton(_pressedPosition));
+
+        if (_colorCoroutine != null) StopCoroutine(_colorCoroutine);
+        _colorCoroutine = StartCoroutine(ChangeColor(pressedColor));
+
+        yield return new WaitForSeconds(0.1f); // 매우 짧은 눌림 효과
+
+        // 복귀
+        _moveCoroutine = StartCoroutine(MoveButton(_originalPosition));
+        _colorCoroutine = StartCoroutine(ChangeColor(defaultColor));
     }
 
     IEnumerator PressButton()
@@ -78,6 +113,13 @@ public class ConsoleButton : MonoBehaviour
         _isPressed = false;
     }
 
+    public void SetButton(bool type)
+    {
+        _isJustButtonMode = type;
+        OnOffButton(true);
+    }
+    
+    
     public void OnOffButton(bool isOn)
     {
         Vector3 targetPosition = isOn ? _originalPosition : _pressedPosition;

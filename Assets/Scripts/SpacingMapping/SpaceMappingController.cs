@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -5,6 +6,12 @@ using Meta.XR.MRUtilityKit;
 
 public class SpaceMappingController : MonoBehaviour
 {
+    public static SpaceMappingController Instance { get; private set; }
+
+    public GameObject afterConnectBackGround;
+    public GameObject beforeConnectBackGround;
+    
+    
     [Header("Scene Mesh")]
     private GameObject _sceneMeshObject;
 
@@ -17,11 +24,21 @@ public class SpaceMappingController : MonoBehaviour
 
     private Vector2 roomGridSize;
     private Vector3 roomGridCenter;
-    [Header("Bounding Cube")]
-    public GameObject boundingCube;
-    private Transform _boundingCubeTransform;
-    public Material boundingCubeMaterial;
     
+    private List<GameObject> allCubes = new List<GameObject>(); // 생성된 모든 큐브 저장
+
+
+  
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
     private void Start()
     {
         if (generateOnStart)
@@ -136,9 +153,13 @@ public class SpaceMappingController : MonoBehaviour
 
                 if (cubeMaterial != null)
                     cube.GetComponent<Renderer>().material = cubeMaterial;
+
+                allCubes.Add(cube); // 배열에 추가
+                cube.SetActive(false);
             }
         }
     }
+
 
     private void CreateWallPair(Vector3 a, Vector3 b, float length, float height, float floorY, Transform parent)
     {
@@ -173,16 +194,154 @@ public class SpaceMappingController : MonoBehaviour
                 cube.transform.position = pos;
                 cube.transform.localScale = Vector3.one * cubeSize;
                 cube.tag = "SceneCube";
-
+                
                 if (cubeMaterial != null)
                     cube.GetComponent<Renderer>().material = cubeMaterial;
+
+                allCubes.Add(cube); // 배열에 추가
+                cube.SetActive(false);
             }
         }
     }
+
     
-    
+    public void DisableAllCubes()
+    {
+        foreach (var cube in allCubes)
+        {
+            if (cube != null) cube.SetActive(false);
+        }
+    }
+
+    public void DestroyAllCubes()
+    {
+        foreach (var cube in allCubes)
+        {
+            if (cube != null) Destroy(cube);
+        }
+
+        allCubes.Clear();
+    }
+
+    public void MakeMRRoom()
+    {
+        StartCoroutine(RevealCubesWithTiming());
+    }
+
+    private IEnumerator RevealCubesWithTiming()
+    {
+        if (allCubes == null || allCubes.Count == 0)
+            yield break;
+
+        List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
+
+        float elapsed = 0f;
+        float totalDuration = 10f;
+
+        int index = 0;
+        while (index < shuffledCubes.Count && elapsed < totalDuration)
+        {
+            GameObject cube = shuffledCubes[index];
+            if (cube != null)
+                cube.SetActive(true);
+
+            float delay;
+            if (elapsed < 2f)
+                delay = 0.1f;
+            else if (elapsed < 5f)
+                delay = 0.04f;
+            else
+                delay = 0.004f;
+
+            yield return new WaitForSeconds(delay);
+            elapsed += delay;
+            index++;
+        }
+
+        // 10초가 지나도 아직 비활성화된 큐브가 있다면 모두 활성화
+        for (int i = index; i < shuffledCubes.Count; i++)
+        {
+            if (shuffledCubes[i] != null)
+                shuffledCubes[i].SetActive(true);
+        }
+
+        //모든 큐브가 활성화되었다면
+        DialogueText.Instance.ShowDialogue(4); // 데이터 접속이 완료되었습니다
+        ControlCenter.Instance.DefualtUIOn(); // 컨트롤 패널 디폴트 UI로변경
+        SwitchBackGround(true); //인게임 배경으로 체인지 
+    }
+
+    public void RemoveMRRoom()
+    {
+        SwitchBackGround(false);//다시 최초 배경으로 돌아옴
+        DialogueText.Instance.ShowDialogue(5); // 데이터 접속을 종료합니다
+        StartCoroutine(DestroyCubesWithTiming());
+    }
+
+    private IEnumerator DestroyCubesWithTiming()
+    {
+        if (allCubes == null || allCubes.Count == 0)
+            yield break;
+
+        List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
+
+        float elapsed = 0f;
+        float totalDuration = 10f;
+
+        int index = 0;
+        while (index < shuffledCubes.Count && elapsed < totalDuration)
+        {
+            GameObject cube = shuffledCubes[index];
+            if (cube != null)
+            {
+                Destroy(cube);
+            }
+
+            float delay;
+            if (elapsed < 2f)
+                delay = 0.1f;
+            else if (elapsed < 5f)
+                delay = 0.04f;
+            else
+                delay = 0.004f;
+
+            yield return new WaitForSeconds(delay);
+            elapsed += delay;
+            index++;
+        }
+
+        // 10초 지나도 남은 게 있다면 전부 삭제
+        for (int i = index; i < shuffledCubes.Count; i++)
+        {
+            if (shuffledCubes[i] != null)
+            {
+                Destroy(shuffledCubes[i]);
+            }
+        }
+
+        allCubes.Clear();
+
         
-      
+        ControlCenter.Instance.SelectDataStart();
+        
+        
+    }
+
+
+    public void SwitchBackGround(bool isConnect)
+    {
+        if (isConnect)
+        {
+            afterConnectBackGround.SetActive(true);
+            beforeConnectBackGround.SetActive(false);
+        }
+        else
+        {
+            afterConnectBackGround.SetActive(false);
+            beforeConnectBackGround.SetActive(true);
+        }
+        
+    }
     }
 
 

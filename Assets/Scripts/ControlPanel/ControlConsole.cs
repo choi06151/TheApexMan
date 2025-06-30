@@ -6,7 +6,6 @@ using UnityEngine;
 
 public class ControlConsole : MonoBehaviour
 {
-    public List<ConsoleButton> buttons = new List<ConsoleButton>();
     
     private List<Collider> fingersInside = new List<Collider>();
     private Collider _ControlConsoleCollider;
@@ -175,15 +174,18 @@ public class ControlConsole : MonoBehaviour
         }
 
         ConsoleAppereanceControl.Instance.ChangeToDefaultMode();
-        _ControlConsoleCollider.enabled = true;
-        SetAllButtonStatus(true);
+        _ControlConsoleCollider.enabled = true;//키보드 처음나올때
+        
+        ControlCenter.Instance.SelectDataStart();
+        DialogueText.Instance.ShowDialogue(2);
+        
         display.transform.localScale = endScale;
     }
 
     public void HackedStart()
     {
         _ControlConsoleCollider.enabled = false;
-        SetAllButtonStatus(false);
+        //DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);  해킹시작했을때
         DialogueText.Instance.ShowDialogue(1);
         ConsoleAppereanceControl.Instance.ChangeToHackedMode();
 
@@ -226,31 +228,9 @@ public class ControlConsole : MonoBehaviour
     }
     
     
-    public void PushedButton(ConsoleButton.Type inputType)
-    {
-        if (inputType == ConsoleButton.Type.LeftButton)
-        {
-            _displayControl.SwitchCurrentSelect(true);
-        }
-        else if (inputType == ConsoleButton.Type.RightButton)
-        {
-            _displayControl.SwitchCurrentSelect(false);
-        }
-        else
-        {
-            _displayControl.SelectCurrentIdx();
-        }
-    }
-    
 
 
-    public void SetAllButtonStatus(bool status)
-    {
-        foreach (ConsoleButton button in buttons)
-        {
-            button.OnOffButton(status);
-        }
-    }
+   
 
 
 

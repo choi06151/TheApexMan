@@ -39,36 +39,40 @@ namespace ShapesFX
         }
         void Update()
         {
-            if (Target)
+            if (rend != null)
             {
-                mat.SetFloat("_Activate_Target", 1);
-                TargetPosition = Target.transform.position;
-                mat.SetVector("_target", TargetPosition);
+                if (Target)
+                {
+                    mat.SetFloat("_Activate_Target", 1);
+                    TargetPosition = Target.transform.position;
+                    mat.SetVector("_target", TargetPosition);
+                }
+
+
+                if (Target2)
+                {
+                    mat.SetFloat("_Activate_Target_2", 1);
+                    TargetPosition2 = Target2.transform.position;
+                    mat.SetVector("_target2", TargetPosition2);
+                }
+
+
+                if (Target3)
+                {
+                    mat.SetFloat("_Activate_Target_3", 1);
+                    TargetPosition3 = Target3.transform.position;
+                    mat.SetVector("_target3", TargetPosition3);
+                }
+
+
+                if (Target4)
+                {
+                    mat.SetFloat("_Activate_Target_4", 1);
+                    TargetPosition4 = Target4.transform.position;
+                    mat.SetVector("_target4", TargetPosition4);
+                }
             }
-
-
-            if (Target2)
-            {
-                mat.SetFloat("_Activate_Target_2", 1);
-                TargetPosition2 = Target2.transform.position;
-                mat.SetVector("_target2", TargetPosition2);
-            }
-
-
-            if (Target3)
-            {
-                mat.SetFloat("_Activate_Target_3", 1);
-                TargetPosition3 = Target3.transform.position;
-                mat.SetVector("_target3", TargetPosition3);
-            }
-
-
-            if (Target4)
-            {
-                mat.SetFloat("_Activate_Target_4", 1);
-                TargetPosition4 = Target4.transform.position;
-                mat.SetVector("_target4", TargetPosition4);
-            }
+            
 
         }
     }

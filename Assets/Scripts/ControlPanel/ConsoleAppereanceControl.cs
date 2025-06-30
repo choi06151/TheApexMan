@@ -14,6 +14,7 @@ public class ConsoleAppereanceControl : MonoBehaviour
     private Coroutine _outlineCoroutine;
     private SC_EffectControl _SC_EffectControl;
 
+    public DisplayWeapon displayweapon;
     
     
     
@@ -51,6 +52,8 @@ public class ConsoleAppereanceControl : MonoBehaviour
         {
             Material movingMat = materialOptions[0];
             AdjustOutlineColor(movingMat);
+
+            displayweapon.enabled = true;
         }
         
     }
@@ -73,7 +76,7 @@ public class ConsoleAppereanceControl : MonoBehaviour
         {
             Material movingMat = materialOptions[2];
             AdjustOutlineColor(movingMat);
-          
+            displayweapon.enabled = false;
         }
     }
 
@@ -84,7 +87,7 @@ public class ConsoleAppereanceControl : MonoBehaviour
         {
             Material movingMat = materialOptions[3];
             AdjustOutlineColor(movingMat);
-            
+            displayweapon.enabled = false;
         }
     }
     
@@ -94,7 +97,7 @@ public class ConsoleAppereanceControl : MonoBehaviour
         {
             Material movingMat = materialOptions[4];
             AdjustOutlineColor(movingMat);
-            
+            displayweapon.enabled = false;
         }
     }
 

@@ -13,14 +13,12 @@ public class WatchText : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       
-            // 메인 카메라(플레이어 시점)를 향해 바라보게 함
-            if (Camera.main != null)
-            {
-                Vector3 direction = transform.position - Camera.main.transform.position;
-                transform.rotation = Quaternion.LookRotation(direction);
-                
-            }
-        
+        if (Camera.main == null) return;
+
+        Vector3 dirToCamera = transform.position - Camera.main.transform.position;
+
+        // LookRotation with upward direction
+        transform.rotation = Quaternion.LookRotation(dirToCamera, Vector3.up);
     }
+
 }

@@ -11,7 +11,8 @@ public class LeftWatchButton : MonoBehaviour
     private bool _isPressed = false;
     public float pressDistance = 0.01f;
     public float pressDuration = 0.6f;
-    
+
+   
     
     private Coroutine _moveCoroutine;
     private Coroutine _colorCoroutine;
@@ -125,4 +126,6 @@ public class LeftWatchButton : MonoBehaviour
 
         buttonRenderer.material.SetColor("_BaseColor", targetColor);
     }
+
+    
 }

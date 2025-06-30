@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47868ae21faa22447bb9fa44ac6fe083, type: 3}
   m_Name: DIalogue2
   m_EditorClassIdentifier: 
-  text: I'm Hacked.. Someone Invade us
+  text: Converting Complete. Select Data
   audioClip: {fileID: 0}

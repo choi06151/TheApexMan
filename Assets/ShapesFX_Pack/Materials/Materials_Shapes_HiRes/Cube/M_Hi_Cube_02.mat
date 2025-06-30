@@ -11,8 +11,7 @@ Material:
   m_Shader: {fileID: 4800000, guid: 22dc785c1bdd83f4abc47c99629605db, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _DIRECTIONCHANGE_ON
+  m_ValidKeywords: []
   m_InvalidKeywords:
   - _EMISSION
   - _MATCAPSWITCH_ON
@@ -135,7 +134,7 @@ Material:
     - _DefaultOutlineOpacity: 0.5
     - _DefaultShrink: 0
     - _DetailNormalMapScale: 1
-    - _DirectionChange: 1
+    - _DirectionChange: 0
     - _DstBlend: 0
     - _ExtrudeUpFaces: 0
     - _FrontFace_Intensity: 1

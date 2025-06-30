@@ -10,6 +10,8 @@ TagManager:
   - SceneCube
   - PlayerFinger
   - BoundingCube
+  - EvolutionChip
+  - PlayerWatch
   layers:
   - Default
   - TransparentFX
