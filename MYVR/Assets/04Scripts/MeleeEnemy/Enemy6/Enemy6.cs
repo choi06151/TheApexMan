@@ -1,0 +1,91 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Playables;
+
+public enum Enemy6State
+{
+    Idle, Walk, AttackStance, Attack, Damaged, Stuned
+}
+public class Enemy6 : BaseObject
+{
+    public State<Enemy6>[] _states;
+    public StateMachine<Enemy6> _stateMachine;
+
+    [SerializeField] private Enemy6Data _data;
+
+    private Animator _animator;
+    private NavMeshAgent _navMeshAgent;
+
+    private GameObject _target;
+    private E6StunHandler _stunHandler;
+    private E6AttackTimeHandler _attackTimeHandler;
+    private E6AvoidHandler _avoidHandler;
+    private E6DamageHandler _damageHandler;
+
+    public Animator Animator => _animator;
+    public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public GameObject Target => _target;
+    public E6StunHandler StunHandler => _stunHandler;
+    public E6AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
+    public E6AvoidHandler AvoidHandler => _avoidHandler;
+    public E6DamageHandler DamageHandler => _damageHandler;
+
+    protected override void Awake()
+    {
+        _navMeshAgent = GetComponent<NavMeshAgent>();
+        _animator = GetComponent<Animator>();
+
+        Transform handlerTransform = transform.GetChild(1);
+        _stunHandler = handlerTransform.GetComponent<E6StunHandler>();
+        _attackTimeHandler = handlerTransform.GetComponent<E6AttackTimeHandler>();
+        _avoidHandler = handlerTransform.GetComponent<E6AvoidHandler>();
+        _damageHandler = handlerTransform.GetComponent<E6DamageHandler>();
+
+        _stunHandler.Initialize(this);
+        _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
+        _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
+        _damageHandler.Initialize(_data.MaxHealth);
+    }
+
+    private void Start()
+    {
+        SetUp();
+    }
+
+    public void Initialize(GameObject target)
+    {
+        this._target = target;
+    }
+
+    public override void SetUp()
+    {
+        _states = new State<Enemy6>[6];
+        _states[(int)Enemy6State.Idle] = new E6IdleState();
+        _states[(int)Enemy6State.Walk] = new E6WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
+        _states[(int)Enemy6State.AttackStance] = new E6AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
+        _states[(int)Enemy6State.Attack] = new E6AttackState(_data.MaxTime, _data.ParringExistTime, _data.Attack0Rot, _data.Attack0AddPos, _data.Attack2Rot, _data.Attack2AddPos,
+            _data.Attack1FirstRot, _data.Attack1FirstAddPos, _data.Attack1SecondRot, _data.Attack1SecondAddPos);
+        _states[(int)Enemy6State.Damaged] = new E6DamagedState();
+        _states[(int)Enemy6State.Stuned] = new E6StunedState(_data.StunTime);
+
+        _stateMachine = new StateMachine<Enemy6>();
+        _stateMachine.SetUp(this, _states[(int)Enemy6State.Idle]);
+    }
+
+    public override void Updated()
+    {
+        _stateMachine.Execute();
+    }
+
+    public override void FixedUpdated()
+    {
+        _stateMachine.FixedExecute();
+    }
+
+    public void ChangeState(Enemy6State newState)
+    {
+        _stateMachine.ChangeState(_states[(int)newState]);
+    }
+}

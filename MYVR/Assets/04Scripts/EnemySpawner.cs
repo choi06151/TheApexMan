@@ -7,16 +7,29 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject _player;
 
     [SerializeField] private GameObject _enemy1Prefab;
+    [SerializeField] private GameObject _enemy2Prefab;
     [SerializeField] private GameObject _enemy3Prefab;
+    [SerializeField] private GameObject _enemy4Prefab;
+    [SerializeField] private GameObject _enemy5Prefab;
+    [SerializeField] private GameObject _enemy6Prefab;
 
     [SerializeField] private Transform[] _spawnPositions;
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.P))
+        if(Input.GetKeyDown(KeyCode.Keypad1))
             SpawnEnemy1AtRandomSpawnPosition();
-        if (Input.GetKeyDown(KeyCode.O))
+        if (Input.GetKeyDown(KeyCode.Keypad2))
+            SpawnEnemy2AtRandomSpawnPosition();
+        if (Input.GetKeyDown(KeyCode.Keypad3))
             SpawnEnemy3AtRandomSpawnPosition();
+        if (Input.GetKeyDown(KeyCode.Keypad4))
+            SpawnEnemy4AtRandomSpawnPosition();
+        if (Input.GetKeyDown(KeyCode.Keypad5))
+            SpawnEnemy5AtRandomSpawnPosition();
+        if (Input.GetKeyDown(KeyCode.Keypad6))
+            SpawnEnemy6AtRandomSpawnPosition();
+
     }
 
     private void SpawnEnemy1AtRandomSpawnPosition()
@@ -30,6 +43,17 @@ public class EnemySpawner : MonoBehaviour
         enemy1.Initialize(_player);
     }
 
+    private void SpawnEnemy2AtRandomSpawnPosition()
+    {
+        int posNum = Random.Range(0, _spawnPositions.Length);
+
+        GameObject e2Clone = Instantiate(_enemy2Prefab);
+        e2Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
+
+        Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
+        enemy2.Initialize(_player);
+    }
+
     private void SpawnEnemy3AtRandomSpawnPosition()
     {
         int posNum = Random.Range(0, _spawnPositions.Length);
@@ -39,5 +63,36 @@ public class EnemySpawner : MonoBehaviour
 
         Enemy3 enemy3 = e3Clone.GetComponent<Enemy3>();
         enemy3.Initialize(_player);
+    }
+
+    private void SpawnEnemy4AtRandomSpawnPosition()
+    {
+        int posNum = Random.Range(0, _spawnPositions.Length);
+
+        GameObject e4Clone = Instantiate(_enemy4Prefab);
+        e4Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 3, Random.Range(-2f, 2f));
+
+        Enemy4 enemy4 = e4Clone.GetComponent<Enemy4>();
+        enemy4.Initialize(_player);
+    }
+    private void SpawnEnemy5AtRandomSpawnPosition()
+    {
+        int posNum = Random.Range(0, _spawnPositions.Length);
+
+        GameObject e5Clone = Instantiate(_enemy5Prefab);
+        e5Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
+
+        Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
+        enemy5.Initialize(_player);
+    }
+    private void SpawnEnemy6AtRandomSpawnPosition()
+    {
+        int posNum = Random.Range(0, _spawnPositions.Length);
+
+        GameObject e6Clone = Instantiate(_enemy6Prefab);
+        e6Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
+
+        Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
+        enemy6.Initialize(_player);
     }
 }
