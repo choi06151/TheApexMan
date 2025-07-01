@@ -66,7 +66,7 @@ public class Enemy6 : BaseObject
         _states[(int)Enemy6State.Walk] = new E6WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
         _states[(int)Enemy6State.AttackStance] = new E6AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
         _states[(int)Enemy6State.Attack] = new E6AttackState(_data.MaxTime, _data.ParringExistTime, _data.Attack0Rot, _data.Attack0AddPos, _data.Attack2Rot, _data.Attack2AddPos,
-            _data.Attack1FirstRot, _data.Attack1FirstAddPos, _data.Attack1SecondRot, _data.Attack1SecondAddPos);
+            _data.Attack1FirstRot, _data.Attack1FirstAddPos, _data.Attack1SecondRot, _data.Attack1SecondAddPos, _data.Attack3FirstRot, _data.Attack3SecondRot, _data.Attack3FirstAddPos, _data.Attack3SecondAddPos);
         _states[(int)Enemy6State.Damaged] = new E6DamagedState();
         _states[(int)Enemy6State.Stuned] = new E6StunedState(_data.StunTime);
 

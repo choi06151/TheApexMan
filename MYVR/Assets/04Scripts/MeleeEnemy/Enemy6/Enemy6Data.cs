@@ -36,10 +36,14 @@ public class Enemy6Data : ScriptableObject
     [SerializeField] private Vector3 _attack0AddPos = new Vector3(-0.1f, -0.7f, 0f);    //직선베기 위치 추가조정
     [SerializeField] private float _attack2Rot = -49f;                                  //사선베기 패링 각도
     [SerializeField] private Vector3 _attack2AddPos = new Vector3(0f, -0.7f, 0f);       //사선베기 위치 추가조정
-    [SerializeField] private float _attack1FirstRot = 15f;                                    //직선베기 패링 각도
-    [SerializeField] private Vector3 _attack1FirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //직선베기 위치 추가조정
-    [SerializeField] private float _attack1SecondRot = -49f;                                  //사선베기 패링 각도
-    [SerializeField] private Vector3 _attack1SecondAddPos = new Vector3(0f, -0.7f, 0f);       //사선베기 위치 추가조정
+    [SerializeField] private float _attack1FirstRot = 15f;                                    //연속베기 패링 각도
+    [SerializeField] private Vector3 _attack1FirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //연속베기 위치 추가조정
+    [SerializeField] private float _attack1SecondRot = -49f;                                  //연속베기 패링 각도
+    [SerializeField] private Vector3 _attack1SecondAddPos = new Vector3(0f, -0.7f, 0f);       //연속베기 위치 추가조정
+    [SerializeField] private float _attack3FirstRot = -49f;                                   //이중베기 패링 각도
+    [SerializeField] private Vector3 _attack3FirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //이중베기 위치 추가조정
+    [SerializeField] private float _attack3SecondRot = -49f;                                  //이중베기 패링 각도
+    [SerializeField] private Vector3 _attack3SecondAddPos = new Vector3(0f, -0.7f, 0f);       //이중베기 위치 추가조정
 
     [Header("StunStateData")]
     [SerializeField] private float _stunTime = 2f;                      //스턴 지속 시간
@@ -66,5 +70,9 @@ public class Enemy6Data : ScriptableObject
     public Vector3 Attack1SecondAddPos => _attack1SecondAddPos;
     public float Attack2Rot => _attack2Rot;
     public Vector3 Attack2AddPos => _attack2AddPos;
+    public float Attack3FirstRot => _attack3FirstRot;
+    public Vector3 Attack3FirstAddPos => _attack3FirstAddPos;
+    public float Attack3SecondRot => _attack3SecondRot;
+    public Vector3 Attack3SecondAddPos => _attack3SecondAddPos;
     public float StunTime => _stunTime;
 }

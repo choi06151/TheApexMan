@@ -14,12 +14,17 @@ public class E6AttackState : State<Enemy6>
     private Vector3 _attack1FirstAddPos;
     private float _attack1SecondRot;
     private Vector3 _attack1SecondAddPos;
+    private float _attack3FirstRot;
+    private float _attack3SecondRot;
+    private Vector3 _attack3FirstAddPos;
+    private Vector3 _attack3SecondAddPos;
 
     private int _randomAttackIndex;
     private float _curTime;
 
     public E6AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack2Rot, Vector3 attack2AddPos,
-                         float attack1FirstRot, Vector3 attack1FirstAddPos, float attack1SecondRot, Vector3 attack1SecondAddPos)
+                         float attack1FirstRot, Vector3 attack1FirstAddPos, float attack1SecondRot, Vector3 attack1SecondAddPos
+        , float attack3FirstRot, float attack3SecondRot, Vector3 attack3FirstAddPos, Vector3 attack3SecondAddPos)
     {
         _maxTime = maxTime;
         _parringExistTime = parringExistTime;
@@ -31,6 +36,10 @@ public class E6AttackState : State<Enemy6>
         _attack1SecondRot = attack1SecondRot;
         _attack1FirstAddPos = attack1FirstAddPos;
         _attack1SecondAddPos = attack1SecondAddPos;
+        _attack3FirstRot = attack3FirstRot;
+        _attack3SecondRot = attack3SecondRot;
+        _attack3FirstAddPos = attack3FirstAddPos;
+        _attack3SecondAddPos = attack3SecondAddPos;
     }
 
     public override void Enter(Enemy6 enemy)
@@ -45,7 +54,7 @@ public class E6AttackState : State<Enemy6>
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        _randomAttackIndex = Random.Range(0, 3); // 0, 1, 2
+        _randomAttackIndex = Random.Range(0, 4); 
 
         float rot = 0;
         Vector3 addPos = Vector3.zero;
@@ -64,6 +73,14 @@ public class E6AttackState : State<Enemy6>
         {
             rot = _attack1FirstRot;
             addPos = _attack1FirstAddPos;
+        }
+        else if(_randomAttackIndex == 3)
+        {
+            rot = _attack3FirstRot;
+            addPos = _attack3FirstAddPos;
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
+            rot = _attack3SecondRot;
+            addPos = _attack3SecondAddPos;
         }
 
         ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
