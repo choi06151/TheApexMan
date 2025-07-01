@@ -39,6 +39,8 @@ public class WatchIndicator : MonoBehaviour
         {
             WatchController.Instance.GetNewChip(InputChip,false);
         }
+        
+        GameManager.instance.chipCreator.RemoveSpawnedChips();//나머지 칩들 제거
     }
 
 

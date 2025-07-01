@@ -64,7 +64,7 @@ public class HandStatusDetectScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        PlayerStatus.instance.Testsetting();
+       
     }
 
     // Update is called once per frame
@@ -368,4 +368,18 @@ public class HandStatusDetectScript : MonoBehaviour
         _isMakeAble=input;
     }
 
+
+    public bool IsGrabHand(bool isLeft)
+    {
+        if (isLeft&&_leftCurrentGesture==HandGesture.Fist)
+        {
+            return true;
+        }
+        else if(!isLeft&&_rightCurrentGesture==HandGesture.Fist)
+        {
+            return true;
+        }
+
+        return false;
+    }
 }

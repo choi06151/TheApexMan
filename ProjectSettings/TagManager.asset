@@ -12,6 +12,8 @@ TagManager:
   - BoundingCube
   - EvolutionChip
   - PlayerWatch
+  - RightHand
+  - LeftHand
   layers:
   - Default
   - TransparentFX

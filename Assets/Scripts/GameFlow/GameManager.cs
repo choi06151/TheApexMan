@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
     private bool _isFirstConneted;
     private List<SceneMeshCutterApplier.SceneCubeReplica>destroyedCubes = new List<SceneMeshCutterApplier.SceneCubeReplica>(); 
     public PlayerData playerData;
-    
+    public ChipCreator chipCreator;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -293,14 +293,7 @@ public class GameManager : MonoBehaviour
     private void HandleChoosingTraits()
     {
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
-        if (traitType==TraitType.Apply) // 적응형 능력치 
-        {
-            
-        }
-        else // 핵심 부품 
-        {
-            
-        }
+        chipCreator.Create3PiecesChip();
         // 특성 선택 UI 활성화
         // 완료 시 OnTraitsSelected() 호출
     }

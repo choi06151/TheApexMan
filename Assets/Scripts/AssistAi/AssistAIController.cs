@@ -70,8 +70,7 @@ public class AssistAIController : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Alpha9))
         {
-            DialogueText.Instance.PrintDebug("makeControlPanel");
-            SwitchToControlConsole();
+            GameManager.instance.chipCreator.Create3PiecesChip();
 
         }
     }

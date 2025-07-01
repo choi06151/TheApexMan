@@ -30,6 +30,9 @@ public class ChipApply : MonoBehaviour
        WatchIndicator watchIndicator = watch.GetComponent<WatchIndicator>();
        watchIndicator.MakeVFX();
        watchIndicator.GetChip(_myChipType); //시계에 새로운 타입 할당
-        Destroy(parentGameObject);
+        
+       
+        
+        //Destroy(parentGameObject);
     }
 }

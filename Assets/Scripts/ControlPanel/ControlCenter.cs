@@ -107,6 +107,7 @@ public class ControlCenter : MonoBehaviour
 
     public void OpenArmory() //무기고 열람
     {
+		ArmoryScript.instance.MakeArmory();
         GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Armory);
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);

@@ -83,7 +83,7 @@ public class ControlConsole : MonoBehaviour
         }
 
 // 3. 위치 설정: 기준 위치에서 X +0.2, Y -0.3
-        transform.position = new Vector3(basePos.x + 0.5f, basePos.y - 0.3f, basePos.z);
+        transform.position = new Vector3(basePos.x , basePos.y-0.3f, basePos.z);
 
 
         ConsoleSizeControl(false);

@@ -6,14 +6,13 @@ public class DisPlayWeaponInteract : MonoBehaviour
 {
 
     private bool _CanInteract;
-    private bool _isLeft;
-    private List<Transform> fingersInRange = new List<Transform>();
-
+    private DissolveController _dissolve;
     public WeaponCreator weaponCreator;
     // Start is called before the first frame update
     void Start()
     {
-        
+        _dissolve=GetComponent<DissolveController>();
+        _dissolve.OnEffect(3);
     }
 
     // Update is called once per frame
@@ -22,41 +21,48 @@ public class DisPlayWeaponInteract : MonoBehaviour
         
     }
 
+    public void SetInteract(bool isInteract)
+    {
+        _CanInteract = isInteract;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("PlayerFinger"))
+        
+        
+        if (_CanInteract)
         {
-            if (!fingersInRange.Contains(other.transform))
-                fingersInRange.Add(other.transform);
-
-            if (fingersInRange.Count == 5)  //손이 전부다 들어왔을때
+            if (other.CompareTag("LeftHand")&&HandStatusDetectScript.instance.IsGrabHand(true))
             {
-                weaponCreator.RecognizedHand(_isLeft);
+                _dissolve.OffEffect(1.5f);
+                weaponCreator.RecognizedHand(true);
+            }
+            else if (other.CompareTag("RightHand")&&HandStatusDetectScript.instance.IsGrabHand(false))
+            {
+                _dissolve.OffEffect(1.5f);
+                weaponCreator.RecognizedHand(false);
             }
         }
-        else if(other.CompareTag("RightHand"))
-        {
-            _isLeft = false;
-        }
-        else if (other.CompareTag("LeftHand"))
-        {
-            _isLeft = true;
-        }
+        
+        
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("PlayerFinger"))
+        if (_CanInteract)
         {
-            if (fingersInRange.Contains(other.transform))
-                fingersInRange.Remove(other.transform);
-
-            if (fingersInRange.Count == 0)
+            if (other.CompareTag("LeftHand")&&HandStatusDetectScript.instance.IsGrabHand(true))
             {
+                _dissolve.OnEffect(1.5f);
+              
+            }
+            else if (other.CompareTag("RightHand")&&HandStatusDetectScript.instance.IsGrabHand(false))
+            {
+                _dissolve.OnEffect(1.5f);
                 
             }
         }
     }
+   
 
 }

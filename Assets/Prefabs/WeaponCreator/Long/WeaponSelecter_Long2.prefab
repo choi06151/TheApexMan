@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.377, z: 1.014}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5232751234745009183}
@@ -48,11 +48,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 577cf923f185e194090c548f11345621, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  myData: {fileID: 0}
+  myData: {fileID: 11400000, guid: 0194253f5b708e64f997a51e6f662836, type: 2}
+  originMaterial: {fileID: 2100000, guid: b1d091e42fa28f24e95cfccd6cd3aa9a, type: 2}
   holoMaterial: {fileID: 2100000, guid: 9175de81ae588b740b0fb43b206bd11b, type: 2}
   ableVFX: {fileID: 3899728648546411813}
   disableVFX: {fileID: 4351221233809495753}
   weaponRenderer: {fileID: 6909019164815247330}
+  displayInteract: {fileID: 5741606963686127330}
 --- !u!1 &1863172625669106213
 GameObject:
   m_ObjectHideFlags: 0
@@ -794,10 +796,27 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8904365472106123895, guid: 5818949bd7c6ab14da912564dfc25ba2,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1506108122171941863, guid: 5818949bd7c6ab14da912564dfc25ba2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7905042383975158712}
+    - targetCorrespondingSourceObject: {fileID: 1506108122171941863, guid: 5818949bd7c6ab14da912564dfc25ba2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5741606963686127330}
+    - targetCorrespondingSourceObject: {fileID: 1506108122171941863, guid: 5818949bd7c6ab14da912564dfc25ba2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2574240453474106577}
   m_SourcePrefab: {fileID: 100100000, guid: 5818949bd7c6ab14da912564dfc25ba2, type: 3}
 --- !u!4 &6909019164812821762 stripped
 Transform:
@@ -805,6 +824,67 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5406291013002918597}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6909019164813252898 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1506108122171941863, guid: 5818949bd7c6ab14da912564dfc25ba2,
+    type: 3}
+  m_PrefabInstance: {fileID: 5406291013002918597}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &7905042383975158712
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6909019164813252898}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &5741606963686127330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6909019164813252898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dff9df085eb1c3144ae325e4380d5252, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponCreator: {fileID: 439259324722891328}
+--- !u!114 &2574240453474106577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6909019164813252898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8c2a30f10c329d4f9b95ac511ba9ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dissolveMat: {fileID: 0}
+  _duration: 0.3
+  isFinised: 0
 --- !u!23 &6909019164815247330 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1506108122169687335, guid: 5818949bd7c6ab14da912564dfc25ba2,

@@ -198,6 +198,7 @@ public class DynamicButtonController : MonoBehaviour
                 if (buttonIdx == 57 || buttonIdx == 58 || buttonIdx == 59 || buttonIdx == 66 || buttonIdx == 67 ||
                     buttonIdx == 68) //수락
                 {
+					ArmoryScript.instance.CloseArmory();
                     GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
                     ControlCenter.Instance.DefualtUIOn();
                 }

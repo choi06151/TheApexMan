@@ -150,14 +150,7 @@ public class PlayerStatus : MonoBehaviour
         }
         return false;
     }
-    public void Testsetting()
-    {
-        EquipNewWeapon(true, WeaponType.ShortSword, ArmoryScript.instance.shortSwords[0]);
-        EquipNewWeapon(true, WeaponType.ThrowObject, ArmoryScript.instance.throwObjects[0]);
-        EquipNewWeapon(false, WeaponType.ShortSword, ArmoryScript.instance.shortSwords[0]);
-        EquipNewWeapon(false, WeaponType.ThrowObject, ArmoryScript.instance.throwObjects[0]);
-        EquipNewWeapon(false, WeaponType.LongSword, ArmoryScript.instance.longSwords[0]);
-    }
+ 
 
 
     public float GetStatValue(PlayerStatus.WeaponType usingWeapon, WatchController.WatchType location)

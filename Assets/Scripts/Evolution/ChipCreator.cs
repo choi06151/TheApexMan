@@ -31,6 +31,7 @@ public class ChipCreator : MonoBehaviour
     // 현재 뽑기 대상 풀
     private List<ChipType> availableChipTypes = new List<ChipType>();
 
+    private List<GameObject> _spawnedChips = new List<GameObject>();
     void Start()
     {
         // 처음에는 모든 타입이 뽑기 가능
@@ -40,14 +41,59 @@ public class ChipCreator : MonoBehaviour
         }
     }
 
-    public void CreateChip(Transform spawnTransform)
+    
+
+
+    public void Create3PiecesChip()
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+        {
+            Debug.LogWarning("Main Camera not found.");
+            return;
+        }
+
+        Vector3 camForward = cam.transform.forward.normalized;
+        Vector3 camRight = cam.transform.right.normalized;
+        Vector3 camPosition = cam.transform.position + camForward * 0.5f; // 카메라 앞 2m 지점
+
+        float sideOffset = 0.25f; // 왼쪽, 오른쪽으로 약간 벌려서 배치
+
+        // 정면
+        Vector3 frontPos = camPosition;
+
+        // 왼쪽
+        Vector3 leftPos = camPosition - camRight * sideOffset;
+
+        // 오른쪽
+        Vector3 rightPos = camPosition + camRight * sideOffset;
+
+        // Instantiate
+        CreateChipAtPosition(frontPos, cam.transform.rotation);
+        CreateChipAtPosition(leftPos, cam.transform.rotation);
+        CreateChipAtPosition(rightPos, cam.transform.rotation);
+    }
+
+    private void CreateChipAtPosition(Vector3 position, Quaternion rotation)
     {
         ChipType selectedType = GetRandomChipType();
 
-        GameObject chip = Instantiate(ChipPrefab, spawnTransform.position, spawnTransform.rotation);
+        GameObject chip = Instantiate(ChipPrefab, position, rotation);
         chip.GetComponent<CheckHandToChip>().chipApply.InitSet(selectedType);
+        _spawnedChips.Add(chip);
     }
 
+    public void RemoveSpawnedChips()
+    {
+        foreach (var chip in _spawnedChips)
+        {
+            if (chip != null)
+            {
+                Destroy(chip);
+            }
+        }
+        GameManager.instance.OnTraitsSelected();
+    }
     private ChipType GetRandomChipType()
     {
         if (availableChipTypes.Count == 0)

@@ -63,5 +63,9 @@ public class PlayerData : MonoBehaviour
     {
         return _colleteData.Contains(weapon);
     }
-    
+
+    public void GetNewWeapon(WeaponData weapon)
+    {
+        _colleteData.Add(weapon);
+    }
 }
