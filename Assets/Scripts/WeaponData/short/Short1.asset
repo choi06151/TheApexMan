@@ -1,22 +1,3 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5b7491fc6b8d4b45a6e3429872caf31, type: 3}
-  m_Name: Short1
-  m_EditorClassIdentifier: 
-  type: 2
-  prefab: {fileID: 8983123658765035477, guid: ccda8b419ee8d634fbd263d688859eb3, type: 3}
-  leftPosOffset: {x: -0.08, y: 0, z: -0.02}
-  leftRotOffset: {x: -0.07338694, y: 0.8925389, z: -0.15737878, w: -0.4161978}
-  leftScale: {x: 1, y: 1, z: 1}
-  rightPosOffset: {x: -0.08, y: 0, z: -0.02}
-  rightRotOffset: {x: -0.09960049, y: 0.8067072, z: -0.14224426, w: -0.56486255}
-  rightScale: {x: 1, y: 1, z: 1}
+version https://git-lfs.github.com/spec/v1
+oid sha256:612741994621300d4b4ee172fe2184c972be3ccbc49bc00bdc121db50a8c4847
+size 830
