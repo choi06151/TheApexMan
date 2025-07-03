@@ -139,7 +139,7 @@ public class ControlConsole : MonoBehaviour
         float elapsed = 0f;
 
         Vector3 startScale = displayVFX.transform.localScale;
-        Vector3 endScale = shrink ? Vector3.zero : Vector3.one * 0.1f;
+        Vector3 endScale = shrink ? Vector3.zero : Vector3.one * 0.05f;
 
         while (elapsed < duration)
         {

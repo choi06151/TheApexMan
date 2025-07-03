@@ -5,6 +5,10 @@ using UnityEngine;
 public class WeaponCreator : MonoBehaviour
 {
 
+    private Transform playerCamera;
+    private Vector3 originPosition;
+    public float moveSpeed = 2f;
+    public float moveDistance = 1.5f;
     private bool _isPlayerHave;
     [SerializeField]
     private WeaponData myData;
@@ -19,14 +23,23 @@ public class WeaponCreator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        playerCamera = Camera.main.transform;
+        originPosition = transform.position;
         InitSetting();
     }
  
     // Update is called once per frame
     void Update()
     {
-        
+        if (IsPlayerLookingAtMe())
+        {
+            Vector3 targetPos = originPosition + (playerCamera.forward.normalized * moveDistance);
+            transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * moveSpeed);
+        }
+        else
+        {
+            transform.position = Vector3.Lerp(transform.position, originPosition, Time.deltaTime * moveSpeed);
+        }
     }
 
     public void InitSetting()
@@ -55,4 +68,12 @@ public class WeaponCreator : MonoBehaviour
         WeaponControl.instance.CreateWeapon(isLeft, myData.type);
       
     }
+    
+    private bool IsPlayerLookingAtMe()
+    {
+        Vector3 dirToWeapon = (transform.position - playerCamera.position).normalized;
+        float dot = Vector3.Dot(playerCamera.forward, dirToWeapon);
+        return dot > 0.7f; // 1에 가까울수록 정면, 0.7 정도면 약간 시야에 들어올 때
+    }
+
 }
