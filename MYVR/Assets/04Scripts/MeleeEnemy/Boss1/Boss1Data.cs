@@ -32,6 +32,12 @@ public class Boss1Data : ScriptableObject
     [Header("AttackStanceStateData")]
     [SerializeField] private float _attackStanceSpeed = 1f;             //AttackStance 이동속도
 
+    [Header("JumpAttackStateData")]
+    [SerializeField] private float _jumpAttackFirstRot = -49f;                                   //이중베기 패링 각도
+    [SerializeField] private Vector3 _jumpAttackFirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //이중베기 위치 추가조정
+    [SerializeField] private float _jumpAttackSecondRot = -49f;                                  //이중베기 패링 각도
+    [SerializeField] private Vector3 _jumpAttackSecondAddPos = new Vector3(0f, -0.7f, 0f);       //이중베기 위치 추가조정
+
     [Header("AttackStateData")]
     [SerializeField] private float _maxTime = 0.5f;                                //Attack전환 후 공격 애니메이션 시전 전 대기시간
     [SerializeField] private float _parringExistTime = 1.0f;                       //Attack전환 후 패링 지속시간
@@ -59,6 +65,10 @@ public class Boss1Data : ScriptableObject
     public float MaxTime => _maxTime;
     public float ShootMaxTime => _shootMaxTime;
     public float ShootParringExistTime => _shootParringExistTime;
+    public float JumpAttackFirstRot => _jumpAttackFirstRot;
+    public Vector3 JumpAttackFirstAddPos => _jumpAttackFirstAddPos;
+    public float JumpAttackSecondRot => _jumpAttackSecondRot;
+    public Vector3 JumpAttackSecondAddPos => _jumpAttackSecondAddPos;
     public float ParringExistTime => _parringExistTime;
     public float StunTime => _stunTime;
 }

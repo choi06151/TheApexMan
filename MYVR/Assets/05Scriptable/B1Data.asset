@@ -21,11 +21,15 @@ MonoBehaviour:
   _maxHealth: 999999
   _bulletPrefab: {fileID: 6811060780871579468, guid: e325d4ad4ff66ef47b5ffa30d85a5387,
     type: 3}
-  _moveToAttackStanceDistance: 10
-  _attackStanceToWalkDistance: 12
-  _attackDistance: 8
+  _moveToAttackStanceDistance: 4
+  _attackStanceToWalkDistance: 6
+  _attackDistance: 2
   _walkSpeed: 3
   _attackStanceSpeed: 1
+  _jumpAttackFirstRot: -30
+  _jumpAttackFirstAddPos: {x: 0, y: -0.7, z: 0}
+  _jumpAttackSecondRot: 30
+  _jumpAttackSecondAddPos: {x: 0, y: -0.7, z: 0}
   _maxTime: 0.6
   _parringExistTime: 1
   _shootMaxTime: 0.5

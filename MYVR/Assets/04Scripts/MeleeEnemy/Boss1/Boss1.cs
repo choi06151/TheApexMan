@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum Boss1State
 {
-    Idle, Walk, AttackStance, Shoot, Attack, Damaged, Stuned
+    Idle, Walk, AttackStance, Shoot, JumpAttack, AlbowAttack, Attack, Damaged, Stuned
 }
 public class Boss1 : BaseObject
 {
@@ -67,11 +67,14 @@ public class Boss1 : BaseObject
 
     public override void SetUp()
     {
-        _states = new State<Boss1>[4];
+        _states = new State<Boss1>[7];
         _states[(int)Boss1State.Idle] = new B1IdleState();
         _states[(int)Boss1State.Walk] = new B1WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
         _states[(int)Boss1State.AttackStance] = new B1AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
         _states[(int)Boss1State.Shoot] = new B1ShootState(_data.MaxTime, _data.ShootParringExistTime);
+        _states[(int)Boss1State.JumpAttack] = new B1JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos);
+        _states[(int)Boss1State.AlbowAttack] = new B1AlbowAttackState();
+        _states[(int)Boss1State.Attack] = new B1AttackState();
         //_states[(int)Boss1State.Damaged] = new B1DamagedState();
         //_states[(int)Boss1State.Stuned] = new B1StunedState(_data.StunTime);
 

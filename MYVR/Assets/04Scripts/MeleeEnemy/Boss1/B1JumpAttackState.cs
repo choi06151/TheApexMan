@@ -1,0 +1,111 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class B1JumpAttackState : State<Boss1>
+{
+    private float _vibrateTime = 0.35f;
+    private float _jumpDuration = 1f;
+
+    private float _jumpAttackFirstRot;
+    private Vector3 _jumpAttackFirstAddPos;
+    private float _jumpAttackSecondRot;
+    private Vector3 _jumpAttackSecondAddPos;
+
+    private float _curTime;
+    private Vector3 _startPos;
+    private Vector3 _targetPos;
+
+    private bool _isJumping;
+
+    public B1JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos, float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos)//, float vibrateTime, float jumpDuration,float curTime, Vector3 startPos, Vector3 targetPos, bool isJumping)
+    {
+        //_vibrateTime = vibrateTime;
+        //_jumpDuration = jumpDuration;
+        _jumpAttackFirstRot = jumpAttackFirstRot;
+        _jumpAttackFirstAddPos = jumpAttackFirstAddPos;
+        _jumpAttackSecondRot = jumpAttackSecondRot;
+        _jumpAttackSecondAddPos = jumpAttackSecondAddPos;
+        //_curTime = curTime;
+        //_startPos = startPos;
+        //_targetPos = targetPos;
+        //_isJumping = isJumping;
+    }
+
+    public override void Enter(Boss1 enemy)
+    {
+        Debug.Log("JumpAttackState");
+        enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0;
+        enemy.Animator.SetFloat("moveSpeed", 0f);
+
+        _curTime = 0f;
+        _isJumping = false;
+
+        _startPos = enemy.transform.position;
+
+        Vector3 dirToPlayer = (enemy.Target.transform.position - enemy.transform.position).normalized;
+        dirToPlayer.y = 0f;
+
+        float stopDistance = 2f;
+        _targetPos = enemy.Target.transform.position - dirToPlayer * stopDistance;
+        enemy.transform.rotation = Quaternion.LookRotation(dirToPlayer);
+
+        enemy.Animator.Play("JumpAttack", 0, 0f);
+    }
+
+
+
+    public override void Execute(Boss1 enemy)
+    {
+        _curTime += Time.deltaTime;
+
+        if (!_isJumping)
+        {
+            if (_curTime < _vibrateTime)
+            {
+                float shakeAmount = 0.05f;
+                Vector3 shake = enemy.transform.right * Mathf.Sin(_curTime * 100f) * shakeAmount;
+                enemy.transform.position = _startPos + shake;
+            }
+            else
+            {
+                _curTime = 0f;
+                _isJumping = true;
+                _startPos = enemy.transform.position; 
+
+                float rot = 0;
+                Vector3 addPos = Vector3.zero;
+
+                rot = _jumpAttackFirstRot;
+                addPos = _jumpAttackFirstAddPos;
+                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, rot, addPos);
+                rot = _jumpAttackSecondRot;
+                addPos = _jumpAttackSecondAddPos;
+                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, rot, addPos);
+            }
+        }
+        else
+        {
+            float t = _curTime / _jumpDuration;
+            if (t > 4f)
+            {
+                enemy.ChangeState(Boss1State.AttackStance);
+                return;
+            }
+
+            float height = 1.5f;
+            Vector3 horizontal = Vector3.Lerp(_startPos, _targetPos, t);
+            float yOffset = 4 * height * t * (1 - t);
+
+            float y = Mathf.Max(_startPos.y, _startPos.y + yOffset);
+
+            enemy.transform.position = new Vector3(horizontal.x, y, horizontal.z);
+        }
+    }
+
+
+    public override void FixedExecute(Boss1 obj) { }
+
+    public override void Exit(Boss1 enemy) { }
+}

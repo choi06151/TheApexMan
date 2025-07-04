@@ -40,7 +40,7 @@ public class B1AttackStanceState : State<Boss1>
         {
             if (enemy.AttackTimeHandler.CanAttack)
             {
-                enemy.ChangeState(Boss1State.Shoot);
+                enemy.ChangeState(Boss1State.AlbowAttack);
                 enemy.AttackTimeHandler.ResetAttackFlag();
             }
             else

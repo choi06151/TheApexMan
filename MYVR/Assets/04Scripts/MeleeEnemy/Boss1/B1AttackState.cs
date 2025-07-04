@@ -14,15 +14,15 @@ public class B1AttackState : State<Boss1>
     private int _randomAttackIndex;
     private float _curTime;
 
-    public B1AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack1Rot, Vector3 attack1AddPos)
-    {
-        _maxTime = maxTime;
-        _parringExistTime = parringExistTime;
-        _attack0Rot = attack0Rot;
-        _attack1Rot = attack1Rot;
-        _attack0AddPos = attack0AddPos;
-        _attack1AddPos = attack1AddPos;
-    }
+    //public B1AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack1Rot, Vector3 attack1AddPos)
+    //{
+    //    //_maxTime = maxTime;
+    //    //_parringExistTime = parringExistTime;
+    //    //_attack0Rot = attack0Rot;
+    //    //_attack1Rot = attack1Rot;
+    //    //_attack0AddPos = attack0AddPos;
+    //    //_attack1AddPos = attack1AddPos;
+    //}
 
     public override void Enter(Boss1 enemy)
     {
@@ -36,7 +36,7 @@ public class B1AttackState : State<Boss1>
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        _randomAttackIndex = Random.Range(0, 2);
+        _randomAttackIndex = Random.Range(0, 3);
         float rot = 0;
         Vector3 addPos = Vector3.zero;
         switch (_randomAttackIndex)
