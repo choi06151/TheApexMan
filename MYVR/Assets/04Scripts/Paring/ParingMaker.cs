@@ -7,11 +7,12 @@ public class ParingMaker : MonoBehaviour
     public static ParingMaker instance { get; private set; }
     
     
-    public GameObject paringPrefab;  
-   
+    public GameObject paringPrefab;
+    [SerializeField] private GameObject circleParingPrefab;
+
     // Start is called before the first frame update
-    
-    
+
+
     private void Awake()
     {
 
@@ -60,29 +61,6 @@ public class ParingMaker : MonoBehaviour
 
     public void SpawnBulletParing(float paringTime, GameObject caller, Vector3 midPoint, float distance, Vector3 direction)
     {
-        // 🔹 caller 위치에 XYZ 오차 추가
-        //Vector3 from = caller.transform.position;
-        //from += new Vector3(
-        //    Random.Range(-0.1f, 0.1f),
-        //    Random.Range(-0.1f, 0.1f),
-        //    Random.Range(-0.1f, 0.1f)
-        //);
-        //
-        //// 🔹 player 위치에도 XYZ 오차 추가
-        //Vector3 to = player.position;
-        //to += new Vector3(
-        //    Random.Range(-0.1f, 0.1f),
-        //    Random.Range(-0.1f, 0.1f),
-        //    Random.Range(-0.1f, 0.1f)
-        //);
-        //to.y -= 0.1f;
-        //// 🔹 중간 위치
-        //Vector3 midPoint = (from + to) * 0.5f;
-        //
-        //// 🔹 방향과 거리
-        //Vector3 direction = (to - from).normalized;
-        //float distance = Vector3.Distance(from, to);
-
         // 🔹 생성
         GameObject bullet = Instantiate(paringPrefab);
         bullet.transform.position = midPoint;
@@ -100,4 +78,34 @@ public class ParingMaker : MonoBehaviour
         // 🔹 부모 설정
         bullet.transform.SetParent(transform, worldPositionStays: true);
     }
+
+    public void SpawnCircleParing(float duration, GameObject caller, float radius, Vector3 offset)
+    {
+        if (caller == null || circleParingPrefab == null) return;
+
+        Transform cam = Camera.main.transform;
+
+        // ✅ 카메라에서 caller까지 방향
+        Vector3 toCallerDir = (caller.transform.position - cam.position).normalized;
+
+        // ✅ 카메라와 caller 사이 중간 위치 (Z 보정 포함)
+        Vector3 midPoint = cam.position + toCallerDir * 2.0f + Vector3.up * 0.2f; //+ offset;
+
+        // 🔹 프리팹 생성
+        GameObject circle = Instantiate(circleParingPrefab, midPoint, Quaternion.identity);
+
+        // 🔹 caller 방향 바라보게 + X축 90도 회전 + Z축 고정
+        Quaternion lookRotation = Quaternion.LookRotation(caller.transform.position - midPoint);
+        Vector3 euler = lookRotation.eulerAngles;
+        euler.x = 90f;   // 수직 회전 고정
+        circle.transform.rotation = Quaternion.Euler(euler);
+
+        // 🔹 ShrinkOverTime 호출
+        Paring p = circle.GetComponent<Paring>();
+        if (p != null)
+            p.ShrinkOverTime(duration, caller);
+
+        circle.transform.SetParent(transform, worldPositionStays: true);
+    }
+
 }

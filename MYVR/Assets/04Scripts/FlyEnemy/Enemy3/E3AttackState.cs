@@ -31,7 +31,7 @@ public class E3AttackState : State<Enemy3>
         Vector3 curEuler = enemy.transform.localEulerAngles;
         enemy.transform.localEulerAngles = new Vector3(curEuler.x, lookEuler.y, curEuler.z);
 
-        // 공격 계산
+            // 공격 계산
         Vector3 from = enemy.transform.position;
         Vector3 to = enemy.Target.transform.position;
         to.y -= 0.1f;

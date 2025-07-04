@@ -6,7 +6,7 @@ public class Mirr
     [MenuItem("Tools/📄 Print Animation Curve Bindings")]
     static void PrintBindings()
     {
-        string path = "Assets/UD_infantry_08_attack_B_Right.anim"; // 경로 수정 필요
+        string path = "Assets/PullRifle.anim"; // 경로 수정 필요
         AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
 
         if (clip == null)
