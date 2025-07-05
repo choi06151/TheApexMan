@@ -56,9 +56,14 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private float[] _comboAttackParringTimes;
     [SerializeField] private float _comboAttackParringExistTime = 1.0f;                       //Attack전환 후 패링 지속시간
 
-    [Header("ShootStateData")]
-    [SerializeField] private float _shootMaxTime = 0.5f;                                //Attack전환 후 공격 애니메이션 시전 전 대기시간
+    [Header("ShootStateData")]                            
     [SerializeField] private float _shootParringExistTime = 1.0f;                       //Attack전환 후 패링 지속시간
+    [SerializeField] private float _standShootDelay = 0.433f;
+    [SerializeField] private float _kneelShootDelay = 0.866f;
+    [SerializeField] private int _minRepeatCount = 2;
+    [SerializeField] private int _maxRepeatCount = 6;
+    [SerializeField] private float _bulletParringExistTime = 1f;
+    [SerializeField] private float _shootDelay = 0.633f;
 
     [Header("StunStateData")]
     [SerializeField] private float _stunTime = 2f;                      //스턴 지속 시간
@@ -76,8 +81,13 @@ public class Boss1Data : ScriptableObject
     public float AttackDistance => _attackDistance;
     public float WalkSpeed => _walkSpeed;
     public float AttackStanceSpeed => _attackStanceSpeed;
-    public float ShootMaxTime => _shootMaxTime;
     public float ShootParringExistTime => _shootParringExistTime;
+    public float StandShootDelay => _standShootDelay;
+    public float KneelShootDelay => _kneelShootDelay;
+    public int MinRepeatCount => _minRepeatCount;
+    public int MaxRepeatCount => _maxRepeatCount;
+    public float BulletParringExistTime => _bulletParringExistTime;
+    public float ShootDelay => _shootDelay;
     public float JumpAttackFirstRot => _jumpAttackFirstRot;
     public Vector3 JumpAttackFirstAddPos => _jumpAttackFirstAddPos;
     public float JumpAttackSecondRot => _jumpAttackSecondRot;

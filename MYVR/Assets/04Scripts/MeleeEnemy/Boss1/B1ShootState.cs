@@ -4,12 +4,23 @@ using UnityEngine;
 
 public class B1ShootState : State<Boss1>
 {
-    private float _shootDelay = 0.433f;         // 패링 및 Shoot 애니메이션 시작 시간
-    private float _bulletDelay = 0.633f;        // 총알 생성 시간
-    private int _maxRepeatCount = 3;            // 반복 횟수
+    private float _standShootWaitTime;
+    private float _kneelShootWaitTime;
+    private float _shootDelay;
+    private float _parringExistTime;
 
-    private float _curTime;
-    private float _curParringTime;
+    private int _minRepeatCount;
+    private int _maxRepeatCount;
+    private int _repeatCount;
+    private int _repeatCounter;
+
+    private float _curWaitTime;
+    private float _curShootWaitTime;
+    private float _curShootDelayTime;
+
+    private float _waitDuration;
+    private string _shootAnimClipName;
+    private string _shootTriggerName;
 
     private bool _hasShot;
     private bool _hasSpawnedBullet;
@@ -18,79 +29,128 @@ public class B1ShootState : State<Boss1>
     private Vector3 _direction;
     private float _distance;
 
-    private int _repeatCounter;
+    private bool _isWaiting;
+    private bool _isWaitingAfterShoot;
+    private float _afterShootWaitTime;
+    private float _curAfterShootWaitTime;
 
-    public B1ShootState(float parringExistTime)
+    public B1ShootState(
+        float parringExistTime,
+        float standShootWaitTime,
+        float kneelShootWaitTime,
+        int minRepeatCount,
+        int maxRepeatCount,
+        float shootDelay)
     {
-        //_maxTime = maxTime;
-        //_parringExistTime = parringExistTime;
+        _parringExistTime = parringExistTime;
+        _standShootWaitTime = standShootWaitTime;
+        _kneelShootWaitTime = kneelShootWaitTime;
+        _minRepeatCount = minRepeatCount;
+        _maxRepeatCount = maxRepeatCount;
+        _shootDelay = shootDelay;
     }
 
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("ShootState");
+
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
-        _curTime = 0f;
-        _curParringTime = 0f;
-        _hasShot = false;
-        _hasSpawnedBullet = false;
         _repeatCounter = 0;
+        _repeatCount = Random.Range(_minRepeatCount, _maxRepeatCount);
+        _curWaitTime = 0f;
+        _isWaitingAfterShoot = false;
+        _isWaiting = true;
 
         Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
         dir.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(dir);
 
-        enemy.Animator.Play("FireReady", 0, 0f);
+        if (Random.value > 0.5f)
+        {
+            _waitDuration = _standShootWaitTime;
+            _shootAnimClipName = "StandShoot";
+            _shootTriggerName = "doStandShoot";
+        }
+        else
+        {
+            _waitDuration = _kneelShootWaitTime;
+            _shootAnimClipName = "KneelShoot";
+            _shootTriggerName = "doKneelShoot";
+        }
+
+        ResetShootCycle(enemy);
+        enemy.Animator.SetTrigger(_shootTriggerName);
     }
 
     public override void Execute(Boss1 enemy)
     {
-        _curTime += Time.deltaTime;
-
-        if (!_hasShot && _curTime >= _shootDelay)
+        if (_isWaiting)
         {
-            Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
-            dir.y = 0f;
-            enemy.transform.rotation = Quaternion.LookRotation(dir);
-
-            Vector3 from = enemy.RifleShootPos.position;
-            Vector3 to = enemy.Target.transform.position;// + new Vector3(0, 0.6f, 0);
-            to.y -= 0.1f;
-
-            _midPoint = Vector3.Lerp(from, to, 0.5f);
-            _direction = (to - from).normalized;
-            _distance = Vector3.Distance(from, to);
-
-            enemy.Animator.Play("Fire", 0, 0f);
-            ParingMaker.instance.SpawnBulletParing(_bulletDelay, enemy.gameObject, _midPoint, _distance, _direction);
-
-            _hasShot = true;
-            _curParringTime = 0f;
+            _curWaitTime += Time.deltaTime;
+            if (_curWaitTime >= _waitDuration)
+            {
+                _isWaiting = false;
+            }
+            return;
         }
 
-        if (_hasShot)
+        if (_isWaitingAfterShoot)
         {
-            _curParringTime += Time.deltaTime;
+            _curAfterShootWaitTime += Time.deltaTime;
+            if (_curAfterShootWaitTime >= _afterShootWaitTime)
+            {
+                enemy.ChangeState(Boss1State.AttackStance);
+            }
+            return;
+        }
 
-            if (!_hasSpawnedBullet && _curParringTime >= _bulletDelay)
+        if (!_hasShot)
+        {
+            _curShootWaitTime += Time.deltaTime;
+            if (_curShootWaitTime >= 0.433f)
+            {
+                Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
+                dir.y = 0f;
+                enemy.transform.rotation = Quaternion.LookRotation(dir);
+
+                Vector3 from = enemy.RifleShootPos.position;
+                Vector3 to = enemy.Target.transform.position;
+                to.y -= 0.1f;
+
+                _midPoint = Vector3.Lerp(from, to, 0.5f);
+                _direction = (to - from).normalized;
+                _distance = Vector3.Distance(from, to);
+
+                enemy.Animator.Play(_shootAnimClipName, 0, 0f);
+                ParingMaker.instance.SpawnBulletParing(_parringExistTime, enemy.gameObject, _midPoint, _distance, _direction);
+
+                _hasShot = true;
+                _curShootDelayTime = 0f;
+            }
+        }
+        else
+        {
+            _curShootDelayTime += Time.deltaTime;
+
+            if (!_hasSpawnedBullet && _curShootDelayTime >= _shootDelay)
             {
                 enemy.ShootHandler.SpawnBullet(0.1f, _midPoint, _distance, _direction);
                 _hasSpawnedBullet = true;
-
                 _repeatCounter++;
-                if (_repeatCounter < _maxRepeatCount)
+
+                if (_repeatCounter < _repeatCount)
                 {
-                    _curTime = 0f;
-                    _curParringTime = 0f;
-                    _hasShot = false;
-                    _hasSpawnedBullet = false;
+                    ResetShootCycle(enemy);
                 }
                 else
                 {
-                    enemy.ChangeState(Boss1State.AttackStance);
+                    // 사격 끝났을 때 대기 시작
+                    _isWaitingAfterShoot = true;
+                    _afterShootWaitTime = Random.Range(2f, 4f);
+                    _curAfterShootWaitTime = 0f;
                 }
             }
         }
@@ -102,7 +162,6 @@ public class B1ShootState : State<Boss1>
             enemy.AvoidHandler.GetDamagedWhileAttackState();
     }
 
-
     public override void FixedExecute(Boss1 obj) { }
 
     public override void Exit(Boss1 enemy)
@@ -112,5 +171,13 @@ public class B1ShootState : State<Boss1>
             enemy.AvoidHandler.ResetIsAvoid();
             enemy.DamageHandler.ResetIsDamaged();
         }
+    }
+
+    private void ResetShootCycle(Boss1 enemy)
+    {
+        _curShootWaitTime = 0f;
+        _curShootDelayTime = 0f;
+        _hasShot = false;
+        _hasSpawnedBullet = false;
     }
 }

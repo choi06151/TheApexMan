@@ -40,7 +40,7 @@ public class B1AttackStanceState : State<Boss1>
         {
             if (enemy.AttackTimeHandler.CanAttack)
             {
-                enemy.ChangeState(Boss1State.AlbowAttack);
+                enemy.ChangeState(Boss1State.Shoot);
                 enemy.AttackTimeHandler.ResetAttackFlag();
             }
             else
@@ -55,6 +55,12 @@ public class B1AttackStanceState : State<Boss1>
         else if (distance >= _attackStanceToWalkDistance)
         {
             enemy.ChangeState(Boss1State.Walk);
+            return;
+        }
+
+        if(Input.GetKeyDown(KeyCode.H))
+        {
+            enemy.ChangeState(Boss1State.Roll);
             return;
         }
 

@@ -22,6 +22,8 @@ public class B1JumpAttackState : State<Boss1>
     private Vector3 _targetPos;
 
     private bool _isJumping;
+    private bool _hasSpawnedThirdParing;
+    private bool _hasSpawnedFourthParing;
 
     public B1JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos, float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos, float jumpAttackThirdRot, Vector3 jumpAttackThirdAddPos, float jumpAttackFourthRot, Vector3 jumpAttackFourthAddPos, float parringExistTime)
     {
@@ -76,26 +78,29 @@ public class B1JumpAttackState : State<Boss1>
                 _isJumping = true;
                 _startPos = enemy.transform.position;
 
-                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
-                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
             }
         }
         else
         {
             float t = _curTime / _jumpDuration;
-            if (t > 7f)
+            if (t > 9f)
             {
                 enemy.ChangeState(Boss1State.AttackStance);
                 return;
             }
 
-            if (_curTime >= 3f)
+            if (_curTime >= 3f && !_hasSpawnedThirdParing)
             {
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, 0f, Vector3.zero);
+                _hasSpawnedThirdParing = true;
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackThirdRot, _jumpAttackThirdAddPos);
             }
-            if (_curTime >= 4f)
+
+            if (_curTime >= 4f && !_hasSpawnedFourthParing)
             {
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, 0f, Vector3.zero);
+                _hasSpawnedFourthParing = true;
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFourthRot, _jumpAttackFourthAddPos);
             }
 
             float height = 1.5f;

@@ -21,17 +21,20 @@ MonoBehaviour:
   _maxHealth: 999999
   _bulletPrefab: {fileID: 6811060780871579468, guid: e325d4ad4ff66ef47b5ffa30d85a5387,
     type: 3}
-  _moveToAttackStanceDistance: 4
-  _attackStanceToWalkDistance: 6
-  _attackDistance: 2.7
+  _moveToAttackStanceDistance: 10
+  _attackStanceToWalkDistance: 12
+  _attackDistance: 8
   _walkSpeed: 3
   _attackStanceSpeed: 1
   _jumpAttackFirstRot: 0
   _jumpAttackFirstAddPos: {x: -0.15, y: -0.7, z: 0}
   _jumpAttackSecondRot: 0
   _jumpAttackSecondAddPos: {x: 0.15, y: -0.7, z: 0}
-  _jumpAttackRots: []
-  _jumpAttackAddPos: []
+  _jumpAttackThirdRots: -30
+  _jumpAttackThirdAddPos: {x: -0.08, y: -0.7, z: 0}
+  _jumpAttackFourthRots: 90
+  _jumpAttackFourthAddPos: {x: 0, y: -0.75, z: 0}
+  _jumpAttackParringExistTime: 1
   _albowAttackRots:
   - 0
   - 0
@@ -78,4 +81,10 @@ MonoBehaviour:
   _comboAttackParringExistTime: 1
   _shootMaxTime: 0.5
   _shootParringExistTime: 0.8
+  _standShootDelay: 0.433
+  _kneelShootDelay: 1.4
+  _minRepeatCount: 2
+  _maxRepeatCount: 6
+  _bulletParringExistTime: 0.8
+  _shootDelay: 0.633
   _stunTime: 2
