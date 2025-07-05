@@ -4,64 +4,56 @@ using UnityEngine;
 
 public class B1AttackState : State<Boss1>
 {
-    private float _maxTime;
-    private float _parringExistTime;
-    private float _attack0Rot;
-    private Vector3 _attack0AddPos;
-    private float _attack1Rot;
-    private Vector3 _attack1AddPos;
+    private float _parringExistTime = 1f;
 
-    private int _randomAttackIndex;
+    private float[] _attackRots;
+    private Vector3[] _attackAddPositions;
+    private float[] _attackTimes;
+
     private float _curTime;
+    private int _attackIndex;
 
-    //public B1AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack1Rot, Vector3 attack1AddPos)
-    //{
-    //    //_maxTime = maxTime;
-    //    //_parringExistTime = parringExistTime;
-    //    //_attack0Rot = attack0Rot;
-    //    //_attack1Rot = attack1Rot;
-    //    //_attack0AddPos = attack0AddPos;
-    //    //_attack1AddPos = attack1AddPos;
-    //}
+    public B1AttackState(float[] attackRots, Vector3[] attackAddPositions, float[] attackTimes, float parringExistTime = 1f)
+    {
+        _attackRots = attackRots;
+        _attackAddPositions = attackAddPositions;
+        _attackTimes = attackTimes;
+        _parringExistTime = parringExistTime;
+    }
 
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("AttackState");
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
-        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
+        enemy.Animator.SetFloat("moveSpeed", 0f);
+
         _curTime = 0f;
+        _attackIndex = 0;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        _randomAttackIndex = Random.Range(0, 3);
-        float rot = 0;
-        Vector3 addPos = Vector3.zero;
-        switch (_randomAttackIndex)
-        {
-            case 0:
-                rot = _attack0Rot;
-                addPos = _attack0AddPos;
-                break;
-            case 1:
-                rot = _attack1Rot;
-                addPos = _attack1AddPos;
-                break;
-        }
-
-        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
+        enemy.Animator.SetTrigger("doComboAttack");
     }
 
     public override void Execute(Boss1 enemy)
     {
         _curTime += Time.deltaTime;
 
-        if (_curTime > _maxTime)
+        if (_attackIndex < _attackTimes.Length && _curTime >= _attackTimes[_attackIndex])
         {
-            enemy.Animator.Play($"Attack{_randomAttackIndex}", 0, 0);
-            _curTime = -10f;
+            float rot = (_attackIndex < _attackRots.Length) ? _attackRots[_attackIndex] : 0f;
+            Vector3 addPos = (_attackIndex < _attackAddPositions.Length) ? _attackAddPositions[_attackIndex] : Vector3.zero;
+
+            ParingMaker.instance.SpawnCircleParing(_parringExistTime, enemy.gameObject, rot, addPos);
+            _attackIndex++;
+        }
+
+        if (_curTime >= _attackTimes[_attackTimes.Length - 1] + 1f)  
+        {
+            enemy.ChangeState(Boss1State.AttackStance);
         }
 
         if (enemy.StunHandler.IsStunned)
@@ -71,9 +63,7 @@ public class B1AttackState : State<Boss1>
             enemy.AvoidHandler.GetDamagedWhileAttackState();
     }
 
-    public override void FixedExecute(Boss1 enemy)
-    {
-    }
+    public override void FixedExecute(Boss1 enemy) { }
 
     public override void Exit(Boss1 enemy)
     {
@@ -84,4 +74,3 @@ public class B1AttackState : State<Boss1>
         }
     }
 }
-

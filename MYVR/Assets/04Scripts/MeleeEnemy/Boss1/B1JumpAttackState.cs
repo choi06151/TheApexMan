@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,6 +11,11 @@ public class B1JumpAttackState : State<Boss1>
     private Vector3 _jumpAttackFirstAddPos;
     private float _jumpAttackSecondRot;
     private Vector3 _jumpAttackSecondAddPos;
+    private float _jumpAttackThirdRot;
+    private Vector3 _jumpAttackThirdAddPos;
+    private float _jumpAttackFourthRot;
+    private Vector3 _jumpAttackFourthAddPos;
+    private float _parringExistTime;
 
     private float _curTime;
     private Vector3 _startPos;
@@ -18,18 +23,17 @@ public class B1JumpAttackState : State<Boss1>
 
     private bool _isJumping;
 
-    public B1JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos, float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos)//, float vibrateTime, float jumpDuration,float curTime, Vector3 startPos, Vector3 targetPos, bool isJumping)
+    public B1JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos, float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos, float jumpAttackThirdRot, Vector3 jumpAttackThirdAddPos, float jumpAttackFourthRot, Vector3 jumpAttackFourthAddPos, float parringExistTime)
     {
-        //_vibrateTime = vibrateTime;
-        //_jumpDuration = jumpDuration;
         _jumpAttackFirstRot = jumpAttackFirstRot;
         _jumpAttackFirstAddPos = jumpAttackFirstAddPos;
         _jumpAttackSecondRot = jumpAttackSecondRot;
         _jumpAttackSecondAddPos = jumpAttackSecondAddPos;
-        //_curTime = curTime;
-        //_startPos = startPos;
-        //_targetPos = targetPos;
-        //_isJumping = isJumping;
+        _jumpAttackThirdRot = jumpAttackThirdRot;
+        _jumpAttackThirdAddPos = jumpAttackThirdAddPos;
+        _jumpAttackFourthRot = jumpAttackFourthRot;
+        _jumpAttackFourthAddPos = jumpAttackFourthAddPos;
+        _parringExistTime = parringExistTime;
     }
 
     public override void Enter(Boss1 enemy)
@@ -54,8 +58,6 @@ public class B1JumpAttackState : State<Boss1>
         enemy.Animator.Play("JumpAttack", 0, 0f);
     }
 
-
-
     public override void Execute(Boss1 enemy)
     {
         _curTime += Time.deltaTime;
@@ -72,38 +74,37 @@ public class B1JumpAttackState : State<Boss1>
             {
                 _curTime = 0f;
                 _isJumping = true;
-                _startPos = enemy.transform.position; 
+                _startPos = enemy.transform.position;
 
-                float rot = 0;
-                Vector3 addPos = Vector3.zero;
-
-                rot = _jumpAttackFirstRot;
-                addPos = _jumpAttackFirstAddPos;
-                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, rot, addPos);
-                rot = _jumpAttackSecondRot;
-                addPos = _jumpAttackSecondAddPos;
-                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, rot, addPos);
+                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
+                ParingMaker.instance.SpawnSwordParing(1f, enemy.gameObject, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
             }
         }
         else
         {
             float t = _curTime / _jumpDuration;
-            if (t > 4f)
+            if (t > 7f)
             {
                 enemy.ChangeState(Boss1State.AttackStance);
                 return;
             }
 
+            if (_curTime >= 3f)
+            {
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, 0f, Vector3.zero);
+            }
+            if (_curTime >= 4f)
+            {
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, 0f, Vector3.zero);
+            }
+
             float height = 1.5f;
             Vector3 horizontal = Vector3.Lerp(_startPos, _targetPos, t);
             float yOffset = 4 * height * t * (1 - t);
-
             float y = Mathf.Max(_startPos.y, _startPos.y + yOffset);
-
             enemy.transform.position = new Vector3(horizontal.x, y, horizontal.z);
         }
     }
-
 
     public override void FixedExecute(Boss1 obj) { }
 

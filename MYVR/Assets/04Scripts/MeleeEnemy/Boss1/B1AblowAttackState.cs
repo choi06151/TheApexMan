@@ -1,17 +1,22 @@
-using System.Collections.Generic;
+癤퓎sing System.Collections.Generic;
 using UnityEngine;
 
 public class B1AlbowAttackState : State<Boss1>
 {
-    private float _parringExistTime = 1f;
+    private float[] _attackRots;
+    private Vector3[] _attackAddPos;
+    private float[] _parringTimes;
+    private float _parringExistTime;
     private float _curTime;
-
-    private bool _hasPlayedAnim;
-
     private int _paringIndex;
-    private List<float> _paringTimes = new List<float> {
-        0f, 0.45f, 0.9f, 1.3f, 1.8f, 2.6f, 3.3f, 4.5f
-    };
+
+    public B1AlbowAttackState(float[] attackRots,Vector3[] attackAddPos,float[] parringTimes,float parringExistTime)
+    {
+        _attackRots = attackRots;
+        _attackAddPos = attackAddPos;
+        _parringTimes = parringTimes;
+        _parringExistTime = parringExistTime;
+    }
 
     public override void Enter(Boss1 enemy)
     {
@@ -19,39 +24,39 @@ public class B1AlbowAttackState : State<Boss1>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
-        enemy.Animator.applyRootMotion = true;
+        //enemy.Animator.applyRootMotion = true;
 
         _curTime = 0f;
         _paringIndex = 0;
-        _hasPlayedAnim = false;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
+
+        enemy.Animator.SetTrigger("doAlbowAttack");
     }
 
     public override void Execute(Boss1 enemy)
     {
         _curTime += Time.deltaTime;
 
-        // 0.5초 후 애니메이션 트리거 실행
-        if (!_hasPlayedAnim && _curTime >= 0.5f)
+        if (_paringIndex < _parringTimes.Length && _curTime >= _parringTimes[_paringIndex])
         {
-            enemy.Animator.SetTrigger("doAlbowAttack");
-            _hasPlayedAnim = true;
-        }
+            float rot = (_paringIndex < _attackRots.Length) ? _attackRots[_paringIndex] : 0f;
+            Vector3 addPos = (_paringIndex < _attackAddPos.Length) ? _attackAddPos[_paringIndex] : Vector3.zero;
 
-        // 패링 순차 생성
-        if (_paringIndex < _paringTimes.Count && _curTime >= _paringTimes[_paringIndex])
-        {
-            float rot = 0f;
-            Vector3 addPos = Vector3.zero;
+            if (_paringIndex == 0 || _paringIndex == 6 || _paringIndex == 7)
+            {
+                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
+            }
+            else
+            {
+                ParingMaker.instance.SpawnCircleParing(_parringExistTime, enemy.gameObject, rot, addPos);
+            }
 
-            ParingMaker.instance.SpawnCircleParing(_parringExistTime, enemy.gameObject, rot, addPos);
             _paringIndex++;
         }
 
-        // 상태 전환
         if (_curTime >= 5.85f)
         {
             enemy.ChangeState(Boss1State.AttackStance);
@@ -66,7 +71,7 @@ public class B1AlbowAttackState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
-        enemy.Animator.applyRootMotion = false;
+        //enemy.Animator.applyRootMotion = false;
 
         if (enemy.AvoidHandler.IsAvoid)
         {
@@ -77,4 +82,3 @@ public class B1AlbowAttackState : State<Boss1>
 
     public override void FixedExecute(Boss1 enemy) { }
 }
-

@@ -89,7 +89,7 @@ public class ParingMaker : MonoBehaviour
         Vector3 toCallerDir = (caller.transform.position - cam.position).normalized;
 
         // ✅ 카메라와 caller 사이 중간 위치 (Z 보정 포함)
-        Vector3 midPoint = cam.position + toCallerDir * 2.0f + Vector3.up * 0.2f; //+ offset;
+        Vector3 midPoint = cam.position + toCallerDir * 2.0f + Vector3.up * 0.2f+ offset;
 
         // 🔹 프리팹 생성
         GameObject circle = Instantiate(circleParingPrefab, midPoint, Quaternion.identity);

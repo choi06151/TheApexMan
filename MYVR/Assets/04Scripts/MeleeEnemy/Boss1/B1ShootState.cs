@@ -20,7 +20,7 @@ public class B1ShootState : State<Boss1>
 
     private int _repeatCounter;
 
-    public B1ShootState(float maxTime, float parringExistTime)
+    public B1ShootState(float parringExistTime)
     {
         //_maxTime = maxTime;
         //_parringExistTime = parringExistTime;

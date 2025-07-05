@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
 [CreateAssetMenu(fileName = "B1Data", menuName = "EnemyData/Boss1")]
 public class Boss1Data : ScriptableObject
 {
@@ -37,10 +38,23 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private Vector3 _jumpAttackFirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //이중베기 위치 추가조정
     [SerializeField] private float _jumpAttackSecondRot = -49f;                                  //이중베기 패링 각도
     [SerializeField] private Vector3 _jumpAttackSecondAddPos = new Vector3(0f, -0.7f, 0f);       //이중베기 위치 추가조정
+    [SerializeField] private float _jumpAttackThirdRots;                                  //이중베기 패링 각도
+    [SerializeField] private Vector3 _jumpAttackThirdAddPos;
+    [SerializeField] private float _jumpAttackFourthRots;                                  //이중베기 패링 각도
+    [SerializeField] private Vector3 _jumpAttackFourthAddPos;
+    [SerializeField] private float _jumpAttackParringExistTime;
+
+    [Header("AlbowAttackStateData")]
+    [SerializeField] private float[] _albowAttackRots;                                  //이중베기 패링 각도
+    [SerializeField] private Vector3[] _albowAttackAddPos;                         //이중베기 위치 추가조정
+    [SerializeField] private float[] _albowAttackParringTimes;
+    [SerializeField] private float _albowAttackParringExistTime;
 
     [Header("AttackStateData")]
-    [SerializeField] private float _maxTime = 0.5f;                                //Attack전환 후 공격 애니메이션 시전 전 대기시간
-    [SerializeField] private float _parringExistTime = 1.0f;                       //Attack전환 후 패링 지속시간
+    [SerializeField] private float[] _comboAttackRots;                                  //이중베기 패링 각도
+    [SerializeField] private Vector3[] _comboAttackAddPos;                         //이중베기 위치 추가조정
+    [SerializeField] private float[] _comboAttackParringTimes;
+    [SerializeField] private float _comboAttackParringExistTime = 1.0f;                       //Attack전환 후 패링 지속시간
 
     [Header("ShootStateData")]
     [SerializeField] private float _shootMaxTime = 0.5f;                                //Attack전환 후 공격 애니메이션 시전 전 대기시간
@@ -62,13 +76,24 @@ public class Boss1Data : ScriptableObject
     public float AttackDistance => _attackDistance;
     public float WalkSpeed => _walkSpeed;
     public float AttackStanceSpeed => _attackStanceSpeed;
-    public float MaxTime => _maxTime;
     public float ShootMaxTime => _shootMaxTime;
     public float ShootParringExistTime => _shootParringExistTime;
     public float JumpAttackFirstRot => _jumpAttackFirstRot;
     public Vector3 JumpAttackFirstAddPos => _jumpAttackFirstAddPos;
     public float JumpAttackSecondRot => _jumpAttackSecondRot;
     public Vector3 JumpAttackSecondAddPos => _jumpAttackSecondAddPos;
-    public float ParringExistTime => _parringExistTime;
+    public float JumpAttackThirdRots => _jumpAttackThirdRots;
+    public Vector3 JumpAttackThirdAddPos=> _jumpAttackThirdAddPos;
+    public float JumpAttackFourthRots => _jumpAttackFourthRots;
+    public Vector3 JumpAttackFourthAddPos => _jumpAttackFourthAddPos;
+    public float JumpAttackParringExistTime => _jumpAttackParringExistTime;
+    public float[] AlbowAttackRots => _albowAttackRots;
+    public Vector3[] AlbowAttackAddPos => _albowAttackAddPos;
+    public float[] AlbowAttackParringTimes => _albowAttackParringTimes;
+    public float AlbowAttackParringExistTime => _albowAttackParringExistTime;
+    public float[] ComboAttackRots=> _comboAttackRots;
+    public Vector3[] ComboAttackAddPos => _comboAttackAddPos;
+    public float[] ComboAttackParringTimes => _comboAttackParringTimes;
+    public float ComboAttackParringExistTime => _comboAttackParringExistTime;
     public float StunTime => _stunTime;
 }

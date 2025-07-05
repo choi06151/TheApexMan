@@ -71,10 +71,10 @@ public class Boss1 : BaseObject
         _states[(int)Boss1State.Idle] = new B1IdleState();
         _states[(int)Boss1State.Walk] = new B1WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
         _states[(int)Boss1State.AttackStance] = new B1AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
-        _states[(int)Boss1State.Shoot] = new B1ShootState(_data.MaxTime, _data.ShootParringExistTime);
-        _states[(int)Boss1State.JumpAttack] = new B1JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos);
-        _states[(int)Boss1State.AlbowAttack] = new B1AlbowAttackState();
-        _states[(int)Boss1State.Attack] = new B1AttackState();
+        _states[(int)Boss1State.Shoot] = new B1ShootState(_data.ShootParringExistTime);
+        _states[(int)Boss1State.JumpAttack] = new B1JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos, _data.JumpAttackThirdRots, _data.JumpAttackThirdAddPos, _data.JumpAttackFourthRots, _data.JumpAttackFourthAddPos, _data.JumpAttackParringExistTime);
+        _states[(int)Boss1State.AlbowAttack] = new B1AlbowAttackState(_data.AlbowAttackRots, _data.AlbowAttackAddPos, _data.AlbowAttackParringTimes, _data.AlbowAttackParringExistTime);
+        _states[(int)Boss1State.Attack] = new B1AttackState(_data.ComboAttackRots, _data.ComboAttackAddPos, _data.ComboAttackParringTimes, _data.ComboAttackParringExistTime);
         //_states[(int)Boss1State.Damaged] = new B1DamagedState();
         //_states[(int)Boss1State.Stuned] = new B1StunedState(_data.StunTime);
 
