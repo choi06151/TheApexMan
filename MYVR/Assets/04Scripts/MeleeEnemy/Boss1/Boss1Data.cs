@@ -23,15 +23,15 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private GameObject _bulletPrefab;
 
     [Header("ManageData")]
-    [SerializeField] private float _moveToAttackStanceDistance = 4f;    //Walk->AttackStance 전환되는 거리
-    [SerializeField] private float _attackStanceToWalkDistance = 6f;    //AttackStance->Walk 전환되는 거리
-    [SerializeField] private float _attackDistance = 3f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
-
-    [Header("WalkStateData")]
-    [SerializeField] private float _walkSpeed = 3f;                     //Walk 이동속도
-
-    [Header("AttackStanceStateData")]
-    [SerializeField] private float _attackStanceSpeed = 1f;             //AttackStance 이동속도
+    [SerializeField] private float _phase1MoveToAttackStanceDistance = 10f;    //Walk->AttackStance 전환되는 거리
+    [SerializeField] private float _phase2MoveToAttackStanceDistance = 10f;    //Walk->AttackStance 전환되는 거리
+    [SerializeField] private float _phase1AttackStanceToWalkDistance = 12f;    //AttackStance->Walk 전환되는 거리
+    [SerializeField] private float _phase2AttackStanceToWalkDistance = 12f;    //AttackStance->Walk 전환되는 거리
+    [SerializeField] private float _phase1ShootDistance = 8f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
+    [SerializeField] private float _phase1walkSpeed = 3f;                     //Walk 이동속도
+    [SerializeField] private float _phase2walkSpeed = 3f;                     //Walk 이동속도
+    [SerializeField] private float _phase1AttackStanceSpeed = 1f;                   //AttackStance 이동속도
+    [SerializeField] private float _phase2AttackStanceSpeed = 1f;                   //AttackStance 이동속도
 
     [Header("JumpAttackStateData")]
     [SerializeField] private float _jumpAttackFirstRot = -49f;                                   //이중베기 패링 각도
@@ -76,11 +76,15 @@ public class Boss1Data : ScriptableObject
     public int MinAttackAvoidCount => _minAttackAvoidCount;
     public float MaxHealth => _maxHealth;
     public GameObject BulletPrefab => _bulletPrefab;
-    public float MoveToAttackStanceDistance => _moveToAttackStanceDistance;
-    public float AttackStanceToWalkDistance => _attackStanceToWalkDistance;
-    public float AttackDistance => _attackDistance;
-    public float WalkSpeed => _walkSpeed;
-    public float AttackStanceSpeed => _attackStanceSpeed;
+    public float Phase1MoveToAttackStanceDistance => _phase1MoveToAttackStanceDistance;
+    public float Phase2MoveToAttackStanceDistance => _phase2MoveToAttackStanceDistance;
+    public float Phase1AttackStanceToWalkDistance => _phase1AttackStanceToWalkDistance;
+    public float Phase2AttackStanceToWalkDistance => _phase2AttackStanceToWalkDistance;
+    public float Phase1ShootDistance => _phase1ShootDistance;
+    public float Phase1WalkSpeed => _phase1walkSpeed;
+    public float Phase2WalkSpeed => _phase2walkSpeed;
+    public float Phase1AttackStanceSpeed => _phase1AttackStanceSpeed;
+    public float Phase2AttackStanceSpeed => _phase2AttackStanceSpeed;
     public float ShootParringExistTime => _shootParringExistTime;
     public float StandShootDelay => _standShootDelay;
     public float KneelShootDelay => _kneelShootDelay;

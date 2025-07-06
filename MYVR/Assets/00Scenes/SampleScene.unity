@@ -3684,6 +3684,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Enemy: {fileID: 5262165926415846357}
+  RiflePutPos: {fileID: 1505008748075560471}
+  RifleObject: {fileID: 3739597341587860650}
+  RifleRot: {x: 40, y: -85, z: 140}
+  RiflePos: {x: 0.37, y: 0.37, z: 0.05}
 --- !u!4 &5294239515036301489
 Transform:
   m_ObjectHideFlags: 0

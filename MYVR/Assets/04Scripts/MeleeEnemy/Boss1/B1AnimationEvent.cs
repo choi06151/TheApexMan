@@ -5,16 +5,26 @@ using UnityEngine;
 public class B1AnimationEvent : MonoBehaviour
 {
     public Boss1 Enemy;
+    public Transform RiflePutPos;
+    public GameObject RifleObject;
+    public Vector3 RifleRot = new Vector3(40, -85, 140);
+    public Vector3 RiflePos = new Vector3(0.37f, 0.37f, 0.05f);
 
     private void Awake()
     {
         Enemy = GetComponent<Boss1>();
     }
 
-    public void ChangeToAttackStance() => Enemy.ChangeState(Boss1State.AttackStance);
+    public void ChangeToAttackStance() => Enemy.ChangeState(Boss1State.Phaze1AttackStance);
     public void DoRunAndRoll()
     {
         Destroy(Enemy.GetComponent<Rigidbody>());
-        Enemy.ChangeState(Boss1State.Walk);
+        Enemy.ChangeState(Boss1State.Phaze1Walk);
+    }
+    public void PutRifle()
+    {
+        RifleObject.transform.SetParent(RiflePutPos);
+        RifleObject.transform.localPosition = RiflePos;
+        RifleObject.transform.localRotation = Quaternion.Euler(RifleRot);
     }
 }

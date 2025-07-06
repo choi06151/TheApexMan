@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum Boss1State
 {
-    Idle, Walk, AttackStance, Shoot, Roll, JumpAttack, AlbowAttack, Attack, Damaged, Stuned
+    Phaze1Idle, Phaze1Walk, Phaze1AttackStance, Phaze1Shoot, Phaze1Roll, Phaze1Damaged, PhazeChange, Phaze2Walk, Phaze2AttackStance, Phaze2JumpAttack, Phaze2AlbowAttack, Phaze2ComboAttack, Phaze2Damaged, Stuned
 }
 public class Boss1 : BaseObject
 {
@@ -21,7 +21,7 @@ public class Boss1 : BaseObject
     [SerializeField] private GameObject _target;
     [SerializeField] private Transform _rifleShootPos;
     private B1StunHandler _stunHandler;
-    private B1AttackTimeHandler _attackTimeHandler;
+    //private B1AttackTimeHandler _attackTimeHandler;
     private B1AvoidHandler _avoidHandler;
     private B1DamageHandler _damageHandler;
     private B1ShootHandler _shootHandler;
@@ -31,7 +31,7 @@ public class Boss1 : BaseObject
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
     public B1StunHandler StunHandler => _stunHandler;
-    public B1AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
+    //public B1AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
     public B1AvoidHandler AvoidHandler => _avoidHandler;
     public B1DamageHandler DamageHandler => _damageHandler;
     public B1ShootHandler ShootHandler => _shootHandler;
@@ -43,15 +43,15 @@ public class Boss1 : BaseObject
 
         Transform handlerTransform = transform.GetChild(1);
         _stunHandler = handlerTransform.GetComponent<B1StunHandler>();
-        _attackTimeHandler = handlerTransform.GetComponent<B1AttackTimeHandler>();
+        //_attackTimeHandler = handlerTransform.GetComponent<B1AttackTimeHandler>();
         _avoidHandler = handlerTransform.GetComponent<B1AvoidHandler>();
         _damageHandler = handlerTransform.GetComponent<B1DamageHandler>();
         _shootHandler = handlerTransform.GetComponent<B1ShootHandler>();
         
         _stunHandler.Initialize(this);
-        _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
+        //_attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
-        _damageHandler.Initialize(_data.MaxHealth);
+        _damageHandler.Initialize(this, _data.MaxHealth);
         _shootHandler.Initialize(_data.BulletPrefab);
     }
 
@@ -67,20 +67,24 @@ public class Boss1 : BaseObject
 
     public override void SetUp()
     {
-        _states = new State<Boss1>[8];
-        _states[(int)Boss1State.Idle] = new B1IdleState();
-        _states[(int)Boss1State.Walk] = new B1WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
-        _states[(int)Boss1State.AttackStance] = new B1AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
-        _states[(int)Boss1State.Shoot] = new B1ShootState(_data.ShootParringExistTime, _data.StandShootDelay, _data.KneelShootDelay, _data.MinRepeatCount, _data.MaxRepeatCount, _data.ShootDelay);
-        _states[(int)Boss1State.Roll] = new B1RollState();
-        _states[(int)Boss1State.JumpAttack] = new B1JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos, _data.JumpAttackThirdRots, _data.JumpAttackThirdAddPos, _data.JumpAttackFourthRots, _data.JumpAttackFourthAddPos, _data.JumpAttackParringExistTime);
-        _states[(int)Boss1State.AlbowAttack] = new B1AlbowAttackState(_data.AlbowAttackRots, _data.AlbowAttackAddPos, _data.AlbowAttackParringTimes, _data.AlbowAttackParringExistTime);
-        _states[(int)Boss1State.Attack] = new B1AttackState(_data.ComboAttackRots, _data.ComboAttackAddPos, _data.ComboAttackParringTimes, _data.ComboAttackParringExistTime);
-        //_states[(int)Boss1State.Damaged] = new B1DamagedState();
+        _states = new State<Boss1>[13];
+        _states[(int)Boss1State.Phaze1Idle] = new B1Phaze1IdleState();
+        _states[(int)Boss1State.Phaze1Walk] = new B1Phaze1WalkState(_data.Phase1WalkSpeed, _data.Phase1MoveToAttackStanceDistance);
+        _states[(int)Boss1State.Phaze1AttackStance] = new B1Phaze1AttackStanceState(_data.Phase1AttackStanceSpeed, _data.Phase1ShootDistance, _data.Phase1AttackStanceToWalkDistance);
+        _states[(int)Boss1State.Phaze1Shoot] = new B1Phaze1ShootState(_data.ShootParringExistTime, _data.StandShootDelay, _data.KneelShootDelay, _data.MinRepeatCount, _data.MaxRepeatCount, _data.ShootDelay);
+        _states[(int)Boss1State.Phaze1Roll] = new B1Phaze1RollState();
+        _states[(int)Boss1State.Phaze1Damaged] = new B1Phaze1DamagedState();
+        _states[(int)Boss1State.PhazeChange] = new B1PhazeChangeState();
+        _states[(int)Boss1State.Phaze2Walk] = new B1Phaze2WalkState(_data.Phase1WalkSpeed, _data.Phase2MoveToAttackStanceDistance);
+        _states[(int)Boss1State.Phaze2AttackStance] = new B1Phaze2AttackStanceState(_data.Phase2AttackStanceSpeed, _data.Phase1ShootDistance, _data.Phase1AttackStanceToWalkDistance);
+        _states[(int)Boss1State.Phaze2JumpAttack] = new B1Phaze2JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos, _data.JumpAttackThirdRots, _data.JumpAttackThirdAddPos, _data.JumpAttackFourthRots, _data.JumpAttackFourthAddPos, _data.JumpAttackParringExistTime);
+        _states[(int)Boss1State.Phaze2AlbowAttack] = new B1Phaze2AlbowAttackState(_data.AlbowAttackRots, _data.AlbowAttackAddPos, _data.AlbowAttackParringTimes, _data.AlbowAttackParringExistTime);
+        _states[(int)Boss1State.Phaze2ComboAttack] = new B1Phaze2ComboState(_data.ComboAttackRots, _data.ComboAttackAddPos, _data.ComboAttackParringTimes, _data.ComboAttackParringExistTime);
+        _states[(int)Boss1State.Phaze2Damaged] = new B1Phaze2DamagedState();
         //_states[(int)Boss1State.Stuned] = new B1StunedState(_data.StunTime);
 
         _stateMachine = new StateMachine<Boss1>();
-        _stateMachine.SetUp(this, _states[(int)Boss1State.Idle]);
+        _stateMachine.SetUp(this, _states[(int)Boss1State.Phaze1Idle]);
     }
 
     public override void Updated()

@@ -9,6 +9,7 @@ public class B1DamageHandler : MonoBehaviour
     private float _curHealth;
     private bool _isDamaged;
     private B1AvoidHandler _avoidHandler;
+    private Boss1 _enemy;
 
     public bool IsDamaged => _isDamaged;
 
@@ -17,8 +18,9 @@ public class B1DamageHandler : MonoBehaviour
         _avoidHandler = GetComponent<B1AvoidHandler>();
     }
 
-    public void Initialize(float maxHealth)
+    public void Initialize(Boss1 enemy, float maxHealth)
     {
+        _enemy = enemy;
         _maxHealth = maxHealth;
         _curHealth = _maxHealth;
     }
@@ -46,9 +48,13 @@ public class B1DamageHandler : MonoBehaviour
         {
             Debug.Log("사망이용~~!");
         }
+        else if(_curHealth <= _maxHealth*0.5f)
+        {
+            _enemy.ChangeState(Boss1State.PhazeChange);
+        }
         else
         {
-            if(!_avoidHandler.IsAvoid)
+            if (!_avoidHandler.IsAvoid)
                 _isDamaged = true;
         }
     }
