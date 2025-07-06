@@ -48,6 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 577cf923f185e194090c548f11345621, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  displayWeapon: {fileID: 8524394254805424142}
+  moveSpeed: 2
+  moveDistance: 0.5
   myData: {fileID: 11400000, guid: 8215f808eaef0ae44858c0443eaafa34, type: 2}
   originMaterial: {fileID: 2100000, guid: 08f2feb324845fc41948fde067f68a5a, type: 2}
   holoMaterial: {fileID: 2100000, guid: 9175de81ae588b740b0fb43b206bd11b, type: 2}

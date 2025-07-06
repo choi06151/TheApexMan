@@ -7,7 +7,8 @@ public class WeaponData : ScriptableObject
 
     [Header("공통 프리팹")]
     public GameObject prefab;               // 무기 프리팹
-
+    public float damage;
+    
     [Header("왼손 오프셋")]
     public Vector3 leftPosOffset  = Vector3.zero;
     public Quaternion leftRotOffset  = Quaternion.Euler(0, 0, 0);   // Euler 각

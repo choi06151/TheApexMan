@@ -60,7 +60,7 @@ public class ControlCenter : MonoBehaviour
     {
         _selectedIdx = idx;
         
-        DialogueText.Instance.PrintDebug(_selectedIdx.ToString());
+       
         foreach (GameObject outline in outlineList)
         {
             outline.SetActive(false);
@@ -95,6 +95,7 @@ public class ControlCenter : MonoBehaviour
 
     public void DefualtUIOn() //기본 UIOn
     {
+        GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.DefaultUI);
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
     }

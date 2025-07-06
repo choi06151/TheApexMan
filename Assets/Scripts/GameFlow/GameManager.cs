@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
     public static GameManager instance { get; private set; }
 
     public GameState CurrentState { get; private set; }
-
+    
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
     public TraitType traitType;
@@ -123,6 +123,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleWaitingToStart()
     {
+        WatchController.Instance.SetCanOnHandStatusAll(true);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 생성 불가능 
         if (_isFirstConneted)
         {
@@ -141,6 +142,7 @@ public class GameManager : MonoBehaviour
     private void HandleWeaponSelect()
     {
         // 플레이어 무기고에서 
+        WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
         
     }
@@ -148,6 +150,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator HandleGameStarting()
     {
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
+        WatchController.Instance.SetCanOnHandStatusAll(true);
         // 시작 연출
         OffBarrier();
         
@@ -292,6 +295,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleChoosingTraits()
     {
+        WatchController.Instance.SetCanOnHandStatusAll(true);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
         chipCreator.Create3PiecesChip();
         // 특성 선택 UI 활성화
@@ -307,6 +311,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleGameEnded()
     {
+        WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
         // 최종 게임 종료 처리
     }

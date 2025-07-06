@@ -45,7 +45,8 @@ public class KnifeController : MonoBehaviour
             
             ContactPoint contact = collision.contacts[0];
             GameObject HitEffect = Instantiate(hitEffect, contact.point, Quaternion.identity);
-            Destroy(HitEffect,0.5f);
+            Destroy(HitEffect,0.2f);
+            GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject);
         }
     }
 

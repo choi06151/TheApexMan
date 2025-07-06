@@ -185,8 +185,8 @@ public class ControlConsole : MonoBehaviour
     public void HackedStart()
     {
         _ControlConsoleCollider.enabled = false;
-        //DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);  해킹시작했을때
-        DialogueText.Instance.ShowDialogue(1);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);  
+        DialogueText.Instance.ShowDialogue(6);
         ConsoleAppereanceControl.Instance.ChangeToHackedMode();
 
         StartCoroutine(HackedEffect());

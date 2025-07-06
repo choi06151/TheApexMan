@@ -142,6 +142,7 @@ public class AssistAIController : MonoBehaviour
     }
     public void SwitchToAssistAI()
     {
+      
         SizeControl(false);
     }
     public void SizeControl(bool shrink)
@@ -172,6 +173,7 @@ public class AssistAIController : MonoBehaviour
         }
         else
         {
+            
             _isMovingToFront=!_isMovingToFront;
             AppereanceController.Instance.ChangeToTryRecoverMode();
             GameManager.instance.SetState(GameManager.GameState.GameStarting);

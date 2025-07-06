@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,8 +11,11 @@ public class DisplayControl : MonoBehaviour
     [SerializeField]
     private List<GameObject> displayPanel=new List<GameObject>();
     
-
-
+    [SerializeField]
+    private List<Animator> animators=new List<Animator>();
+    public AnimatorController boxControllerInverse;
+    public AnimatorController boxController;
+    
     private int _selectedIdx=-1;
     public enum PanelType
     {
@@ -51,54 +55,51 @@ public class DisplayControl : MonoBehaviour
     }
     public void ChangeDisplay(PanelType panelType)
     {
-        _currentPanelType=panelType;
-        foreach (GameObject panel in displayPanel)
+        _currentPanelType = panelType;
+        StartCoroutine(ChangeDisplayRoutine(panelType));
+    }
+
+    private IEnumerator ChangeDisplayRoutine(PanelType panelType)
+    {
+        if(panelType!=PanelType.DataSelect)
+            SwitchAnimator(false);
+
+        // 1.5초 기다리기
+        yield return new WaitForSeconds(0.5f);
+
+
+        if (panelType != PanelType.DataSelect)
         {
-            panel.SetActive(false);
+            SwitchAnimator(true);
+            OffAllPanels();
         }
-        
+
         switch (panelType)
         {
             case PanelType.Nothing:
-            {
-                
                 break;
-            }
             case PanelType.DataSelect:
-            {
                 displayPanel[0].SetActive(true);
-                
                 break;
-            }
             case PanelType.DataSelectConfirm:
-            {
                 displayPanel[0].SetActive(true);
                 displayPanel[1].SetActive(true);
                 break;
-            }
             case PanelType.MappingLoading:
-            {
                 displayPanel[2].SetActive(true);
                 break;
-            }
             case PanelType.DefaultUI:
-            {
                 displayPanel[3].SetActive(true);
                 break;
-            }
             case PanelType.SelectLevel:
-            {
                 displayPanel[4].SetActive(true);
                 break;
-            }
             case PanelType.Armory:
-            {
                 displayPanel[5].SetActive(true);
                 break;
-            }
         }
     }
-    
+
    
    
 
@@ -114,5 +115,35 @@ public class DisplayControl : MonoBehaviour
         ChangeDisplay(PanelType.DefaultUI);
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
     }
-    
+
+
+    private void SwitchAnimator(bool isOn)
+    {
+        if (isOn)
+        {
+            foreach (Animator animator in animators)
+            {
+                animator.runtimeAnimatorController=boxController;
+                animator.speed = 1.5f;
+            }
+        }
+        else
+        {
+            foreach (Animator animator in animators)
+            {
+                animator.runtimeAnimatorController=boxControllerInverse;
+                animator.speed = 2;
+            }
+        }
+       
+    }
+
+    private void OffAllPanels()
+    {
+        foreach (GameObject panel in displayPanel)
+        {
+            panel.SetActive(false);
+        }
+    }
+   
 }

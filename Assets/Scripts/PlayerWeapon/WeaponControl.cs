@@ -177,7 +177,7 @@ public class WeaponControl : MonoBehaviour
             _leftSpawnedWeapon.transform.localRotation = data.leftRotOffset;
             _leftSpawnedWeapon.transform.localScale = data.leftScale;
             
-            
+            _leftSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.LeftWatch,data.type);
             _leftSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
 
         }
@@ -203,7 +203,7 @@ public class WeaponControl : MonoBehaviour
             _rightSpawnedWeapon.transform.localRotation = data.rightRotOffset;
             _rightSpawnedWeapon.transform.localScale = data.rightScale;
             
-            
+            _rightSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.RightWatch,data.type);
             _rightSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
             
         }
@@ -238,7 +238,7 @@ public class WeaponControl : MonoBehaviour
             PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.LongSword;
             
            
-            
+            _leftSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.LeftWatch,data.type);
             _leftSpawnedWeapon.AddComponent<LongSwordController>().Activate(true,data.leftPosOffset,data.leftRotOffset,data.leftScale);
             _leftSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
 
@@ -252,7 +252,7 @@ public class WeaponControl : MonoBehaviour
             
             
             
-            
+            _rightSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.RightWatch,data.type);
             _rightSpawnedWeapon.AddComponent<LongSwordController>().Activate(false,data.rightPosOffset,data.rightRotOffset,data.rightScale);
             _rightSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
             

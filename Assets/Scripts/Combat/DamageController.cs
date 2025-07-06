@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class DamageController : MonoBehaviour
 {
+    
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -17,13 +19,17 @@ public class DamageController : MonoBehaviour
     }
 
 
-    public float CalculateDamage(float inputDamage,PlayerStatus.WeaponType usingWeapon,WatchController.WatchType location)
+    public float CalculateDamage(float inputDamage,PlayerStatus.WeaponType usingWeapon,WatchController.WatchType location,GameObject target)
     {
-        float result = inputDamage;
+        float result = inputDamage;//무기가 가진 고유 공격력
         float usingRate;
         PlayerStatus stat =PlayerStatus.instance;
         
-        usingRate=stat.GetStatValue(usingWeapon, location);
+        usingRate=stat.GetStatValue(usingWeapon, location); //플레이어의 스탯
+        
+        result*=usingRate;
+        Debug.Log(result.ToString());
+        
         
         if (usingWeapon == PlayerStatus.WeaponType.LongSword)
         {

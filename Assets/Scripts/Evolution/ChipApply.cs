@@ -6,6 +6,7 @@ public class ChipApply : MonoBehaviour
 {
     public GameObject parentGameObject;
     public ChipAppeareance chipAppeareance;
+    public ChipDisplay chipDisplay;
     private ChipCreator.ChipType _myChipType;
     
     // Start is called before the first frame update
@@ -23,6 +24,7 @@ public class ChipApply : MonoBehaviour
     public void InitSet(ChipCreator.ChipType input)
     {
         _myChipType = input;
+        chipDisplay.InitSet(input);
     }
 
     public void WatchAbsorb(GameObject watch)

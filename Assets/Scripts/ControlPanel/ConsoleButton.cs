@@ -11,7 +11,7 @@ public class ConsoleButton : MonoBehaviour
     private bool _isMoving = false;
     private bool _isPressed = false;
     private bool _isJustButtonMode;
-    
+    private BoxCollider _buttonCollider;
     public float pressDistance = 0.01f;
     public float pressDuration = 0.6f;
     
@@ -28,7 +28,7 @@ public class ConsoleButton : MonoBehaviour
         _originalPosition = transform.localPosition;
         _pressedPosition = _originalPosition - new Vector3(0, pressDistance, 0);
 
-
+        _buttonCollider = GetComponent<BoxCollider>();
         buttonRenderer=GetComponent<Renderer>();
         if (buttonRenderer != null)
         {
@@ -74,7 +74,7 @@ public class ConsoleButton : MonoBehaviour
 
     IEnumerator QuickPressEffect()
     {
-        // 눌림
+        // 눌림 off
         if (_moveCoroutine != null) StopCoroutine(_moveCoroutine);
         _moveCoroutine = StartCoroutine(MoveButton(_pressedPosition));
 
@@ -83,7 +83,7 @@ public class ConsoleButton : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f); // 매우 짧은 눌림 효과
 
-        // 복귀
+        // 복귀 on
         _moveCoroutine = StartCoroutine(MoveButton(_originalPosition));
         _colorCoroutine = StartCoroutine(ChangeColor(defaultColor));
     }
@@ -92,11 +92,11 @@ public class ConsoleButton : MonoBehaviour
     {
         _isPressed = true;
 
-        Vector3 targetPosition = _pressedPosition;
+       
 
-        // 위치 이동 및 색상 변경
+        // 위치 이동 및 색상 변경 // off
         if (_moveCoroutine != null) StopCoroutine(_moveCoroutine);
-        _moveCoroutine = StartCoroutine(MoveButton(targetPosition));
+        _moveCoroutine = StartCoroutine(MoveButton(_pressedPosition));
 
         if (_colorCoroutine != null) StopCoroutine(_colorCoroutine);
         _colorCoroutine = StartCoroutine(ChangeColor(pressedColor));
@@ -104,7 +104,7 @@ public class ConsoleButton : MonoBehaviour
         // 눌려 있는 시간
         yield return new WaitForSeconds(pressDuration + 0.1f);
 
-        // 복귀
+        // 복귀 on
         _moveCoroutine = StartCoroutine(MoveButton(_originalPosition));
         _colorCoroutine = StartCoroutine(ChangeColor(defaultColor));
 
@@ -120,8 +120,10 @@ public class ConsoleButton : MonoBehaviour
     }
     
     
+    
     public void OnOffButton(bool isOn)
     {
+        buttonRenderer.enabled = isOn;
         Vector3 targetPosition = isOn ? _originalPosition : _pressedPosition;
         Color targetColor = isOn ? defaultColor : pressedColor;
 
@@ -129,19 +131,20 @@ public class ConsoleButton : MonoBehaviour
         _moveCoroutine = StartCoroutine(MoveButton(targetPosition));
 
         if (_colorCoroutine != null) StopCoroutine(_colorCoroutine);
-        _colorCoroutine = StartCoroutine(ChangeColor(targetColor));
-
-        // ✅ 렌더러 활성/비활성 처리
-        if (buttonRenderer != null)
-        {
-            buttonRenderer.enabled = isOn;
-        }
+        _colorCoroutine = StartCoroutine(ChangeColor(targetColor)); 
+        
     }
-
+    //눌리자마자 콜리더는 꺼져야함
+    //전체가 다 눌렸으면 meshrenderer는 꺼져야고
+    //올라오기 시작하자마자 meshrender는 켜져야하고
+    //다 올라오면 콜리더는 켜져야함
     private IEnumerator MoveButton(Vector3 targetPosition)
     {
+
+
         _isMoving = true;
 
+        
         Vector3 startPos = transform.localPosition;
         float elapsed = 0f;
 
@@ -153,6 +156,7 @@ public class ConsoleButton : MonoBehaviour
         }
 
         transform.localPosition = targetPosition;
+        
         _isMoving = false;
     }
 

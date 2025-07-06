@@ -26,9 +26,10 @@ public class SpaceMappingController : MonoBehaviour
     private Vector3 roomGridCenter;
     
     private List<GameObject> allCubes = new List<GameObject>(); // 생성된 모든 큐브 저장
-
-
-  
+    public GameObject loadingContext;
+    public GameObject loadingCompleteContext;
+    public Animator loadingAnimator;
+    public Animator loadingCircleAnimator;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -234,11 +235,13 @@ public class SpaceMappingController : MonoBehaviour
             yield break;
 
         List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
-
+      
         float elapsed = 0f;
         float totalDuration = 10f;
 
         int index = 0;
+        bool endDialogueShown = false;  // 추가: 한번만 실행되도록
+        bool isStartContextShown = false;
         while (index < shuffledCubes.Count && elapsed < totalDuration)
         {
             GameObject cube = shuffledCubes[index];
@@ -256,6 +259,26 @@ public class SpaceMappingController : MonoBehaviour
             yield return new WaitForSeconds(delay);
             elapsed += delay;
             index++;
+
+            
+            if (elapsed >= 1f && !isStartContextShown)
+            {
+                isStartContextShown = true;
+                loadingContext.SetActive(true);
+                
+            }
+            
+            // 8초 넘으면 아직 실행 안했으면 실행
+            if (elapsed >= 8f && !endDialogueShown)
+            {
+                endDialogueShown = true;
+
+                DialogueText.Instance.ShowDialogue(4);
+                loadingContext.SetActive(false);
+                loadingCompleteContext.SetActive(true);
+                loadingAnimator.speed = 0;
+                loadingCircleAnimator.speed = 0f;
+            }
         }
 
         // 10초가 지나도 아직 비활성화된 큐브가 있다면 모두 활성화
@@ -265,11 +288,11 @@ public class SpaceMappingController : MonoBehaviour
                 shuffledCubes[i].SetActive(true);
         }
 
-        //모든 큐브가 활성화되었다면
-        DialogueText.Instance.ShowDialogue(4); // 데이터 접속이 완료되었습니다
-        ControlCenter.Instance.DefualtUIOn(); // 컨트롤 패널 디폴트 UI로변경
-        SwitchBackGround(true); //인게임 배경으로 체인지 
+        // 코루틴이 끝난 뒤 추가로 처리할게 있으면 여기 작성
+        ControlCenter.Instance.DefualtUIOn(); // 컨트롤 패널 디폴트 UI로 변경
+        SwitchBackGround(true);               // 인게임 배경으로 체인지
     }
+
 
     public void RemoveMRRoom()
     {

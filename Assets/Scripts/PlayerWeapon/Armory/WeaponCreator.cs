@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class WeaponCreator : MonoBehaviour
 {
-
+    public DisplayWeapon displayWeapon;
     private Transform playerCamera;
     private Vector3 originPosition;
     public float moveSpeed = 2f;
-    public float moveDistance = 1.5f;
+    public float moveDistance = 0.5f;
     private bool _isPlayerHave;
     [SerializeField]
     private WeaponData myData;
@@ -33,12 +33,17 @@ public class WeaponCreator : MonoBehaviour
     {
         if (IsPlayerLookingAtMe())
         {
+            displayWeapon.enabled = false;
             Vector3 targetPos = originPosition + (playerCamera.forward.normalized * moveDistance);
             transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * moveSpeed);
         }
         else
         {
             transform.position = Vector3.Lerp(transform.position, originPosition, Time.deltaTime * moveSpeed);
+            if (transform.position == originPosition)
+            {
+                displayWeapon.enabled = true;
+            }
         }
     }
 

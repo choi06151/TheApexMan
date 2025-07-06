@@ -8,6 +8,8 @@ public class WatchIndicator : MonoBehaviour
     public GameObject vfx;
     public WatchController.WatchType watchType;
     
+    public LeftWatch leftWatch;
+    public RightWatch rightWatch;
     private List<ChipCreator.ChipType> _collectedChips = new List<ChipCreator.ChipType>();
     // Start is called before the first frame update
     void Start()
@@ -33,16 +35,30 @@ public class WatchIndicator : MonoBehaviour
 
         if (watchType==WatchController.WatchType.LeftWatch) //만약 왼손이였다면 
         {
+            leftWatch.MakeChipList(InputChip);
             WatchController.Instance.GetNewChip(InputChip,true);
         }
         else
         {
+            rightWatch.MakeChipList(InputChip);
             WatchController.Instance.GetNewChip(InputChip,false);
         }
         
         GameManager.instance.chipCreator.RemoveSpawnedChips();//나머지 칩들 제거
     }
 
+    public void SetCanOnHandStatus(bool isOn)
+    {
+        if (watchType == WatchController.WatchType.LeftWatch)
+        {
+            leftWatch.isCanOn = isOn;   
+        }
+        else
+        {
+            
+            rightWatch.isCanOn = isOn;
+        }
+    }
 
     
 }

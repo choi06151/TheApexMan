@@ -17,7 +17,7 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.SelectConfirm, new List<int> { 46, 47,51,52,55,56,60,61 } },
         { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 } },
         { PadType.LevelSelect, new List<int> { 0, 29, 31, 33, 38, 40, 42,47,49,51,66,67,68 } },
-        { PadType.Armory, new List<int> { 57,58,59,66, 67, 68 } }
+        { PadType.Armory, new List<int> { 57,58,59,66,67,68 } }
     };
     
     //각 챕터로 넘어가는 역할을 하는 버튼들 
@@ -28,7 +28,7 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.SelectConfirm, new List<int> { 46, 47,51,52,55,56,60,61 } },
         { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 } },
         { PadType.LevelSelect, new List<int> { 0,66,67,68 } },
-        { PadType.Armory, new List<int> { 57,58,59,66, 67, 68 } }
+        { PadType.Armory, new List<int> { 57,58,59,66,67,68 } }
     };
     
     // 각 PadType마다 묶어서 눌려야 하는 버튼 그룹들
@@ -80,7 +80,7 @@ public class DynamicButtonController : MonoBehaviour
             new List<List<int>>
             {
                 
-                new List<int> { 57,58,59,66, 67, 68}
+                new List<int> { 57,58,59,66,67,68}
             }
         }
         // 필요 시 다른 PadType도 추가
@@ -118,7 +118,7 @@ public class DynamicButtonController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        //Debug.Log(_currentPadType);
     }
 
 
@@ -194,12 +194,13 @@ public class DynamicButtonController : MonoBehaviour
             }
             case PadType.Armory:
             {
-                OffAllButtons();
+                
                 if (buttonIdx == 57 || buttonIdx == 58 || buttonIdx == 59 || buttonIdx == 66 || buttonIdx == 67 ||
                     buttonIdx == 68) //수락
                 {
+                    
 					ArmoryScript.instance.CloseArmory();
-                    GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
+                    
                     ControlCenter.Instance.DefualtUIOn();
                 }
 

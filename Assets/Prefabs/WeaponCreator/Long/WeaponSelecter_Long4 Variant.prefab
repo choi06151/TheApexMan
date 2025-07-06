@@ -217,6 +217,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 2248894901491225877}
+    - targetCorrespondingSourceObject: {fileID: 6478039475862553162, guid: 75ab008bc33951349983cf6ca75a087e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7701442329690328124}
   m_SourcePrefab: {fileID: 100100000, guid: 75ab008bc33951349983cf6ca75a087e, type: 3}
 --- !u!23 &3341246280823735850 stripped
 MeshRenderer:
@@ -270,6 +274,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponCreator: {fileID: 5695921431225209730}
+--- !u!114 &7701442329690328124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3341246280826001642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8c2a30f10c329d4f9b95ac511ba9ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dissolveMat: {fileID: 0}
+  _duration: 0.3
+  isFinised: 0
 --- !u!4 &3341246280826160330 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6478039475862199914, guid: 75ab008bc33951349983cf6ca75a087e,

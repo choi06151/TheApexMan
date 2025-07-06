@@ -93,7 +93,7 @@ public class ChipAppeareance : MonoBehaviour
 
     public void ChangeToGrabedMode() // 잡았을 때
     {
-        DialogueText.Instance.PrintDebug("ToGrabMode");
+        WatchController.Instance.SetCanOnHandStatusAll(false);
         if (_renderer != null && materialOptions.Count > 0)
         {
             Material movingMat = materialOptions[1];
@@ -117,7 +117,7 @@ public class ChipAppeareance : MonoBehaviour
     {
         if (_currentMode == ChipMode.UI)
             return;
-
+        WatchController.Instance.SetCanOnHandStatusAll(true);
         StopAllModeCoroutines();
         _currentMode = ChipMode.UI;
 
