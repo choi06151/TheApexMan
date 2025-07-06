@@ -12,7 +12,7 @@ public class B1Phaze2ComboState : State<Boss1>
 
     private float _curTime;
     private int _attackIndex;
-
+    private bool _hasResetAvoid = false;
     public B1Phaze2ComboState(float[] attackRots, Vector3[] attackAddPositions, float[] attackTimes, float parringExistTime = 1f)
     {
         _attackRots = attackRots;
@@ -27,9 +27,11 @@ public class B1Phaze2ComboState : State<Boss1>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
+        enemy.AvoidHandler.SetIsAvoidTrue();
 
         _curTime = 0f;
         _attackIndex = 0;
+        _hasResetAvoid = false;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
@@ -42,6 +44,12 @@ public class B1Phaze2ComboState : State<Boss1>
     {
         _curTime += Time.deltaTime;
 
+        if (!_hasResetAvoid && _curTime >= 2.06f)
+        {
+            enemy.AvoidHandler.ResetIsAvoid();
+            _hasResetAvoid = true;
+        }
+
         if (_attackIndex < _attackTimes.Length && _curTime >= _attackTimes[_attackIndex])
         {
             float rot = (_attackIndex < _attackRots.Length) ? _attackRots[_attackIndex] : 0f;
@@ -51,17 +59,23 @@ public class B1Phaze2ComboState : State<Boss1>
             _attackIndex++;
         }
 
-        if (_curTime >= _attackTimes[_attackTimes.Length - 1] + 1f)  
+        if (_curTime > 2.06f && _curTime < 4f)
         {
-            enemy.ChangeState(Boss1State.Phaze2AttackStance);
+            if (enemy.DamageHandler.IsDamaged)
+            {
+                enemy.ChangeState(Boss1State.Phaze2Damaged);
+                return;
+            }
         }
 
-        if (enemy.StunHandler.IsStunned)
-            enemy.ChangeState(Boss1State.Stuned);
-
-        if (enemy.DamageHandler.IsDamaged)
-            enemy.AvoidHandler.GetDamagedWhileAttackState();
+        if (_curTime >= 4f)
+        {
+            enemy.ChangeState(Boss1State.Phaze2AttackStance);
+            return;
+        }
     }
+
+
 
     public override void FixedExecute(Boss1 enemy) { }
 

@@ -28,6 +28,7 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private float _phase1AttackStanceToWalkDistance = 12f;    //AttackStance->Walk 전환되는 거리
     [SerializeField] private float _phase2AttackStanceToWalkDistance = 12f;    //AttackStance->Walk 전환되는 거리
     [SerializeField] private float _phase1ShootDistance = 8f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
+    [SerializeField] private float _phase2AttackDistance = 3f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
     [SerializeField] private float _phase1walkSpeed = 3f;                     //Walk 이동속도
     [SerializeField] private float _phase2walkSpeed = 3f;                     //Walk 이동속도
     [SerializeField] private float _phase1AttackStanceSpeed = 1f;                   //AttackStance 이동속도
@@ -81,6 +82,7 @@ public class Boss1Data : ScriptableObject
     public float Phase1AttackStanceToWalkDistance => _phase1AttackStanceToWalkDistance;
     public float Phase2AttackStanceToWalkDistance => _phase2AttackStanceToWalkDistance;
     public float Phase1ShootDistance => _phase1ShootDistance;
+    public float Phase2AttackDistance => _phase2AttackDistance;
     public float Phase1WalkSpeed => _phase1walkSpeed;
     public float Phase2WalkSpeed => _phase2walkSpeed;
     public float Phase1AttackStanceSpeed => _phase1AttackStanceSpeed;

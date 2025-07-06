@@ -15,14 +15,17 @@ public class B1AvoidHandler : MonoBehaviour
     private int _attackAvoidCount;
     private int _curAttackAvoidCount;
 
+    private B1DamageHandler _damageHandler;
     private B1AttackTimeHandler _attackTimeHandler;
 
     private bool _isAvoid;
     public bool IsAvoid => _isAvoid;
+    public void SetIsAvoidTrue() => _isAvoid = true;
 
     private void Awake()
     {
         _attackTimeHandler = GetComponent<B1AttackTimeHandler>();
+        _damageHandler = GetComponent<B1DamageHandler>();
     }
 
     public void Initialize(Boss1 enemy, int minDamagedAvoidCount, int maxDamagedAvoidCount, int minAttackAvoidCount, int maxAttackAvoidCount)
@@ -50,20 +53,25 @@ public class B1AvoidHandler : MonoBehaviour
     {
         if (_curDamagedAvoidCount < _damagedAvoidCount)
         {
-            _enemy.ChangeState(Boss1State.Phaze2Damaged);
+            if(_damageHandler.HasChangedState)
+                _enemy.ChangeState(Boss1State.Phaze2Damaged);
+            else
+                _enemy.ChangeState(Boss1State.Phaze1Damaged);
             _curDamagedAvoidCount++;
         }
         else
         {
             _isAvoid = true;
-            _attackTimeHandler.SetAvoidAttack();
         }
     }
     public void GetDamagedWhileAttackState()
     {
         if (_curAttackAvoidCount < _attackAvoidCount)
         {
-            _enemy.ChangeState(Boss1State.Phaze2Damaged);
+            if (_damageHandler.HasChangedState)
+                _enemy.ChangeState(Boss1State.Phaze2Damaged);
+            else
+                _enemy.ChangeState(Boss1State.Phaze1Damaged);
             _curAttackAvoidCount++;
         }
         else

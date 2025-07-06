@@ -9,7 +9,7 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
     private float _parringExistTime;
     private float _curTime;
     private int _paringIndex;
-
+    private bool _hasResetAvoid = false;
     public B1Phaze2AlbowAttackState(float[] attackRots,Vector3[] attackAddPos,float[] parringTimes,float parringExistTime)
     {
         _attackRots = attackRots;
@@ -24,7 +24,8 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
-        //enemy.Animator.applyRootMotion = true;
+        enemy.Animator.applyRootMotion = true;
+        enemy.AvoidHandler.SetIsAvoidTrue();
 
         _curTime = 0f;
         _paringIndex = 0;
@@ -39,6 +40,12 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
     public override void Execute(Boss1 enemy)
     {
         _curTime += Time.deltaTime;
+
+        if (!_hasResetAvoid && _curTime >= 5f)
+        {
+            enemy.AvoidHandler.ResetIsAvoid();
+            _hasResetAvoid = true;
+        }
 
         if (_paringIndex < _parringTimes.Length && _curTime >= _parringTimes[_paringIndex])
         {
@@ -57,21 +64,24 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
             _paringIndex++;
         }
 
-        if (_curTime >= 5.85f)
+        if(_curTime > 5f && _curTime < 7f)
+        {
+            if (enemy.DamageHandler.IsDamaged)
+            {
+                enemy.ChangeState(Boss1State.Phaze2Damaged);
+                return;
+            }
+        }
+
+        if (_curTime >= 7f)
         {
             enemy.ChangeState(Boss1State.Phaze2AttackStance);
         }
-
-        if (enemy.StunHandler.IsStunned)
-            enemy.ChangeState(Boss1State.Stuned);
-
-        if (enemy.DamageHandler.IsDamaged)
-            enemy.AvoidHandler.GetDamagedWhileAttackState();
     }
 
     public override void Exit(Boss1 enemy)
     {
-        //enemy.Animator.applyRootMotion = false;
+        enemy.Animator.applyRootMotion = false;
 
         if (enemy.AvoidHandler.IsAvoid)
         {

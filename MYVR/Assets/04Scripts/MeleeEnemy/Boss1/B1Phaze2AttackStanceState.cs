@@ -21,7 +21,6 @@ public class B1Phaze2AttackStanceState : State<Boss1>
         enemy.Animator.Play("Phaze2Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
-        enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
     public override void Execute(Boss1 enemy)
@@ -38,30 +37,19 @@ public class B1Phaze2AttackStanceState : State<Boss1>
 
         if (distance <= _attackDistance)
         {
-            enemy.ChangeState(Boss1State.Phaze2AlbowAttack);
-            //if (enemy.AttackTimeHandler.CanAttack)
-            //{
-            //    enemy.ChangeState(Boss1State.Phaze2AlbowAttack);
-            //    enemy.AttackTimeHandler.ResetAttackFlag();
-            //}
-            //else
-            //{
-            //    enemy.NavMeshAgent.isStopped = true;
-            //    enemy.NavMeshAgent.speed = 0;
-            //    enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
-            //}
-
+            if(Random.value >= 0.5f)
+            {
+                enemy.ChangeState(Boss1State.Phaze2AlbowAttack);
+            }
+            else
+            {
+                enemy.ChangeState(Boss1State.Phaze2ComboAttack);
+            }
             return;
         }
         else if (distance >= _attackStanceToWalkDistance)
         {
-            enemy.ChangeState(Boss1State.Phaze1Walk);
-            return;
-        }
-
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            enemy.ChangeState(Boss1State.Phaze1Roll);
+            enemy.ChangeState(Boss1State.Phaze2Walk);
             return;
         }
 

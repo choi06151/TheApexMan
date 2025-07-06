@@ -3688,6 +3688,7 @@ MonoBehaviour:
   RifleObject: {fileID: 3739597341587860650}
   RifleRot: {x: 40, y: -85, z: 140}
   RiflePos: {x: 0.37, y: 0.37, z: 0.05}
+  _damageHandler: {fileID: 2146785174}
 --- !u!4 &5294239515036301489
 Transform:
   m_ObjectHideFlags: 0

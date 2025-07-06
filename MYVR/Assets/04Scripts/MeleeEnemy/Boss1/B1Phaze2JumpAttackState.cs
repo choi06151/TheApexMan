@@ -87,7 +87,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
             float t = _curTime / _jumpDuration;
             if (t > 9f)
             {
-                enemy.ChangeState(Boss1State.Phaze1AttackStance);
+                enemy.ChangeState(Boss1State.Phaze2AttackStance);
                 return;
             }
 

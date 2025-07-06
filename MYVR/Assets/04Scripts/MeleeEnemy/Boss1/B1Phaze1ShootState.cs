@@ -169,11 +169,9 @@ public class B1Phaze1ShootState : State<Boss1>
                     _isWaitingAfterShoot = true;
                     _afterShootWaitTime = Random.Range(2f, 4f);
                     _curAfterShootWaitTime = 0f;
-                    if (enemy.AvoidHandler.IsAvoid)
-                    {
-                        enemy.AvoidHandler.ResetIsAvoid();
-                        enemy.DamageHandler.ResetIsDamaged();
-                    }
+
+                    enemy.AvoidHandler.ResetIsAvoid();
+                    enemy.DamageHandler.ResetIsDamaged();
                 }
             }
         }
@@ -184,11 +182,6 @@ public class B1Phaze1ShootState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
-        if (enemy.AvoidHandler.IsAvoid)
-        {
-            enemy.AvoidHandler.ResetIsAvoid();
-            enemy.DamageHandler.ResetIsDamaged();
-        }
     }
 
     private void ResetShootCycle(Boss1 enemy)

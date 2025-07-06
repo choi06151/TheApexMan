@@ -20,7 +20,6 @@ public class B1PhazeChangeState : State<Boss1>
         enemy.Animator.applyRootMotion = true;
 
         enemy.Animator.SetTrigger("doPutRifle");
-
         _elapsedTime = 0f;
     }
 
@@ -30,7 +29,7 @@ public class B1PhazeChangeState : State<Boss1>
 
         if (_elapsedTime >= _changeDelay)
         {
-            enemy.ChangeState(Boss1State.Phaze2AttackStance);
+            enemy.ChangeState(Boss1State.Phaze2JumpAttack);
         }
     }
 
@@ -42,5 +41,8 @@ public class B1PhazeChangeState : State<Boss1>
         enemy.Animator.applyRootMotion = false;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.updatePosition = true;
+
+        enemy.AvoidHandler.ResetIsAvoid();
+        enemy.DamageHandler.ResetIsDamaged();
     }
 }
