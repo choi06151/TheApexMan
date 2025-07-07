@@ -1,0 +1,86 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class B2WalkState : State<Boss2>
+{
+    private float _walkSpeed = 1f;
+    private float _moveToAttackStanceDistance = 5f;
+
+    private float _minCircleDistance = 4f;
+    private float _maxCircleDistance = 7f;
+
+    private Vector3 _currentDestination;
+    private float _repathTime = 3f;
+    private float _repathTimer = 0f;
+
+    public override void Enter(Boss2 enemy)
+    {
+        Debug.Log("WalkState");
+
+        enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.speed = _walkSpeed;
+        SetRandomDestinationAroundTarget(enemy);
+    }
+
+    public override void Execute(Boss2 enemy)
+    {
+        if (enemy.Target == null) return;
+
+        float distanceToPlayer = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
+
+        if (distanceToPlayer <= _moveToAttackStanceDistance)
+        {
+            enemy.ChangeState(Boss2State.AttackStance);
+            return;
+        }
+
+        // 시간이 지나면 새 목적지 설정
+        _repathTimer += Time.deltaTime;
+        if (_repathTimer >= _repathTime || ReachedDestination(enemy))
+        {
+            SetRandomDestinationAroundTarget(enemy);
+            _repathTimer = 0f;
+        }
+
+        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
+
+        // 항상 플레이어를 바라보도록 회전
+        Vector3 lookDirection = enemy.Target.transform.position - enemy.transform.position;
+        lookDirection.y = 0;
+        if (lookDirection != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+            enemy.transform.rotation = Quaternion.Slerp(enemy.transform.rotation, targetRotation, Time.deltaTime * 5f);
+        }
+    }
+
+    public override void FixedExecute(Boss2 enemy) { }
+
+    public override void Exit(Boss2 enemy) { }
+
+    private void SetRandomDestinationAroundTarget(Boss2 enemy)
+    {
+        if (enemy.Target == null) return;
+
+        Vector2 randomDir = Random.insideUnitCircle.normalized;
+        float randomDistance = Random.Range(_minCircleDistance, _maxCircleDistance);
+
+        Vector3 offset = new Vector3(randomDir.x, 0, randomDir.y) * randomDistance;
+        _currentDestination = enemy.Target.transform.position + offset;
+
+        enemy.NavMeshAgent.SetDestination(_currentDestination);
+    }
+
+    private bool ReachedDestination(Boss2 enemy)
+    {
+        if (!enemy.NavMeshAgent.pathPending &&
+            enemy.NavMeshAgent.remainingDistance <= enemy.NavMeshAgent.stoppingDistance &&
+            !enemy.NavMeshAgent.hasPath)
+        {
+            return true;
+        }
+        return false;
+    }
+}
+
