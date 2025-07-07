@@ -1,11 +1,11 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class B2AttackStanceState : State<Boss2>
 {
     private float _attackStanceSpeed = 1;
-    private float _attackDistance = 4f;
+    private float _attackDistance = 6f;
     private float _attackStanceToWalkDistance = 8f;
 
     public B2AttackStanceState()

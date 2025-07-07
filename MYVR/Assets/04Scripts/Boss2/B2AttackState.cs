@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Threading.Tasks;
@@ -8,9 +8,6 @@ public class B2AttackState : State<Boss2>
     private float _parringExistTime = 1f;
     private float _attackRot;
     private Vector3 _attackAddPos;
-
-    private float _dashDuration = 0.75f;
-    private float _dashSpeed = 40f;
 
     public B2AttackState() { }
 
@@ -22,57 +19,110 @@ public class B2AttackState : State<Boss2>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
-        // ÇÃ·¹ÀÌ¾î ¹æÇâ ¹Ù¶óº¸±â
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        // °í¼Ó µ¹Áø ½ÇÇà
-        DoDashAndAttack(enemy);
+        // ë¹„ë™ê¸°ë¡œ ëŒ€ê¸° + ìˆœê°„ì´ë™ + íŒ¨ë§ ì²˜ë¦¬
         enemy.Animator.SetTrigger("doAttack");
+
+        _attackRot = Random.Range(0, 180);
+        _attackAddPos = new Vector3(0, -0.7f, 0);
+
+        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject,_attackRot,_attackAddPos);
+        _ = DelayTeleportAndAttack(enemy);
     }
 
-    private async void DoDashAndAttack(Boss2 enemy)
+    private async Task DelayTeleportAndAttack(Boss2 enemy)
     {
         if (enemy == null || enemy.Target == null) return;
 
-        Vector3 startPos = enemy.transform.position;
+        await Task.Delay(800);
 
-        // ÇÃ·¹ÀÌ¾î À§Ä¡¿¡¼­ µÚ·Î 2.5m ¶³¾îÁø À§Ä¡ °è»ê
-        Vector3 toEnemyDir = (enemy.transform.position - enemy.Target.transform.position).normalized;
-        toEnemyDir.y = 0f;
-        Vector3 endPos = enemy.Target.transform.position + toEnemyDir * 2.5f;
+        Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
+        direction.y = 0f;
+        enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        // y°ª °íÁ¤ (°øÁß Æ¢´Â ¹®Á¦ ÇØ°á)
-        endPos.y = startPos.y;
+        Vector3 forward = enemy.transform.forward;
+        Vector3 targetFront = enemy.Target.transform.position + forward * 4f;
+        targetFront.y = enemy.transform.position.y; // y ê³ ì •
 
-        float elapsed = 0f;
-
-        while (elapsed < _dashDuration)
-        {
-            if (enemy == null) return;
-
-            float t = elapsed / _dashDuration;
-            enemy.transform.position = Vector3.Lerp(startPos, endPos, t);
-
-            elapsed += Time.deltaTime;
-            await Task.Yield();
-        }
-
-        enemy.transform.position = endPos;
-
-        // ÆĞ¸µ »ı¼º
-        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
+        enemy.transform.position = targetFront;
     }
+
+
 
 
     public override void Execute(Boss2 enemy)
     {
-        // ¾Ö´Ï¸ŞÀÌ¼Ç ÀÌº¥Æ®¿¡¼­ »óÅÂ ÀüÈ¯ÇÏ¸é ÀÌ°÷Àº ºñ¿öµÓ´Ï´Ù
+        // ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ì—ì„œ ìƒíƒœ ì „í™˜í•˜ë©´ ì´ê³³ì€ ë¹„ì›Œë‘¡ë‹ˆë‹¤
     }
 
     public override void FixedExecute(Boss2 enemy) { }
 
     public override void Exit(Boss2 enemy) { }
 }
+
+//í”Œë ˆì´ì–´ ê´€í†µ ì´ë™
+//using System.Collections;
+//using System.Collections.Generic;
+//using UnityEngine;
+//using System.Threading.Tasks;
+//
+//public class B2AttackState : State<Boss2>
+//{
+//    private float _parringExistTime = 1f;
+//    private float _attackRot;
+//    private Vector3 _attackAddPos;
+//
+//    private float _dashDuration = 0.2f;
+//    private float _dashSpeed = 40f;
+//
+//    public B2AttackState() { }
+//
+//    public override void Enter(Boss2 enemy)
+//    {
+//        Debug.Log("AttackState");
+//
+//        enemy.NavMeshAgent.isStopped = true;
+//        enemy.NavMeshAgent.velocity = Vector3.zero;
+//        enemy.Animator.SetFloat("moveSpeed", 0f);
+//
+//        // ë¹„ë™ê¸°ë¡œ ëŒ€ê¸° + ìˆœê°„ì´ë™ + íŒ¨ë§ ì²˜ë¦¬
+//        enemy.Animator.SetTrigger("doAttack");
+//        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos
+//);
+//        _ = DelayTeleportAndAttack(enemy);
+//    }
+//
+//    private async Task DelayTeleportAndAttack(Boss2 enemy)
+//    {
+//        if (enemy == null || enemy.Target == null) return;
+//
+//        await Task.Delay(300); // âœ… 0.3ì´ˆ ëŒ€ê¸° (300ms)
+//
+//        // í”Œë ˆì´ì–´ ë°©í–¥ ë°”ë¼ë³´ê¸°
+//        Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
+//        direction.y = 0f;
+//        enemy.transform.rotation = Quaternion.LookRotation(direction);
+//
+//        // í”Œë ˆì´ì–´ ìœ„ì¹˜ ê¸°ì¤€ ì•ìª½ 2.5m
+//        Vector3 toPlayerDir = direction;
+//        Vector3 targetFront = enemy.Target.transform.position + toPlayerDir * 2.5f;
+//        targetFront.y = enemy.transform.position.y; // y ê³ ì •
+//
+//        enemy.transform.position = targetFront;
+//    }
+//
+//
+//
+//    public override void Execute(Boss2 enemy)
+//    {
+//        // ì• ë‹ˆë©”ì´ì…˜ ì´ë²¤íŠ¸ì—ì„œ ìƒíƒœ ì „í™˜í•˜ë©´ ì´ê³³ì€ ë¹„ì›Œë‘¡ë‹ˆë‹¤
+//    }
+//
+//    public override void FixedExecute(Boss2 enemy) { }
+//
+//    public override void Exit(Boss2 enemy) { }
+//}
 

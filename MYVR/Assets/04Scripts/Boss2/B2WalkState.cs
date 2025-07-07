@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class B2WalkState : State<Boss2>
 {
     private float _walkSpeed = 1f;
-    private float _moveToAttackStanceDistance = 5f;
+    private float _moveToAttackStanceDistance = 7f;
 
     private float _minCircleDistance = 4f;
     private float _maxCircleDistance = 7f;
@@ -35,7 +35,7 @@ public class B2WalkState : State<Boss2>
             return;
         }
 
-        // ½Ã°£ÀÌ Áö³ª¸é »õ ¸ñÀûÁö ¼³Á¤
+        // ì‹œê°„ì´ ì§€ë‚˜ë©´ ìƒˆ ëª©ì ì§€ ì„¤ì •
         _repathTimer += Time.deltaTime;
         if (_repathTimer >= _repathTime || ReachedDestination(enemy))
         {
@@ -45,7 +45,7 @@ public class B2WalkState : State<Boss2>
 
         enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
 
-        // Ç×»ó ÇÃ·¹ÀÌ¾î¸¦ ¹Ù¶óº¸µµ·Ï È¸Àü
+        // í•­ìƒ í”Œë ˆì´ì–´ë¥¼ ë°”ë¼ë³´ë„ë¡ íšŒì „
         Vector3 lookDirection = enemy.Target.transform.position - enemy.transform.position;
         lookDirection.y = 0;
         if (lookDirection != Vector3.zero)
