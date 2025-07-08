@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class B2Phaze1AttackState : State<Boss2>
 {
@@ -6,7 +6,7 @@ public class B2Phaze1AttackState : State<Boss2>
     private float _attackRot;
     private Vector3 _attackAddPos;
 
-    private enum PhaseStep { MoveFront, Wait1_4Sec, MoveBack, Wait10Sec, Done }
+    private enum PhaseStep { MoveFront, Wait1_4Sec, MoveBack, Wait1Sec, Done }
     private PhaseStep _step;
     private float _elapsed;
     private Vector3 _startPos;
@@ -16,7 +16,7 @@ public class B2Phaze1AttackState : State<Boss2>
 
     public override void Enter(Boss2 enemy)
     {
-        Debug.Log("AttackState");
+        Debug.Log("B2Phaze1AttackState");
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
@@ -29,11 +29,7 @@ public class B2Phaze1AttackState : State<Boss2>
 
         enemy.Animator.SetTrigger("doPhaze1Attack");
 
-        _attackRot = Random.Range(0, 180);
-        _attackAddPos = new Vector3(0, -0.7f, 0);
-        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
-
-        // �ʱ� ����
+        // 초기 상태
         _step = PhaseStep.MoveFront;
         _elapsed = 0f;
 
@@ -43,6 +39,12 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Execute(Boss2 enemy)
     {
         if (enemy.Target == null) return;
+
+        if (enemy.StunHandler.IsStunned)
+        {
+            enemy.ChangeState(Boss2State.Stuned);
+            return;
+        }
 
         _elapsed += Time.deltaTime;
 
@@ -57,11 +59,13 @@ public class B2Phaze1AttackState : State<Boss2>
                 {
                     _step = PhaseStep.Wait1_4Sec;
                     _elapsed = 0f;
+                    _attackAddPos = new Vector3(0, -0.7f, 0);
+                    ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
                 }
                 break;
 
             case PhaseStep.Wait1_4Sec:
-                if (_elapsed >= 1.4f)
+                if (_elapsed >= 2f)
                 {
                     SetupBackMove(enemy);
                     _step = PhaseStep.MoveBack;
@@ -76,18 +80,30 @@ public class B2Phaze1AttackState : State<Boss2>
 
                 if (t2 >= 1f)
                 {
-                    _step = PhaseStep.Wait10Sec;
+                    _step = PhaseStep.Wait1Sec;
                     _elapsed = 0f;
                 }
                 break;
 
-            case PhaseStep.Wait10Sec:
-                if (_elapsed >= 10f)
+            case PhaseStep.Wait1Sec:
                 {
-                    enemy.ChangeState(Boss2State.AttackStance);
-                    _step = PhaseStep.Done;
+                    // 점진적으로 플레이어 방향을 바라보게 회전
+                    Vector3 toPlayer = enemy.Target.transform.position - enemy.transform.position;
+                    toPlayer.y = 0f;
+                    if (toPlayer.sqrMagnitude > 0.01f)  // 너무 가까울 땐 회전 안 함
+                    {
+                        Quaternion lookRot = Quaternion.LookRotation(toPlayer.normalized);
+                        enemy.transform.rotation = Quaternion.Slerp(enemy.transform.rotation, lookRot, Time.deltaTime * 5f);
+                    }
+
+                    if (_elapsed >= 1f)
+                    {
+                        enemy.ChangeState(Boss2State.AttackStance);
+                        _step = PhaseStep.Done;
+                    }
                 }
                 break;
+
         }
     }
 
@@ -126,5 +142,10 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Exit(Boss2 enemy)
     {
         _step = PhaseStep.Done;
+        if (enemy.AvoidHandler.IsAvoid)
+        {
+            enemy.AvoidHandler.ResetIsAvoid();
+            enemy.DamageHandler.ResetIsDamaged();
+        }
     }
 }

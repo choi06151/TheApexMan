@@ -28,13 +28,13 @@ public class E1AttackStanceState : State<Enemy1>
     {
         if (enemy.Target == null) return;
 
-        float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
-
-
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Enemy1State.Damaged);
+            return;
         }
+
+        float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
         if (distance <= _attackDistance)
         {

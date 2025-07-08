@@ -29,6 +29,12 @@ public class B2WalkState : State<Boss2>
 
         float distanceToPlayer = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
+        if (enemy.DamageHandler.IsDamaged)
+        {
+            enemy.ChangeState(Boss2State.Damaged);
+            return;
+        }
+
         if (distanceToPlayer <= _moveToAttackStanceDistance)
         {
             enemy.ChangeState(Boss2State.AttackStance);

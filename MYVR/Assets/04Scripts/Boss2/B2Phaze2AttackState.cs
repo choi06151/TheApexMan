@@ -1,44 +1,85 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Threading.Tasks;
 
-public class B2AttackState : State<Boss2>
+public class B2Phaze2AttackState : State<Boss2>
 {
     private float _parringExistTime = 1f;
     private float _attackRot;
     private Vector3 _attackAddPos;
 
-    public B2AttackState() { }
+    private float _elapsedTime = 0f;
+    private float _teleportDelay = 0.8f;
+    private int _attackCount = 0;
+    private int _maxAttacks = 3;
+
+    private bool _hasExecutedCurrentAttack = false;
 
     public override void Enter(Boss2 enemy)
     {
-        Debug.Log("AttackState");
+        Debug.Log("Phaze2AttackState");
 
         enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
+        _elapsedTime = 0f;
+        _attackCount = 0;
+        _hasExecutedCurrentAttack = false;
+
+        enemy.Animator.SetTrigger("doPhaze2Attack");
+        StartNextAttack(enemy);
+    }
+
+    public override void Execute(Boss2 enemy)
+    {
+        if (enemy.StunHandler.IsStunned)
+        {
+            enemy.ChangeState(Boss2State.Stuned);
+            return;
+        }
+
+        _elapsedTime += Time.deltaTime;
+
+        if (!_hasExecutedCurrentAttack && _elapsedTime >= _teleportDelay)
+        {
+            TeleportAndFaceTarget(enemy);
+            _hasExecutedCurrentAttack = true;
+        }
+
+        if (_hasExecutedCurrentAttack && _elapsedTime >= _teleportDelay + 0.3f) // 여유 시간 후 다음 공격
+        {
+            _attackCount++;
+            if (_attackCount >= _maxAttacks)
+            {
+                enemy.ChangeState(Boss2State.AttackStance);
+                return;
+            }
+
+            _elapsedTime = 0f;
+            _hasExecutedCurrentAttack = false;
+
+            StartNextAttack(enemy);
+        }
+    }
+
+    private void StartNextAttack(Boss2 enemy)
+    {
+        // 회전 및 애니메이션
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
-        // 비동기로 대기 + 순간이동 + 패링 처리
-        enemy.Animator.SetTrigger("doAttack");
-
+        // 패링 정보 랜덤
         _attackRot = Random.Range(0, 180);
         _attackAddPos = new Vector3(0, -0.7f, 0);
 
-        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject,_attackRot,_attackAddPos);
-        _ = DelayTeleportAndAttack(enemy);
+        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
     }
 
-    private async Task DelayTeleportAndAttack(Boss2 enemy)
+    private void TeleportAndFaceTarget(Boss2 enemy)
     {
-        if (enemy == null || enemy.Target == null) return;
-
-        await Task.Delay(800);
-
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
@@ -50,17 +91,12 @@ public class B2AttackState : State<Boss2>
         enemy.transform.position = targetFront;
     }
 
-
-
-
-    public override void Execute(Boss2 enemy)
-    {
-    }
-
     public override void FixedExecute(Boss2 enemy) { }
 
     public override void Exit(Boss2 enemy) { }
 }
+
+
 
 //플레이어 관통 이동
 //using System.Collections;
