@@ -45,7 +45,7 @@ public class B2AttackState : State<Boss2>
 
         Vector3 forward = enemy.transform.forward;
         Vector3 targetFront = enemy.Target.transform.position + forward * 4f;
-        targetFront.y = enemy.transform.position.y; // y 고정
+        targetFront.y = enemy.transform.position.y;
 
         enemy.transform.position = targetFront;
     }
@@ -55,7 +55,6 @@ public class B2AttackState : State<Boss2>
 
     public override void Execute(Boss2 enemy)
     {
-        // 애니메이션 이벤트에서 상태 전환하면 이곳은 비워둡니다
     }
 
     public override void FixedExecute(Boss2 enemy) { }

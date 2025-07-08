@@ -1,10 +1,11 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class B2AttackStanceState : State<Boss2>
 {
-    private float _attackStanceSpeed = 1;
+    private float _attackStanceSpeed = 1f;
     private float _attackDistance = 6f;
     private float _attackStanceToWalkDistance = 8f;
 
@@ -15,11 +16,15 @@ public class B2AttackStanceState : State<Boss2>
     public override void Enter(Boss2 enemy)
     {
         Debug.Log("AttackStanceState");
+
         enemy.Animator.Play("Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.updatePosition = true;
+        enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
-        enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
+
+
 
     public override void Execute(Boss2 enemy)
     {
@@ -29,20 +34,17 @@ public class B2AttackStanceState : State<Boss2>
 
         if (distance <= _attackDistance)
         {
-            enemy.ChangeState(Boss2State.Attack);
-            return;
+            enemy.ChangeState(Boss2State.Phaze1Attack);
         }
-        else if (distance >= _attackStanceToWalkDistance)
+        if (distance >= _attackStanceToWalkDistance)
         {
             enemy.ChangeState(Boss2State.Walk);
-            return;
         }
 
-        enemy.NavMeshAgent.isStopped = false;
-        enemy.NavMeshAgent.speed = _attackStanceSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
         enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
     }
+
 
     public override void FixedExecute(Boss2 enemy)
     {
@@ -50,5 +52,7 @@ public class B2AttackStanceState : State<Boss2>
 
     public override void Exit(Boss2 enemy)
     {
+        enemy.NavMeshAgent.isStopped = false;
     }
+
 }

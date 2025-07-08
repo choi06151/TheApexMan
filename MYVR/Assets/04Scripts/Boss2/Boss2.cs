@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum Boss2State
 {
-    Idle, Walk, AttackStance, Attack, Damaged
+    Idle, Walk, AttackStance, Phaze1Attack ,Attack, Damaged
 }
 public class Boss2 : BaseObject
 {
@@ -61,10 +61,11 @@ public class Boss2 : BaseObject
 
     public override void SetUp()
     {
-        _states = new State<Boss2>[5];
+        _states = new State<Boss2>[6];
         _states[(int)Boss2State.Idle] = new B2IdleState();
         _states[(int)Boss2State.Walk] = new B2WalkState();
         _states[(int)Boss2State.AttackStance] = new B2AttackStanceState();
+        _states[(int)Boss2State.Phaze1Attack] = new B2Phaze1AttackState();
         _states[(int)Boss2State.Attack] = new B2AttackState();
         _states[(int)Boss2State.Damaged] = new B2DamagedState();
 
