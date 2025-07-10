@@ -14,13 +14,21 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        Vector3 moveDir = Vector3.zero;
+
         if (Input.GetKey(KeyCode.W))
-            transform.position += Vector3.forward * speed* Time.deltaTime;
-        else if (Input.GetKey(KeyCode.S))
-            transform.position += Vector3.back * speed * Time.deltaTime;
+            moveDir += transform.forward;
+        if (Input.GetKey(KeyCode.S))
+            moveDir -= transform.forward;
         if (Input.GetKey(KeyCode.A))
-            transform.position += Vector3.left * speed * Time.deltaTime;
-        else if (Input.GetKey(KeyCode.D))
-            transform.position += Vector3.right * speed * Time.deltaTime;
+            moveDir -= transform.right;
+        if (Input.GetKey(KeyCode.D))
+            moveDir += transform.right;
+
+        if (moveDir != Vector3.zero)
+        {
+            moveDir.Normalize();
+            transform.position += moveDir * speed * Time.deltaTime;
+        }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Playables;
@@ -10,15 +11,14 @@ public enum Boss2Phaze
 }
 public enum Boss2State
 {
-    Idle, Walk, AttackStance, Phaze1Attack, PhazeChange, Phaze2Attack, Damaged, Stuned
+    Idle, Walk, AttackStance, Phaze1Attack, PhazeChange, Phaze2Attack, Damaged, Stuned, Die
 }
 public class Boss2 : BaseObject
 {
     public State<Boss2>[] _states;
     public StateMachine<Boss2> _stateMachine;
 
-    //[SerializeField] private Boss2Data _data;
-
+    [SerializeField] private Boss2Data _data;
     private Animator _animator;
     private NavMeshAgent _navMeshAgent;
 
@@ -67,15 +67,20 @@ public class Boss2 : BaseObject
 
     public override void SetUp()
     {
-        _states = new State<Boss2>[8];
+        _states = new State<Boss2>[9];
         _states[(int)Boss2State.Idle] = new B2IdleState();
         _states[(int)Boss2State.Walk] = new B2WalkState();
-        _states[(int)Boss2State.AttackStance] = new B2AttackStanceState();
-        _states[(int)Boss2State.Phaze1Attack] = new B2Phaze1AttackState();
-        _states[(int)Boss2State.PhazeChange] = new B2PhazeChangeState();
-        _states[(int)Boss2State.Phaze2Attack] = new B2Phaze2AttackState();
+        _states[(int)Boss2State.AttackStance] = new B2AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance, _data.PauseTime, _data.MoveTime);
+        _states[(int)Boss2State.Phaze1Attack] = new B2Phaze1AttackState(_data.Phaze1AttackParringExistTime,_data.Phaze1AttackRot,_data.Phaze1AttackAddPos,
+            _data.MoveFrontTime,_data.MoveBackTime,_data.WaitAttackTime,_data.WaitAfterAttackTime,_data.WaitAfterAttackRotateSpeed,_data.MinBackMoveAngle,
+                _data.MaxBackMoveAngle,_data.FrontMoveDistance,_data.BackMoveDistance);
+        _states[(int)Boss2State.PhazeChange] = new B2PhazeChangeState(_data.ChangeDelay);
+        _states[(int)Boss2State.Phaze2Attack] = new B2Phaze2AttackState(_data.Phaze2AttackParringExistTime,_data.Phaze2AttackAddPos,_data.RotateSpeed, _data.AttackRepeatCount,_data.WaitBeforeTeleport,_data.WaitAfterTeleport
+       );
+
         _states[(int)Boss2State.Damaged] = new B2DamagedState();
         _states[(int)Boss2State.Stuned] = new B2StunedState(1);
+        _states[(int)Boss2State.Die] = new B2DieState();
 
         _stateMachine = new StateMachine<Boss2>();
         _stateMachine.SetUp(this, _states[(int)Boss2State.Idle]);

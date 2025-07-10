@@ -6,7 +6,6 @@ public class ParingMaker : MonoBehaviour
 {
     public static ParingMaker instance { get; private set; }
     
-    
     public GameObject paringPrefab;
     [SerializeField] private GameObject circleParingPrefab;
 
@@ -37,7 +36,7 @@ public class ParingMaker : MonoBehaviour
 
         // ✅ caller 방향으로 0.4m 전진한 위치
         Vector3 toCallerDir = (caller.transform.position - cam.position).normalized;
-        float forwardDistance = 0.7f;
+        float forwardDistance = 0.4f;
         Vector3 spawnPos = cam.position + toCallerDir * forwardDistance + cam.up + addPos;
 
         // 🔹 plane 생성
@@ -51,7 +50,7 @@ public class ParingMaker : MonoBehaviour
 
         //추가부분 x,y축 회전 0
         Vector3 rot = (zRoll * lookRotation).eulerAngles;
-        plane.transform.rotation = Quaternion.Euler(0f, 0f, rot.z);
+        plane.transform.rotation = Quaternion.Euler(0f, rot.y, rot.z);
         plane.GetComponent<Paring>().ShrinkOverTime(paringTime, caller);
         plane.transform.SetParent(transform, worldPositionStays: true);
     }

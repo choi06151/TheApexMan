@@ -5,8 +5,8 @@ public class B2DamageHandler : MonoBehaviour
     private float _maxHealth;
     private float _curHealth;
     private bool _isDamaged;
-
-    private bool _phaze2Entered = false; 
+    private bool _phaze2Entered = false;
+    private bool _isDead = false; // ✅ 사망 처리 여부 추가
 
     private B2AvoidHandler _avoidHandler;
     private Boss2 _boss;
@@ -24,6 +24,7 @@ public class B2DamageHandler : MonoBehaviour
         _maxHealth = maxHealth;
         _curHealth = _maxHealth;
         _phaze2Entered = false;
+        _isDead = false; // 초기화 시 false로 설정
     }
 
     private void Update()
@@ -44,26 +45,23 @@ public class B2DamageHandler : MonoBehaviour
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
 
-        Debug.Log("아야");
-
         if (!_phaze2Entered && _curHealth <= _maxHealth * 0.5f)
         {
             _phaze2Entered = true;
             _boss.SetBossPhaze(Boss2Phaze.Phaze2);
             _boss.ChangeState(Boss2State.PhazeChange);
-            Debug.Log("보스 페이즈 2 진입!");
             return;
         }
 
-        // 사망 처리 예정
-        if (_curHealth <= 0f)
+        // ✅ 사망 처리: 단 한 번만 호출
+        if (_curHealth <= 0f && !_isDead)
         {
-            Debug.Log("사망이용~~!");
+            _isDead = true;
+            _boss.ChangeState(Boss2State.Die);
+            return;
         }
-        else
-        {
-            if (!_avoidHandler.IsAvoid)
-                _isDamaged = true;
-        }
+
+        if (!_avoidHandler.IsAvoid)
+            _isDamaged = true;
     }
 }

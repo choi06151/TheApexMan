@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f5a2a7f33458214c945cc82acd4c56d, type: 3}
+  m_Name: B2Data
+  m_EditorClassIdentifier: 
+  _minWaitTime: 2
+  _maxWaitTime: 5
+  _maxDamagedAvoidCount: 6
+  _minDamagedAvoidCount: 2
+  _maxAttackAvoidCount: 4
+  _minAttackAvoidCount: 2
+  _maxHealth: 999999
+  _moveToAttackStanceDistance: 6
+  _attackStanceToWalkDistance: 9
+  _attackDistance: 6.5
+  _walkSpeed: 3
+  _attackStanceSpeed: 3
+  _pauseTime: 1.5
+  _moveTime: 2
+  _changeDelay: 3
+  _phaze1AttackParringExistTime: 1
+  _phaze1AttackRot: 15
+  _phaze1AttackAddPos: {x: 0, y: -0.7, z: 0}
+  _moveFrontTime: 0.5
+  _moveBackTime: 0.5
+  _waitAttackTime: 2
+  _waitAfterAttackTime: 1
+  _waitAfterAttackRotateSpeed: 5
+  _minBackMoveAngle: -30
+  _maxBackMoveAngle: 30
+  _frontMoveDistance: 2.5
+  _backMoveDistance: 5
+  _phaze2AttackParringExistTime: 1
+  _phaze2AttackAddPos: {x: 0, y: -1, z: 0}
+  _rotateSpeed: 5
+  _attackRepeatCount: 3
+  _waitBeforeTeleport: 0.7
+  _waitAfterTeleport: 1.45
+  _stunTime: 2

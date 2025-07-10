@@ -6,11 +6,23 @@ public class B2AttackStanceState : State<Boss2>
     private float _attackDistance = 6f;
     private float _attackStanceToWalkDistance = 9f;
 
-    private float _stateTimer;
-    private float _nextStateChangeTime;
-    private bool _isPaused;
+    private float _curTime;
+    private float _pauseTime = 1.5f;
+    private float _moveTime = 2f;
 
     private Vector3 _currentDestination;
+
+    private enum InternalState { Moving, Paused }
+    private InternalState _currentState;
+
+    public B2AttackStanceState(float attackStanceSpeed, float attackDistance, float attackStanceToWalkDistance, float pauseTime, float moveTime)
+    {
+        _attackStanceSpeed = attackStanceSpeed;
+        _attackDistance = attackDistance;
+        _attackStanceToWalkDistance = attackStanceToWalkDistance;
+        _pauseTime = pauseTime;
+        _moveTime = moveTime;
+    }
 
     public override void Enter(Boss2 enemy)
     {
@@ -21,9 +33,8 @@ public class B2AttackStanceState : State<Boss2>
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
 
-        _isPaused = false;
-        _stateTimer = 0f;
-        _nextStateChangeTime = Random.Range(1.5f, 3f);
+        _curTime = 0f;
+        _currentState = InternalState.Moving;
 
         SetNewDestination(enemy);
     }
@@ -35,115 +46,113 @@ public class B2AttackStanceState : State<Boss2>
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Boss2State.Damaged);
+            return;
         }
 
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
-        if (distance <= _attackDistance)
+        if (distance <= _attackDistance && enemy.AttackTimeHandler.CanAttack)
         {
-            if (enemy.AttackTimeHandler.CanAttack)
-            {
-                if(enemy.Boss2Phaze == Boss2Phaze.Phaze1)
-                    enemy.ChangeState(Boss2State.Phaze1Attack);
-                else if (enemy.Boss2Phaze == Boss2Phaze.Phaze2)
-                    enemy.ChangeState(Boss2State.Phaze2Attack);
-                enemy.AttackTimeHandler.ResetAttackFlag();
-            }
+            enemy.ChangeState(enemy.Boss2Phaze == Boss2Phaze.Phaze1 ? Boss2State.Phaze1Attack : Boss2State.Phaze2Attack);
+            enemy.AttackTimeHandler.ResetAttackFlag();
+            return;
         }
-        else if (distance >= _attackStanceToWalkDistance)
+
+        if (distance >= _attackStanceToWalkDistance)
         {
             enemy.ChangeState(Boss2State.Walk);
             return;
         }
 
-        _stateTimer += Time.deltaTime;
+        _curTime += Time.deltaTime;
 
-        // 상태 전환 타이머
-        if (_stateTimer >= _nextStateChangeTime)
+        switch (_currentState)
         {
-            _isPaused = !_isPaused;
-            _stateTimer = 0f;
-            _nextStateChangeTime = Random.Range(1.5f, 3f);
-
-            if (!_isPaused)
-            {
-                SetNewDestination(enemy);
-            }
-            else
-            {
-                enemy.NavMeshAgent.ResetPath();
-            }
+            case InternalState.Moving:
+                HandleMovingState(enemy);
+                break;
+            case InternalState.Paused:
+                HandlePausedState(enemy);
+                break;
         }
 
-        if (_isPaused)
+        LookAtTarget(enemy);
+    }
+
+    private void HandleMovingState(Boss2 enemy)
+    {
+        if (_curTime >= _moveTime)
         {
-            enemy.Animator.SetFloat("moveSpeed", 0f);
-        }
-        else
-        {
-            // 목적지 설정
-            enemy.NavMeshAgent.SetDestination(_currentDestination);
-            // 목적지 거의 도달했으면 새 목적지 설정
-            float distToDest = Vector3.Distance(enemy.transform.position, _currentDestination);
-            if (distToDest < 0.5f)
-            {
-                SetNewDestination(enemy);
-            }
-
-            // ✅ 좌우 이동 판별을 위한 벡터 계산
-            Vector3 toDestination = (_currentDestination - enemy.transform.position).normalized;
-            Vector3 toTarget = (enemy.Target.transform.position - enemy.transform.position).normalized;
-            Vector3 targetRight = Vector3.Cross(Vector3.up, toTarget); // 타겟 기준 오른쪽
-
-            // ✅ 내적 값이 클수록 좌우 방향
-            float sideAmount = Mathf.Abs(Vector3.Dot(toDestination, targetRight));
-
-            // ✅ 좌우 이동이면 속도 줄이기
-            if (sideAmount > 0.8f)
-                enemy.NavMeshAgent.speed = _attackStanceSpeed * 0.5f; // 좌우 이동 시 절반 속도
-            else
-                enemy.NavMeshAgent.speed = _attackStanceSpeed;
-
-            enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
+            _currentState = InternalState.Paused;
+            _curTime = 0f;
+            enemy.NavMeshAgent.ResetPath();
+            return;
         }
 
-        // 항상 플레이어를 바라보게
-        Vector3 lookDir = (enemy.Target.transform.position - enemy.transform.position);
-        lookDir.y = 0f;
-        if (lookDir.sqrMagnitude > 0.01f)
-            enemy.transform.rotation = Quaternion.Slerp(enemy.transform.rotation, Quaternion.LookRotation(lookDir), Time.deltaTime * 5f);
+        enemy.NavMeshAgent.SetDestination(_currentDestination);
+
+        float distToDest = Vector3.Distance(enemy.transform.position, _currentDestination);
+        if (distToDest < 0.5f)
+        {
+            SetNewDestination(enemy);
+        }
+
+        Vector3 toDest = (_currentDestination - enemy.transform.position).normalized;
+        Vector3 toTarget = (enemy.Target.transform.position - enemy.transform.position).normalized;
+        Vector3 targetRight = Vector3.Cross(Vector3.up, toTarget);
+        float sideAmount = Mathf.Abs(Vector3.Dot(toDest, targetRight));
+        float speedFactor = sideAmount > 0.8f ? 0.5f : 1f;
+
+        enemy.NavMeshAgent.speed = Mathf.Lerp(enemy.NavMeshAgent.speed, _attackStanceSpeed * speedFactor, Time.deltaTime * 5f);
+        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude, 0.2f, Time.deltaTime);
+    }
+
+    private void HandlePausedState(Boss2 enemy)
+    {
+        if (_curTime >= _pauseTime)
+        {
+            _currentState = InternalState.Moving;
+            _curTime = 0f;
+            SetNewDestination(enemy);
+            return;
+        }
+
+        enemy.Animator.SetFloat("moveSpeed", 0f, 0.2f, Time.deltaTime);
+        enemy.NavMeshAgent.ResetPath();
     }
 
     private void SetNewDestination(Boss2 enemy)
     {
-        const int maxAttempts = 20;
-
+        const int maxAttempts = 10;
         Vector3 targetPos = enemy.Target.transform.position;
         Vector3 targetForward = enemy.Target.transform.forward;
 
         for (int i = 0; i < maxAttempts; i++)
         {
             Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(6f, 9f);
-            Vector3 candidate = targetPos + new Vector3(randomCircle.x, 0, randomCircle.y);
+            Vector3 candidate = targetPos + new Vector3(randomCircle.x, 0f, randomCircle.y);
 
             Vector3 dirToCandidate = (candidate - targetPos).normalized;
             float angle = Vector3.Angle(targetForward, dirToCandidate);
-
-            // ⛔️ 플레이어 뒤쪽(±60도) 제외: 허용 각도는 -60° ~ +120°
-            if (angle > 120f) continue;
-
-            float distance = Vector3.Distance(candidate, targetPos);
-            if (distance >= 6f && distance <= 9f)
+            if (angle < 120f)
             {
                 _currentDestination = candidate;
                 return;
             }
         }
 
-        // 실패 시 현재 위치 유지
         _currentDestination = enemy.transform.position;
     }
-
+    private void LookAtTarget(Boss2 enemy)
+    {
+        Vector3 lookDir = (enemy.Target.transform.position - enemy.transform.position);
+        lookDir.y = 0f;
+        if (lookDir.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(lookDir);
+            enemy.transform.rotation = Quaternion.Slerp(enemy.transform.rotation, targetRot, Time.deltaTime * 5f);
+        }
+    }
 
     public override void Exit(Boss2 enemy)
     {
@@ -152,3 +161,4 @@ public class B2AttackStanceState : State<Boss2>
 
     public override void FixedExecute(Boss2 obj) { }
 }
+

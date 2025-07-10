@@ -20424,6 +20424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32225a0d5226acd458f46e812f7a5f75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _data: {fileID: 11400000, guid: 9501dfe6a26953a418f38529caade8c9, type: 2}
   _target: {fileID: 1998815090}
 --- !u!136 &6834078149690392155
 CapsuleCollider:

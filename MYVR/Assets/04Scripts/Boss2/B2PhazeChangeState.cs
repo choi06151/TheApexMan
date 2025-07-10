@@ -4,8 +4,13 @@ using UnityEngine;
 
 public class B2PhazeChangeState : State<Boss2>
 {
-    private float _elapsedTime;
-    private const float _changeDelay = 3f;
+    private float _curTime;
+    private float _changeDelay = 3f;
+
+    public B2PhazeChangeState(float changeDelay)
+    {
+        _changeDelay = changeDelay;
+    }
 
     public override void Enter(Boss2 enemy)
     {
@@ -17,14 +22,14 @@ public class B2PhazeChangeState : State<Boss2>
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
         enemy.Animator.SetTrigger("doPhazeChange");
-        _elapsedTime = 0f;
+        _curTime = 0f;
     }
 
     public override void Execute(Boss2 enemy)
     {
-        _elapsedTime += Time.deltaTime;
+        _curTime += Time.deltaTime;
 
-        if (_elapsedTime >= _changeDelay)
+        if (_curTime >= _changeDelay)
         {
             enemy.ChangeState(Boss2State.AttackStance);
             return;
