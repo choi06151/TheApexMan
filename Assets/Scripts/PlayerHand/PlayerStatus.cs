@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 
 public class PlayerStatus : MonoBehaviour
 {
     public static PlayerStatus instance { get; private set; }
 
     public DamageController damageController;
-
+    public HPIndicator hpIndicator;
     public enum WeaponType
     {
         None,
@@ -27,13 +28,18 @@ public class PlayerStatus : MonoBehaviour
     public WeaponType _leftWeapon = WeaponType.None;
     public WeaponType _rightWeapon = WeaponType.None;
 
+    [SerializeField]
     private WeaponData _leftShortSword = null;
+    [SerializeField]
     private WeaponData _rightShortSword = null;
+    [SerializeField]
     private WeaponData _longSword = null;
+    [SerializeField]
     private WeaponData _leftThrowObject = null;
+    [SerializeField]
     private WeaponData _rightThrowObject = null;
 
-
+    [SerializeField]
     private List<HandUIWeapon> _weaponUILists = new List<HandUIWeapon>();
 
     private void Awake()
@@ -54,8 +60,9 @@ public class PlayerStatus : MonoBehaviour
     private void Start()
     {
         damageController = GetComponent<DamageController>();
-        _weaponUILists=new List<HandUIWeapon>(FindObjectsOfType<HandUIWeapon>());
-            
+      
+        
+       ArmoryScript.instance.StartWeapon();
     }
 
     public WeaponData GetWeaponData(bool isLeftHand, WeaponType type)
@@ -108,6 +115,9 @@ public class PlayerStatus : MonoBehaviour
         if (type != input.type) //올바르지 않은 접근 일때
             return;
 
+       
+        Debug.Log("test"+_weaponUILists.Count);
+        
         if (isLeftHand)
         {
             switch (type)
@@ -157,7 +167,8 @@ public class PlayerStatus : MonoBehaviour
 
         foreach (var weaponUI in _weaponUILists)
         {
-            weaponUI.UpdateRenderer();
+            Debug.Log("Renderer");
+            //weaponUI.UpdateRenderer();
         }
     }
 
@@ -252,20 +263,30 @@ public class PlayerStatus : MonoBehaviour
     {
         _maxHp += input;
         _currentHp += 100;
+        hpIndicator.UpdateHp();
     }
 
-    public void getHp(float input)
+    public void getHp(float input) //체력을 얻기 
     {
         _currentHp += input;
+    }
+    public float getCurrentHpStat()
+    {
+        return _currentHp;
+    }
+    public float getMaxHpStat()
+    {
+        return _maxHp;
     }
 
     public float GetCaledDamage(WatchController.WatchType location, WeaponType weaponType)
     {
-        float result = GetStatValue(weaponType, location);
+        float result = GetStatValue(weaponType, location);//현재 플레이어의 능력치 
 
         if (weaponType == PlayerStatus.WeaponType.LongSword) //장검이라면
         {
-            result *= _longSword.damage; 
+            result *= _longSword.damage; // 현재 무기의 공격력 
+            return result;
         }
 
 
@@ -278,7 +299,7 @@ public class PlayerStatus : MonoBehaviour
             }
             else // 왼손 투척물이라면
             {
-                result *= _leftThrowObject.damage;
+                  result *= _leftThrowObject.damage;
             }
         }
         else // 오른손에 대한 데미지 계산  
@@ -292,18 +313,23 @@ public class PlayerStatus : MonoBehaviour
                 result *= _rightThrowObject.damage;
             }
         }
-        Debug.Log(result);
+       
         return result;
        
 
     }
 
-    public Material GetWeaponRender(WatchController.WatchType location, WeaponType weaponType)
+    public Mesh GetWeaponRender(WatchController.WatchType location, WeaponType weaponType)
     {
         
         if (weaponType == PlayerStatus.WeaponType.LongSword) //장검이라면
         {
-            return _longSword.prefab.GetComponent<MeshRenderer>().material;
+            if (_longSword == null)
+            {
+                return null;
+                
+            }
+                return _longSword.mesh;
         }
 
 
@@ -312,25 +338,114 @@ public class PlayerStatus : MonoBehaviour
         {
             if (weaponType == PlayerStatus.WeaponType.ShortSword) // 왼손 단검이라면
             {
-                return _leftShortSword.prefab.GetComponent<MeshRenderer>().material;
+                if (_leftShortSword == null)
+                {
+                    return null;
+                
+                }
+                return _leftShortSword.mesh;
             }
             else // 왼손 투척물이라면
             {
-                return _leftThrowObject.prefab.GetComponent<MeshRenderer>().material;
+                if (_leftThrowObject == null)
+                {
+                    return null;
+                
+                }
+                return _leftThrowObject.mesh;
             }
         }
         else // 오른손에 대한 데미지 계산  
         {
             if (weaponType == PlayerStatus.WeaponType.ShortSword) // 오른손 단검이라면
             {
-                return _rightShortSword.prefab.GetComponent<MeshRenderer>().material;
+                if (_rightShortSword == null)
+                {
+                    return null;
+                
+                }
+                return _rightShortSword.mesh;
             }
             else // 왼손 투척물이라면
             {
-                return _rightThrowObject.prefab.GetComponent<MeshRenderer>().material;
+                if (_rightThrowObject == null)
+                {
+                    return null;
+                
+                }
+                return _rightThrowObject.mesh;
             }
         }
         
     }
 
+
+    public WeaponData GetWeaponData(WatchController.WatchType location, WeaponType weaponType)
+    {
+        if (weaponType == PlayerStatus.WeaponType.LongSword) //장검이라면
+        {
+            if (_longSword == null)
+            {
+                return null;
+                
+            }
+            return _longSword;
+        }
+
+
+
+        if (location == WatchController.WatchType.LeftWatch) //왼손에 대한 데미지 계산 
+        {
+            if (weaponType == PlayerStatus.WeaponType.ShortSword) // 왼손 단검이라면
+            {
+                if (_leftShortSword == null)
+                {
+                    return null;
+                
+                }
+                return _leftShortSword;
+            }
+            else // 왼손 투척물이라면
+            {
+                if (_leftThrowObject == null)
+                {
+                    return null;
+                
+                }
+                return _leftThrowObject;
+            }
+        }
+        else // 오른손에 대한 데미지 계산  
+        {
+            if (weaponType == PlayerStatus.WeaponType.ShortSword) // 오른손 단검이라면
+            {
+                if (_rightShortSword == null)
+                {
+                    return null;
+                
+                }
+                return _rightShortSword;
+            }
+            else // 왼손 투척물이라면
+            {
+                if (_rightThrowObject == null)
+                {
+                    return null;
+                
+                }
+                return _rightThrowObject;
+            }
+        }
+    }
+    
+    public void UpdateWeaponUI()
+    {
+        foreach (var weaponUI in _weaponUILists)
+        {
+            
+            weaponUI.UpdateRenderer();
+        }
+    }
+ 
+    
 }

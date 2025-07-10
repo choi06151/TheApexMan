@@ -283,6 +283,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: WeaponSelecter_Long1 Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 1795027458968183102, guid: 4692e4a74020b6f47bf8a175b5b0fb3f,
+        type: 3}
+      propertyPath: m_text
+      value: "\uACF5\uACA9\uB825:6"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1927679459422990665, guid: 4692e4a74020b6f47bf8a175b5b0fb3f,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1927679459422990665, guid: 4692e4a74020b6f47bf8a175b5b0fb3f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.135
+      objectReference: {fileID: 0}
+    - target: {fileID: 3977805561512533379, guid: 4692e4a74020b6f47bf8a175b5b0fb3f,
+        type: 3}
+      propertyPath: m_text
+      value: "\uAE30\uBCF8\uB300\uAC80 "
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 6909019164813252898, guid: 4692e4a74020b6f47bf8a175b5b0fb3f, type: 3}

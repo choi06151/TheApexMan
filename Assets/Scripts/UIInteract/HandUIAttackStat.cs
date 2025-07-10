@@ -13,7 +13,7 @@ public class HandUIAttackStat : MonoBehaviour
     void Start()
     {
         text=GetComponent<TextMeshProUGUI>();
-        UpdateText();
+        
     }
 
     // Update is called once per frame

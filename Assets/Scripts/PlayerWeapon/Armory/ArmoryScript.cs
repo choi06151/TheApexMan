@@ -37,14 +37,14 @@ public class ArmoryScript : MonoBehaviour
 
 
         instance = this;
-
+        
         DontDestroyOnLoad(gameObject);
     }
     
     // Start is called before the first frame update
     void Start()
     {
-        StartWeapon();
+        
     }
 
     // Update is called once per frame
@@ -188,6 +188,7 @@ public class ArmoryScript : MonoBehaviour
         status.EquipNewWeapon(false, shortSwords[0].type, ArmoryScript.instance.shortSwords[0]);
         status.EquipNewWeapon(false, throwObjects[0].type, ArmoryScript.instance.throwObjects[0]);
         status.EquipNewWeapon(false, longSwords[0].type, ArmoryScript.instance.longSwords[0]);
+        status.EquipNewWeapon(true, longSwords[0].type, ArmoryScript.instance.longSwords[0]);
         
         GameManager.instance.playerData.GetNewWeapon(shortSwords[0]);
         GameManager.instance.playerData.GetNewWeapon(longSwords[0]);

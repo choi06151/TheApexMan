@@ -7,9 +7,12 @@ public class LeftWatch : MonoBehaviour
     public bool isCanOn;
     public GameObject targetObject; 
     private Transform playerCamera;
-    public float dotThreshold = 0.9f; // 0.7이면 약 45도
+    public float dotThreshold = 0.9f; 
     public GameObject chipListPrefab;
     public GameObject chipListPanel;
+
+    private bool prevState = false; // 이전 상태 저장
+
     void Start()
     {
         playerCamera = Camera.main.transform;
@@ -17,31 +20,51 @@ public class LeftWatch : MonoBehaviour
 
     void Update()
     {
-        if (IsObjectFacingCamera()&&isCanOn)
+        bool currentState = IsObjectFacingCamera() && isCanOn;
+
+        if (currentState != prevState)
         {
-            targetObject.SetActive(true);
-        }
-        else
-        {
-            targetObject.SetActive(false);
+            if (currentState)
+            {
+                OnBecameTrue();
+            }
+            else
+            {
+                OnBecameFalse();
+            }
+
+            prevState = currentState; // 상태 갱신
         }
     }
 
     private bool IsObjectFacingCamera()
     {
         Vector3 toCamera = (playerCamera.position - targetObject.transform.position).normalized;
-        Vector3 objectForward = targetObject.transform.forward; // 법선벡터로 forward 사용
+        Vector3 objectForward = targetObject.transform.forward;
         float dot = Vector3.Dot(-objectForward, toCamera);
 
         return dot > dotThreshold;
     }
 
-    public void MakeChipList(ChipCreator.ChipType input) // 추후 내용을 삽입 해야함 
+    private void OnBecameTrue()
+    {
+        
+        targetObject.SetActive(true);
+        PlayerStatus.instance.UpdateWeaponUI();
+        WatchController.Instance.UpdateAllAttackUIStat();
+        Debug.Log("True로 바뀌면서 함수 한번 호출!");
+    }
+
+    private void OnBecameFalse()
+    {
+        targetObject.SetActive(false);
+        Debug.Log("False로 바뀌면서 함수 한번 호출!");
+    }
+
+    public void MakeChipList(ChipCreator.ChipType input)
     {
         GameObject newChip = Instantiate(chipListPrefab);
         newChip.transform.SetParent(chipListPanel.transform, false);
         newChip.GetComponent<EqipedChipsImage>().InitSet(input);
     }
-    
-    
 }

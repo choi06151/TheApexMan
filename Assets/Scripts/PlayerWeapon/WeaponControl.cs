@@ -21,8 +21,9 @@ public class WeaponControl : MonoBehaviour
     public GameObject leftLongWordSlot;
     public GameObject rightLongWordSlot;
     
-    
+    [SerializeField]
     private GameObject _leftSpawnedWeapon;
+    [SerializeField]
     private GameObject _rightSpawnedWeapon;
 
  

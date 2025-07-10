@@ -124,7 +124,7 @@ public class GameManager : MonoBehaviour
     private void HandleWaitingToStart()
     {
         WatchController.Instance.SetCanOnHandStatusAll(true);
-        HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 생성 불가능 
+        HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성 불가능 
         if (_isFirstConneted)
         {
             

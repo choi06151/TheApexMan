@@ -83,14 +83,25 @@ public class WatchController : MonoBehaviour
             case ChipCreator.ChipType.AddMaxHp:
             {
                 stat.SetMaxHpValue(200);
+
                 break;
             }
-        }
+            case ChipCreator.ChipType.ShortSwordEnhancer:
+            {
+                PlayerStatus.instance.damageController.OnShortEnhancer(isLeft); // 콤보 데미지 키기
+                break;
+            }
+            case ChipCreator.ChipType.LongSwordEnhancer:
+            {
+                PlayerStatus.instance.damageController.OnLongEnhancer();
+                break;
+            }
+    }
         
-        UpdateAllAttackUIStat();
+        
     }
 
-    private void UpdateAllAttackUIStat()
+    public void UpdateAllAttackUIStat()
     {
         foreach (var UI in UILists)
         {

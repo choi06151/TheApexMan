@@ -216,6 +216,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 564032609008320495, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.125
+      objectReference: {fileID: 0}
     - target: {fileID: 574601733776426580, guid: 426ed7d23192c924eaa5ec8f07a82312,
         type: 3}
       propertyPath: m_Name
@@ -242,6 +247,16 @@ PrefabInstance:
       propertyPath: displayInteract
       value: 
       objectReference: {fileID: 3348960776449443017}
+    - target: {fileID: 2393821024159947453, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_text
+      value: "\uACF5\uACA9\uB825:3"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163157256545917172, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_text
+      value: "\uAE30\uBCF8 \uB2E8\uAC80 "
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8032109493741881366, guid: 426ed7d23192c924eaa5ec8f07a82312, type: 3}

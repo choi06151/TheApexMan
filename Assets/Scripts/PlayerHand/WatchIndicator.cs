@@ -32,8 +32,14 @@ public class WatchIndicator : MonoBehaviour
     public void GetChip(ChipCreator.ChipType InputChip) // 해당 특성 획득
     {
         _collectedChips.Add((InputChip));
-
-        if (watchType==WatchController.WatchType.LeftWatch) //만약 왼손이였다면 
+        if (InputChip == ChipCreator.ChipType.LongSwordEnhancer)
+        {
+            leftWatch.MakeChipList(InputChip);
+            rightWatch.MakeChipList(InputChip);
+            WatchController.Instance.GetNewChip(InputChip,true);
+            WatchController.Instance.GetNewChip(InputChip,false);
+        }
+        else if (watchType==WatchController.WatchType.LeftWatch) //만약 왼손이였다면 
         {
             leftWatch.MakeChipList(InputChip);
             WatchController.Instance.GetNewChip(InputChip,true);

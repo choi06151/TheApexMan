@@ -137,6 +137,7 @@ public class ChipAppeareance : MonoBehaviour
 
     public void ReturnBackOriginPosition()
     {
+        WatchController.Instance.SetCanOnHandStatusAll(true);
         if (_restoreCoroutine != null)
             StopCoroutine(_restoreCoroutine);
         _restoreCoroutine = StartCoroutine(RestoreOriginalTransform());
