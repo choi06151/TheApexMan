@@ -25,16 +25,18 @@ public class B1Phaze2WalkState : State<Boss1>
     {
         if (enemy.Target == null) return;
 
+        if (enemy.DamageHandler.IsDamaged)
+        {
+            enemy.ChangeState(Boss1State.Damaged);
+            return;
+        }
+
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
         if (distance <= _moveToAttackStanceDistance)
         {
             enemy.ChangeState(Boss1State.Phaze1AttackStance);
             return;
-        }
-        else if (enemy.DamageHandler.IsDamaged)
-        {
-            enemy.ChangeState(Boss1State.Phaze2Damaged);
         }
 
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);

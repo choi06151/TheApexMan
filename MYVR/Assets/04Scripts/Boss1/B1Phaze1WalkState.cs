@@ -27,7 +27,7 @@ public class B1Phaze1WalkState : State<Boss1>
     {
         if (enemy.DamageHandler.IsDamaged)
         {
-            enemy.ChangeState(Boss1State.Phaze1Damaged);
+            enemy.ChangeState(Boss1State.Damaged);
         }
 
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);

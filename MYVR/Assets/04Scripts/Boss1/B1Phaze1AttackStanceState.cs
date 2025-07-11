@@ -34,12 +34,12 @@ public class B1Phaze1AttackStanceState : State<Boss1>
 
         if (enemy.DamageHandler.IsDamaged)
         {
-            enemy.ChangeState(Boss1State.Phaze1Damaged);
+            enemy.ChangeState(Boss1State.Damaged);
         }
 
         if (distance <= _shootDistance)
         {
-            enemy.ChangeState(Boss1State.Phaze1Shoot);
+            enemy.ChangeState(Boss1State.Phaze1KneelShoot);
             //enemy.AttackTimeHandler.ResetAttackFlag();
             return;
         }

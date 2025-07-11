@@ -18,9 +18,9 @@ public class B1AnimationEvent : MonoBehaviour
 
     public void ChangeToAttackStance()
     {
-        if (_damageHandler.HasChangedState)
+        if (Enemy.Boss1Phaze == Boss1Phaze.Phaze1)
             Enemy.ChangeState(Boss1State.Phaze2AttackStance);
-        else
+        else if (Enemy.Boss1Phaze == Boss1Phaze.Phaze2)
             Enemy.ChangeState(Boss1State.Phaze1AttackStance);
     }
     public void DoRunAndRoll()

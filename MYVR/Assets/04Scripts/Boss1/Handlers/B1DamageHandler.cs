@@ -7,25 +7,26 @@ public class B1DamageHandler : MonoBehaviour
     private float _maxHealth;
     private float _curHealth;
     private bool _isDamaged;
-    private bool _hasChangedState; 
+    private bool _phaze2Entered = false;
+    private bool _isDead = false;
 
-    private B1AvoidHandler _avoidHandler;
-    private Boss1 _enemy;
+    private B2AvoidHandler _avoidHandler;
+    private Boss1 _boss;
 
-    public bool HasChangedState => _hasChangedState;
     public bool IsDamaged => _isDamaged;
 
     private void Awake()
     {
-        _avoidHandler = GetComponent<B1AvoidHandler>();
+        _avoidHandler = GetComponent<B2AvoidHandler>();
     }
 
-    public void Initialize(Boss1 enemy, float maxHealth)
+    public void Initialize(Boss1 boss, float maxHealth)
     {
-        _enemy = enemy;
+        _boss = boss;
         _maxHealth = maxHealth;
         _curHealth = _maxHealth;
-        _hasChangedState = false; 
+        _phaze2Entered = false;
+        _isDead = false;
     }
 
     private void Update()
@@ -46,28 +47,23 @@ public class B1DamageHandler : MonoBehaviour
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
 
-        if (_curHealth <= _maxHealth * 0.5f && !_hasChangedState)
+        if (!_phaze2Entered && _curHealth <= _maxHealth * 0.5f)
         {
-            _enemy.ChangeState(Boss1State.PhazeChange);
-            _hasChangedState = true;
-            _isDamaged = false;
-            _avoidHandler.SetIsAvoidTrue();
+            _phaze2Entered = true;
+            _boss.SetBossPhaze(Boss1Phaze.Phaze2);
+            _boss.ChangeState(Boss1State.PhazeChange);
+            return;
         }
 
-        if (_curHealth <= 0f)
+        if (_curHealth <= 0f && !_isDead)
         {
-            Debug.Log("사망이용~~!");
+            _isDead = true;
+            _boss.ChangeState(Boss1State.Die);
+            return;
         }
-        else
-        {
-            if (!_avoidHandler.IsAvoid)
-            {
-                Debug.Log("Hi");
-                _isDamaged = true;
-            }
 
-            Debug.Log("Hi");
-        }
+        if (!_avoidHandler.IsAvoid)
+            _isDamaged = true;
     }
 }
 
