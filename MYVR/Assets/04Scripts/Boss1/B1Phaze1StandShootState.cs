@@ -11,14 +11,11 @@ public class B1Phaze1StandShootState : State<Boss1>
 
     private int _curShootCount;
     private float _curTime;
-
     private Vector3 _midPoint;
     private Vector3 _direction;
     private float _distance;
-
     private float _afterShootWaitTime;
     private float _curAfterShootWaitTime;
-
     private enum PhaseStep
     {
         WaitBeforeShoot,
@@ -30,9 +27,11 @@ public class B1Phaze1StandShootState : State<Boss1>
 
     private PhaseStep _step;
 
-    public B1Phaze1StandShootState(float parringExistTime, float standShootWaitTime, float kneelShootWaitTime, int minRepeatCount, int maxRepeatCount, float shootDelay)
+    public B1Phaze1StandShootState(float parringExistTime, float standShootWaitTime, int shootCount, float shootDelay)
     {
         _parringExistTime = parringExistTime;
+        _waitBeforeShoot = standShootWaitTime;
+        _shootCount = shootCount;
         _shootDelay = shootDelay;
     }
 
@@ -41,6 +40,8 @@ public class B1Phaze1StandShootState : State<Boss1>
         Debug.Log("B1Phaze1StandShootState");
 
         enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
         _curShootCount = 0;
@@ -63,7 +64,7 @@ public class B1Phaze1StandShootState : State<Boss1>
         switch (_step)
         {
             case PhaseStep.WaitBeforeShoot:
-                HandleWaitBeforeShoot();
+                HandleWaitBeforeShoot(enemy);
                 break;
             case PhaseStep.Aim:
                 HandleAim(enemy);
@@ -81,16 +82,24 @@ public class B1Phaze1StandShootState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
-        _step = PhaseStep.Done;
+        _step = PhaseStep.Done; 
+        if (enemy.AvoidHandler.IsAvoid)
+        {
+            enemy.AvoidHandler.ResetIsAvoid();
+            enemy.DamageHandler.ResetIsDamaged();
+        }
     }
-    private void HandleWaitBeforeShoot()
+    private void HandleWaitBeforeShoot(Boss1 enemy)
     {
+        LookAtTarget(enemy);
+
         if (_curTime >= _waitBeforeShoot)
         {
             _curTime = 0f;
             _step = PhaseStep.Aim;
         }
     }
+
 
     private void HandleAim(Boss1 enemy)
     {
@@ -144,19 +153,34 @@ public class B1Phaze1StandShootState : State<Boss1>
 
     private void HandleWaitAfterShoot(Boss1 enemy)
     {
+        if (enemy.DamageHandler.IsDamaged)
+        {
+            enemy.ChangeState(Boss1State.Damaged);
+            return;
+        }
         _curAfterShootWaitTime += Time.deltaTime;
         if (_curAfterShootWaitTime >= _afterShootWaitTime)
         {
             enemy.ChangeState(Boss1State.Phaze1AttackStance);
             _step = PhaseStep.Done;
+            return;
         }
     }
 
     private void LookAtTarget(Boss1 enemy)
     {
-        Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
+        Vector3 dir = (enemy.Target.transform.position - enemy.transform.position);
         dir.y = 0f;
-        enemy.transform.rotation = Quaternion.LookRotation(dir);
+
+        if (dir.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(dir.normalized);
+            enemy.transform.rotation = Quaternion.Slerp(
+                enemy.transform.rotation,
+                targetRot,
+                Time.deltaTime * 5f 
+            );
+        }
     }
 }
 

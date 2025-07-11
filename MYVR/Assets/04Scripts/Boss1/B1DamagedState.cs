@@ -6,6 +6,7 @@ public class B1DamagedState : State<Boss1>
 {
     public override void Enter(Boss1 enemy)
     {
+        Debug.Log("DamagedState");
         enemy.DamageHandler.ResetIsDamaged();
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;

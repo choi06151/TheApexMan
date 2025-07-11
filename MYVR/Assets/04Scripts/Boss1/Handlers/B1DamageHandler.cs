@@ -10,14 +10,14 @@ public class B1DamageHandler : MonoBehaviour
     private bool _phaze2Entered = false;
     private bool _isDead = false;
 
-    private B2AvoidHandler _avoidHandler;
+    private B1AvoidHandler _avoidHandler;
     private Boss1 _boss;
 
     public bool IsDamaged => _isDamaged;
 
     private void Awake()
     {
-        _avoidHandler = GetComponent<B2AvoidHandler>();
+        _avoidHandler = GetComponent<B1AvoidHandler>();
     }
 
     public void Initialize(Boss1 boss, float maxHealth)

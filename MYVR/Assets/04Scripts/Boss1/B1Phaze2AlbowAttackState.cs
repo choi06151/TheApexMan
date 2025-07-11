@@ -68,6 +68,7 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
         {
             if (enemy.DamageHandler.IsDamaged)
             {
+                enemy.DamageHandler.ResetIsDamaged();
                 enemy.ChangeState(Boss1State.Damaged);
                 return;
             }

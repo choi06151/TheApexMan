@@ -16,7 +16,6 @@ public class B1AvoidHandler : MonoBehaviour
     private int _curAttackAvoidCount;
 
     private B1DamageHandler _damageHandler;
-    private B1AttackTimeHandler _attackTimeHandler;
 
     private bool _isAvoid;
     public bool IsAvoid => _isAvoid;
@@ -24,7 +23,6 @@ public class B1AvoidHandler : MonoBehaviour
 
     private void Awake()
     {
-        _attackTimeHandler = GetComponent<B1AttackTimeHandler>();
         _damageHandler = GetComponent<B1DamageHandler>();
     }
 

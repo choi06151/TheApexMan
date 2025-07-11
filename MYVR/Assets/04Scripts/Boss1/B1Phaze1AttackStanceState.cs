@@ -29,18 +29,20 @@ public class B1Phaze1AttackStanceState : State<Boss1>
     {
         if (enemy.Target == null) return;
 
-        float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
-
-
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Boss1State.Damaged);
+            return;
         }
+
+        float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
         if (distance <= _shootDistance)
         {
-            enemy.ChangeState(Boss1State.Phaze1KneelShoot);
-            //enemy.AttackTimeHandler.ResetAttackFlag();
+            if(Random.value > 0.5f)
+                enemy.ChangeState(Boss1State.Phaze1KneelShoot);
+            else
+                enemy.ChangeState(Boss1State.Phaze1StandShoot);
             return;
         }
         else if (distance >= _attackStanceToWalkDistance)

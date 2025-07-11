@@ -5,7 +5,7 @@ using UnityEngine;
 public class B1PhazeChangeState : State<Boss1>
 {
     private float _elapsedTime;
-    private const float _changeDelay = 3.29f;
+    private const float _changeDelay = 2.5f;
 
     public override void Enter(Boss1 enemy)
     {
@@ -15,7 +15,6 @@ public class B1PhazeChangeState : State<Boss1>
         enemy.NavMeshAgent.updateRotation = false;
         enemy.NavMeshAgent.updatePosition = false;
         enemy.NavMeshAgent.speed = 0f;
-
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.Animator.applyRootMotion = true;
 
@@ -41,8 +40,5 @@ public class B1PhazeChangeState : State<Boss1>
         enemy.Animator.applyRootMotion = false;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.updatePosition = true;
-
-        enemy.AvoidHandler.ResetIsAvoid();
-        enemy.DamageHandler.ResetIsDamaged();
     }
 }
