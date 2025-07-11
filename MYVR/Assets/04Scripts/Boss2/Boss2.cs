@@ -50,9 +50,9 @@ public class Boss2 : BaseObject
         _damageHandler = handlerTransform.GetComponent<B2DamageHandler>();
 
         _stunHandler.Initialize(this);
-        _attackTimeHandler.Initialize(5f,10f);//(_data.MinWaitTime, _data.MaxWaitTime);
-        _avoidHandler.Initialize(this, 100,101,100,101);//(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
-        _damageHandler.Initialize(this, 100);//(_data.MaxHealth);
+        _attackTimeHandler.Initialize(_data.MinAttackCoolTime, _data.MaxAttackCoolTime);
+        _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount);
+        _damageHandler.Initialize(this,_data.MaxHealth);
     }
 
     private void Start()
@@ -69,7 +69,7 @@ public class Boss2 : BaseObject
     {
         _states = new State<Boss2>[9];
         _states[(int)Boss2State.Idle] = new B2IdleState();
-        _states[(int)Boss2State.Walk] = new B2WalkState();
+        _states[(int)Boss2State.Walk] = new B2WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance, _data.MinCircleDistance, _data.MaxCircleDistance, _data.ChangeTime);
         _states[(int)Boss2State.AttackStance] = new B2AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance, _data.PauseTime, _data.MoveTime);
         _states[(int)Boss2State.Phaze1Attack] = new B2Phaze1AttackState(_data.Phaze1AttackParringExistTime,_data.Phaze1AttackRot,_data.Phaze1AttackAddPos,
             _data.MoveFrontTime,_data.MoveBackTime,_data.WaitAttackTime,_data.WaitAfterAttackTime,_data.WaitAfterAttackRotateSpeed,_data.MinBackMoveAngle,
@@ -79,7 +79,7 @@ public class Boss2 : BaseObject
        );
 
         _states[(int)Boss2State.Damaged] = new B2DamagedState();
-        _states[(int)Boss2State.Stuned] = new B2StunedState(1);
+        _states[(int)Boss2State.Stuned] = new B2StunedState(_data.StunTime);
         _states[(int)Boss2State.Die] = new B2DieState();
 
         _stateMachine = new StateMachine<Boss2>();

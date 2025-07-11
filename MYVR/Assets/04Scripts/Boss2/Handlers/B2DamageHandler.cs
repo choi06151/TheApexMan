@@ -6,7 +6,7 @@ public class B2DamageHandler : MonoBehaviour
     private float _curHealth;
     private bool _isDamaged;
     private bool _phaze2Entered = false;
-    private bool _isDead = false; // ✅ 사망 처리 여부 추가
+    private bool _isDead = false; 
 
     private B2AvoidHandler _avoidHandler;
     private Boss2 _boss;
@@ -24,7 +24,7 @@ public class B2DamageHandler : MonoBehaviour
         _maxHealth = maxHealth;
         _curHealth = _maxHealth;
         _phaze2Entered = false;
-        _isDead = false; // 초기화 시 false로 설정
+        _isDead = false; 
     }
 
     private void Update()
@@ -53,7 +53,6 @@ public class B2DamageHandler : MonoBehaviour
             return;
         }
 
-        // ✅ 사망 처리: 단 한 번만 호출
         if (_curHealth <= 0f && !_isDead)
         {
             _isDead = true;

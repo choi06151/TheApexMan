@@ -50,6 +50,8 @@ public class B2Phaze1AttackState : State<Boss2>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
+        enemy.StunHandler.StopStun();
+
         Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
         dir.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(dir);

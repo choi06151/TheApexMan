@@ -43,6 +43,8 @@ public class B2Phaze2AttackState : State<Boss2>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
+        enemy.StunHandler.StopStun();
+
         _currentAttack = 0;
         _curTime = 0f;
         _phase = AttackPhase.PlayAnimation;

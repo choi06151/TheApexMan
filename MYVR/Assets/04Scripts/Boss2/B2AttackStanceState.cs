@@ -129,7 +129,7 @@ public class B2AttackStanceState : State<Boss2>
 
         for (int i = 0; i < maxAttempts; i++)
         {
-            Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(6f, 9f);
+            Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(_attackDistance-0.5f, _attackStanceToWalkDistance);
             Vector3 candidate = targetPos + new Vector3(randomCircle.x, 0f, randomCircle.y);
 
             Vector3 dirToCandidate = (candidate - targetPos).normalized;

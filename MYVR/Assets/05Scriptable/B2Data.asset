@@ -12,23 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f5a2a7f33458214c945cc82acd4c56d, type: 3}
   m_Name: B2Data
   m_EditorClassIdentifier: 
-  _minWaitTime: 2
-  _maxWaitTime: 5
+  _minAttackCoolTime: 5
+  _maxAttackCoolTime: 10
   _maxDamagedAvoidCount: 6
   _minDamagedAvoidCount: 2
-  _maxAttackAvoidCount: 4
-  _minAttackAvoidCount: 2
-  _maxHealth: 999999
+  _maxHealth: 500
   _moveToAttackStanceDistance: 6
   _attackStanceToWalkDistance: 9
   _attackDistance: 6.5
-  _walkSpeed: 3
+  _walkSpeed: 2
   _attackStanceSpeed: 3
+  _minCircleDistance: 4
+  _maxCircleDistance: 7
+  _changeTime: 3
   _pauseTime: 1.5
   _moveTime: 2
   _changeDelay: 3
   _phaze1AttackParringExistTime: 1
-  _phaze1AttackRot: 15
+  _phaze1AttackRot: 0
   _phaze1AttackAddPos: {x: 0, y: -0.7, z: 0}
   _moveFrontTime: 0.5
   _moveBackTime: 0.5
@@ -40,7 +41,7 @@ MonoBehaviour:
   _frontMoveDistance: 2.5
   _backMoveDistance: 5
   _phaze2AttackParringExistTime: 1
-  _phaze2AttackAddPos: {x: 0, y: -1, z: 0}
+  _phaze2AttackAddPos: {x: -0.1, y: -0.95, z: 0}
   _rotateSpeed: 5
   _attackRepeatCount: 3
   _waitBeforeTeleport: 0.7

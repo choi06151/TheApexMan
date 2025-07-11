@@ -6,24 +6,25 @@ using UnityEngine;
 public class Boss2Data : ScriptableObject
 {
     [Header("AttackTimeHandlerData")]
-    [SerializeField] private float _minWaitTime = 2f;                   //최소 공격 대기시간
-    [SerializeField] private float _maxWaitTime = 5f;                   //최대 공격 대기시간
+    [SerializeField] private float _minAttackCoolTime = 5f;                   //최소 공격 대기시간
+    [SerializeField] private float _maxAttackCoolTime = 10f;                   //최대 공격 대기시간
 
     [Header("AvoidHandlerData")]
     [SerializeField] private int _maxDamagedAvoidCount = 6;             //최대 피격 수(무적판정되기 위한)
     [SerializeField] private int _minDamagedAvoidCount = 2;             //최소 피격 수(무적판정되기 위한)
-    [SerializeField] private int _maxAttackAvoidCount = 4;              //최대 공격 캔슬 수(무적판정되기 위한)
-    [SerializeField] private int _minAttackAvoidCount = 2;              //최소 공격 캔슬 수(무적판정되기 위한)
-
-    [Header("DamageHandlerData")]
-    [SerializeField] private float _maxHealth = 999999f;                //최대체력
 
     [Header("ManageData")]
-    [SerializeField] private float _moveToAttackStanceDistance = 6f;    //Walk->AttackStance 전환되는 거리
+    [SerializeField] private float _maxHealth = 999999f;                //최대체력
+    [SerializeField] private float _moveToAttackStanceDistance = 7f;    //Walk->AttackStance 전환되는 거리
     [SerializeField] private float _attackStanceToWalkDistance = 9f;    //AttackStance->Walk 전환되는 거리
     [SerializeField] private float _attackDistance = 3f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
     [SerializeField] private float _walkSpeed = 3f;                     //Walk 이동속도
     [SerializeField] private float _attackStanceSpeed = 3f;             //AttackStance 이동속도
+
+    [Header("WalkStateData")]
+    [SerializeField]private float _minCircleDistance = 4f;
+    [SerializeField]private float _maxCircleDistance = 7f;
+    [SerializeField]private float _changeTime = 3f;
 
     [Header("AttackStanceStateData")]
     [SerializeField] private float _pauseTime = 1.5f;                   //AttackStance상태에서 정지상태 지속시간
@@ -58,18 +59,21 @@ public class Boss2Data : ScriptableObject
     [Header("StunStateData")]
     [SerializeField] private float _stunTime = 1f;                      //스턴 지속 시간
 
-    public float MinWaitTime => _minWaitTime;
-    public float MaxWaitTime => _maxWaitTime;
+    public float MinAttackCoolTime => _minAttackCoolTime;
+    public float MaxAttackCoolTime => _maxAttackCoolTime;
     public int MaxDamagedAvoidCount => _maxDamagedAvoidCount;
     public int MinDamagedAvoidCount => _minDamagedAvoidCount;
-    public int MaxAttackAvoidCount => _maxAttackAvoidCount;
-    public int MinAttackAvoidCount => _minAttackAvoidCount;
     public float MaxHealth => _maxHealth;
     public float MoveToAttackStanceDistance => _moveToAttackStanceDistance;
     public float AttackStanceToWalkDistance => _attackStanceToWalkDistance;
     public float AttackDistance => _attackDistance;
     public float WalkSpeed => _walkSpeed;
     public float AttackStanceSpeed => _attackStanceSpeed;
+
+    public float MinCircleDistance => _minCircleDistance;
+    public float MaxCircleDistance => _maxCircleDistance;
+    public float ChangeTime => _changeTime;
+
     public float PauseTime => _pauseTime; 
     public float MoveTime => _moveTime;   
     public float ChangeDelay => _changeDelay; 

@@ -6,20 +6,33 @@ public class B2WalkState : State<Boss2>
 {
     private float _walkSpeed = 1f;
     private float _moveToAttackStanceDistance = 7f;
-
     private float _minCircleDistance = 4f;
     private float _maxCircleDistance = 7f;
+    private float _changeTime = 3f;
 
     private Vector3 _currentDestination;
-    private float _repathTime = 3f;
-    private float _repathTimer = 0f;
+    private float _curTime = 0f;
+
+    public B2WalkState(float walkSpeed, float moveToAttackStanceDistance, float minCircleDistance, float maxCircleDistance, float changeTime)
+    {
+        _walkSpeed = walkSpeed;
+        _moveToAttackStanceDistance = moveToAttackStanceDistance;
+        _minCircleDistance = minCircleDistance;
+        _maxCircleDistance = maxCircleDistance;
+        _changeTime = changeTime;
+    }
 
     public override void Enter(Boss2 enemy)
     {
         Debug.Log("WalkState");
 
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.updatePosition = true;
+        enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _walkSpeed;
+
+        _curTime = 0f;
+
         SetRandomDestinationAroundTarget(enemy);
     }
 
@@ -41,17 +54,15 @@ public class B2WalkState : State<Boss2>
             return;
         }
 
-        // 시간이 지나면 새 목적지 설정
-        _repathTimer += Time.deltaTime;
-        if (_repathTimer >= _repathTime || ReachedDestination(enemy))
+        _curTime += Time.deltaTime;
+        if (_curTime >= _changeTime || ReachedDestination(enemy))
         {
             SetRandomDestinationAroundTarget(enemy);
-            _repathTimer = 0f;
+            _curTime = 0f;
         }
 
         enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
 
-        // 항상 플레이어를 바라보도록 회전
         Vector3 lookDirection = enemy.Target.transform.position - enemy.transform.position;
         lookDirection.y = 0;
         if (lookDirection != Vector3.zero)
