@@ -4,29 +4,27 @@ using UnityEngine;
 
 public class B1PhazeChangeState : State<Boss1>
 {
-    private float _elapsedTime;
-    private const float _changeDelay = 2.5f;
+    private float _curTime;
+    private const float _changeDelay = 1.8f;
 
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("B1PhazeChangeState");
 
         enemy.NavMeshAgent.isStopped = true;
-        enemy.NavMeshAgent.updateRotation = false;
-        enemy.NavMeshAgent.updatePosition = false;
-        enemy.NavMeshAgent.speed = 0f;
+        enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
-        enemy.Animator.applyRootMotion = true;
 
         enemy.Animator.SetTrigger("doPutRifle");
-        _elapsedTime = 0f;
+        _curTime = 0f;
     }
 
     public override void Execute(Boss1 enemy)
     {
-        _elapsedTime += Time.deltaTime;
+        _curTime += Time.deltaTime;
 
-        if (_elapsedTime >= _changeDelay)
+        if (_curTime >= _changeDelay)
         {
             enemy.ChangeState(Boss1State.Phaze2JumpAttack);
         }
@@ -36,9 +34,6 @@ public class B1PhazeChangeState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
-        enemy.NavMeshAgent.Warp(enemy.transform.position);
-        enemy.Animator.applyRootMotion = false;
-        enemy.NavMeshAgent.updateRotation = true;
-        enemy.NavMeshAgent.updatePosition = true;
+        enemy.DamageHandler.ResetIsDamaged();
     }
 }

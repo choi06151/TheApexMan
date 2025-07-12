@@ -18,9 +18,11 @@ public class E1AttackStanceState : State<Enemy1>
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("AttackStanceState");
-        enemy.Animator.Play("Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.updatePosition = true;
+        enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
+
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 

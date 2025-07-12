@@ -37,6 +37,7 @@ public class E1AttackState : State<Enemy1>
         enemy.transform.rotation = Quaternion.LookRotation(direction);
 
         _randomAttackIndex = Random.Range(0, 2);
+        enemy.Animator.SetFloat("attackIndex", _randomAttackIndex);
         float rot = 0;
         Vector3 addPos = Vector3.zero;
         switch(_randomAttackIndex)
@@ -59,8 +60,8 @@ public class E1AttackState : State<Enemy1>
         _curTime += Time.deltaTime;
 
         if(_curTime>_maxTime)
-        {            
-            enemy.Animator.Play($"Attack{_randomAttackIndex}", 0, 0);
+        {
+            enemy.Animator.SetTrigger("doAttack");
             _curTime = -10f;
         }
 

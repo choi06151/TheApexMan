@@ -29,6 +29,7 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
 
         _curTime = 0f;
         _paringIndex = 0;
+        _hasResetAvoid = false;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
@@ -68,7 +69,6 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
         {
             if (enemy.DamageHandler.IsDamaged)
             {
-                enemy.DamageHandler.ResetIsDamaged();
                 enemy.ChangeState(Boss1State.Damaged);
                 return;
             }
@@ -83,12 +83,6 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
     public override void Exit(Boss1 enemy)
     {
         enemy.Animator.applyRootMotion = false;
-
-        if (enemy.AvoidHandler.IsAvoid)
-        {
-            enemy.AvoidHandler.ResetIsAvoid();
-            enemy.DamageHandler.ResetIsDamaged();
-        }
     }
 
     public override void FixedExecute(Boss1 enemy) { }

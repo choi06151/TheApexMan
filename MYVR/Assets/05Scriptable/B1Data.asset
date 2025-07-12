@@ -18,7 +18,7 @@ MonoBehaviour:
   _minDamagedAvoidCount: 2
   _maxAttackAvoidCount: 0
   _minAttackAvoidCount: 0
-  _maxHealth: 500
+  _maxHealth: 100
   _bulletPrefab: {fileID: 6811060780871579468, guid: e325d4ad4ff66ef47b5ffa30d85a5387,
     type: 3}
   _phase1MoveToAttackStanceDistance: 10

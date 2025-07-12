@@ -43,6 +43,7 @@ public class B1Phaze1KneelShootState : State<Boss1>
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
+        enemy.AvoidHandler.SetIsAvoidTrue();
 
         _curShootCount = 0;
         _curTime = 0f;
@@ -83,11 +84,6 @@ public class B1Phaze1KneelShootState : State<Boss1>
     public override void Exit(Boss1 enemy)
     {
         _step = PhaseStep.Done;
-        if (enemy.AvoidHandler.IsAvoid)
-        {
-            enemy.AvoidHandler.ResetIsAvoid();
-            enemy.DamageHandler.ResetIsDamaged();
-        }
     }
 
     private void HandleWaitBeforeShoot(Boss1 enemy)
@@ -105,6 +101,7 @@ public class B1Phaze1KneelShootState : State<Boss1>
     {
         if (_curShootCount >= _shootCount)
         {
+            enemy.AvoidHandler.ResetIsAvoid();
             _step = PhaseStep.WaitAfterShoot;
             _afterShootWaitTime = Random.Range(2f, 4f);
             _curAfterShootWaitTime = 0f;

@@ -24,6 +24,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     private bool _isJumping;
     private bool _hasSpawnedThirdParing;
     private bool _hasSpawnedFourthParing;
+    private bool _hasResetAvoid = false;
 
     public B1Phaze2JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos, float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos, float jumpAttackThirdRot, Vector3 jumpAttackThirdAddPos, float jumpAttackFourthRot, Vector3 jumpAttackFourthAddPos, float parringExistTime)
     {
@@ -44,12 +45,13 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
+        enemy.AvoidHandler.SetIsAvoidTrue();
 
         _curTime = 0f;
         _isJumping = false;
+        _hasResetAvoid = false;
 
         _startPos = enemy.transform.position;
-
         Vector3 dirToPlayer = (enemy.Target.transform.position - enemy.transform.position).normalized;
         dirToPlayer.y = 0f;
 
@@ -63,6 +65,12 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     public override void Execute(Boss1 enemy)
     {
         _curTime += Time.deltaTime;
+
+        if (!_hasResetAvoid && _curTime >= 5f)
+        {
+            enemy.AvoidHandler.ResetIsAvoid();
+            _hasResetAvoid = true;
+        }
 
         if (!_isJumping)
         {
@@ -85,10 +93,18 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         else
         {
             float t = _curTime / _jumpDuration;
-            if (t > 9f)
+            if (_curTime > 5f && _curTime < 9f)
+            {
+                if (enemy.DamageHandler.IsDamaged)
+                {
+                    enemy.ChangeState(Boss1State.Damaged);
+                    return;
+                }
+            }
+
+            if (_curTime >= 9f)
             {
                 enemy.ChangeState(Boss1State.Phaze2AttackStance);
-                return;
             }
 
             if (_curTime >= 3f && !_hasSpawnedThirdParing)

@@ -13,16 +13,12 @@ public class Boss1Data : ScriptableObject
     [Header("AvoidHandlerData")]
     [SerializeField] private int _maxDamagedAvoidCount = 6;             //최대 피격 수(무적판정되기 위한)
     [SerializeField] private int _minDamagedAvoidCount = 2;             //최소 피격 수(무적판정되기 위한)
-    [SerializeField] private int _maxAttackAvoidCount = 4;              //최대 공격 캔슬 수(무적판정되기 위한)
-    [SerializeField] private int _minAttackAvoidCount = 2;              //최소 공격 캔슬 수(무적판정되기 위한)
-
-    [Header("DamageHandlerData")]
-    [SerializeField] private float _maxHealth = 999999f;                //최대체력
 
     [Header("ShootHandlerData")]
     [SerializeField] private GameObject _bulletPrefab;
 
     [Header("ManageData")]
+    [SerializeField] private float _maxHealth = 999999f;                        //최대체력
     [SerializeField] private float _phase1MoveToAttackStanceDistance = 10f;    //Walk->AttackStance 전환되는 거리
     [SerializeField] private float _phase2MoveToAttackStanceDistance = 10f;    //Walk->AttackStance 전환되는 거리
     [SerializeField] private float _phase1AttackStanceToWalkDistance = 12f;    //AttackStance->Walk 전환되는 거리
@@ -66,15 +62,10 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private float _bulletParringExistTime = 1f;
     [SerializeField] private float _shootDelay = 0.633f;
 
-    [Header("StunStateData")]
-    [SerializeField] private float _stunTime = 2f;                      //스턴 지속 시간
-
     public float MinWaitTime => _minWaitTime;
     public float MaxWaitTime => _maxWaitTime;
     public int MaxDamagedAvoidCount => _maxDamagedAvoidCount;
     public int MinDamagedAvoidCount => _minDamagedAvoidCount;
-    public int MaxAttackAvoidCount => _maxAttackAvoidCount;
-    public int MinAttackAvoidCount => _minAttackAvoidCount;
     public float MaxHealth => _maxHealth;
     public GameObject BulletPrefab => _bulletPrefab;
     public float Phase1MoveToAttackStanceDistance => _phase1MoveToAttackStanceDistance;
@@ -111,5 +102,4 @@ public class Boss1Data : ScriptableObject
     public Vector3[] ComboAttackAddPos => _comboAttackAddPos;
     public float[] ComboAttackParringTimes => _comboAttackParringTimes;
     public float ComboAttackParringExistTime => _comboAttackParringExistTime;
-    public float StunTime => _stunTime;
 }

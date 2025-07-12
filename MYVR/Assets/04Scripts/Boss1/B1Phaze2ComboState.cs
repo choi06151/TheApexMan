@@ -81,10 +81,5 @@ public class B1Phaze2ComboState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
-        if (enemy.AvoidHandler.IsAvoid)
-        {
-            enemy.AvoidHandler.ResetIsAvoid();
-            enemy.DamageHandler.ResetIsDamaged();
-        }
     }
 }
