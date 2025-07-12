@@ -7,11 +7,16 @@ public class E1DamagedState : State<Enemy1>
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("DamagedState");
+
+        enemy.DamageHandler.ResetIsDamaged();
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.velocity = Vector3.zero;
+        enemy.Animator.SetFloat("moveSpeed", 0f);
 
-        int random = Random.Range(0, 5);
-        enemy.Animator.Play($"Damaged{random}", 0, 0);
+        int random = 0;
+        enemy.Animator.SetFloat("damageIndex", random);
+        enemy.Animator.SetTrigger("doDamage");
     }
 
     public override void Execute(Enemy1 enemy)

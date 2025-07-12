@@ -49,7 +49,7 @@ public class B2Phaze1AttackState : State<Boss2>
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
-
+        enemy.AvoidHandler.SetIsAvoidTrue();
         enemy.StunHandler.StopStun();
 
         Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
@@ -168,6 +168,7 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Exit(Boss2 enemy)
     {
         _step = PhaseStep.Done;
+
         if (enemy.AvoidHandler.IsAvoid)
         {
             enemy.AvoidHandler.ResetIsAvoid();

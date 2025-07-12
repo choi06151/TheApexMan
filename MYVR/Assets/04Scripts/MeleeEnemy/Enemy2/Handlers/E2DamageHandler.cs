@@ -5,20 +5,24 @@ using UnityEngine;
 public class E2DamageHandler : MonoBehaviour
 {
     private float _maxHealth;
-    
+
     private float _curHealth;
     private bool _isDamaged;
+    private bool _isDead;
     private E2AvoidHandler _avoidHandler;
+    private Enemy2 _enemy;
 
     public bool IsDamaged => _isDamaged;
+    public bool IsDead => _isDead;
 
     private void Awake()
     {
         _avoidHandler = GetComponent<E2AvoidHandler>();
     }
 
-    public void Initialize(float maxHealth)
+    public void Initialize(Enemy2 enemy, float maxHealth)
     {
+        _enemy = enemy;
         _maxHealth = maxHealth;
         _curHealth = _maxHealth;
     }
@@ -41,15 +45,14 @@ public class E2DamageHandler : MonoBehaviour
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
 
-        //사망 이벤트 작성 예정
-        if(_curHealth <= 0f) 
+        if (_curHealth <= 0f && !_isDead)
         {
-            Debug.Log("사망이용~~!");
+            _isDead = true;
+            _enemy.ChangeState(Enemy2State.Die);
+            return;
         }
-        else
-        {
-            if(!_avoidHandler.IsAvoid)
-                _isDamaged = true;
-        }
+
+        if (!_avoidHandler.IsAvoid && !_isDead)
+            _isDamaged = true;
     }
 }

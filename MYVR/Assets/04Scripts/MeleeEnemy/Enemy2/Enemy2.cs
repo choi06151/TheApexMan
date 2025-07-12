@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum Enemy2State
 {
-    Idle, Walk, AttackStance, Attack, Damaged, Stuned
+    Idle, Walk, AttackStance, Attack, Damaged, Stuned, Die
 }
 public class Enemy2 : BaseObject
 {
@@ -23,6 +23,7 @@ public class Enemy2 : BaseObject
     private E2AttackTimeHandler _attackTimeHandler;
     private E2AvoidHandler _avoidHandler;
     private E2DamageHandler _damageHandler;
+    private E2ExplosionHandler _explosionHandler;
 
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
@@ -31,6 +32,7 @@ public class Enemy2 : BaseObject
     public E2AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
     public E2AvoidHandler AvoidHandler => _avoidHandler;
     public E2DamageHandler DamageHandler => _damageHandler;
+    public E2ExplosionHandler ExplosionHandler => _explosionHandler;
 
     protected override void Awake()
     {
@@ -42,11 +44,13 @@ public class Enemy2 : BaseObject
         _attackTimeHandler = handlerTransform.GetComponent<E2AttackTimeHandler>();
         _avoidHandler = handlerTransform.GetComponent<E2AvoidHandler>();
         _damageHandler = handlerTransform.GetComponent<E2DamageHandler>();
+        _explosionHandler = handlerTransform.GetComponent<E2ExplosionHandler>();
 
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
-        _damageHandler.Initialize(_data.MaxHealth);
+        _damageHandler.Initialize(this, _data.MaxHealth);
+        _explosionHandler.Initialize(_data.ExplosionPrefab);
     }
 
     private void Start()
@@ -61,13 +65,14 @@ public class Enemy2 : BaseObject
 
     public override void SetUp()
     {
-        _states = new State<Enemy2>[6];
+        _states = new State<Enemy2>[7];
         _states[(int)Enemy2State.Idle] = new E2IdleState();
         _states[(int)Enemy2State.Walk] = new E2WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
         _states[(int)Enemy2State.AttackStance] = new E2AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
         _states[(int)Enemy2State.Attack] = new E2AttackState(_data.MaxTime, _data.ParringExistTime, _data.Attack0Rot, _data.Attack0AddPos, _data.Attack1Rot, _data.Attack1AddPos);
         _states[(int)Enemy2State.Damaged] = new E2DamagedState();
         _states[(int)Enemy2State.Stuned] = new E2StunedState(_data.StunTime);
+        _states[(int)Enemy2State.Die] = new E2DieState();
 
         _stateMachine = new StateMachine<Enemy2>();
         _stateMachine.SetUp(this, _states[(int)Enemy2State.Idle]);

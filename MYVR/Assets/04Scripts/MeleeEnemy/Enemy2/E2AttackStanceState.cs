@@ -18,23 +18,23 @@ public class E2AttackStanceState : State<Enemy2>
     public override void Enter(Enemy2 enemy)
     {
         Debug.Log("AttackStanceState");
-        enemy.Animator.Play("Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.updatePosition = true;
+        enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
-        enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
     public override void Execute(Enemy2 enemy)
     {
         if (enemy.Target == null) return;
 
-        float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
-
-
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Enemy2State.Damaged);
+            return;
         }
+
+        float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
         if (distance <= _attackDistance)
         {

@@ -14,6 +14,8 @@ public class B2AvoidHandler : MonoBehaviour
     private bool _isAvoid;
     public bool IsAvoid => _isAvoid;
 
+    public void SetIsAvoidTrue() => _isAvoid = true;
+
     private void Awake()
     {
         _attackTimeHandler = GetComponent<B2AttackTimeHandler>();

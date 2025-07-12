@@ -22,8 +22,6 @@ public class E1AttackStanceState : State<Enemy1>
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
-
-        enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
     public override void Execute(Enemy1 enemy)
@@ -44,15 +42,15 @@ public class E1AttackStanceState : State<Enemy1>
             {
                 enemy.ChangeState(Enemy1State.Attack);
                 enemy.AttackTimeHandler.ResetAttackFlag();
+                return;
             }
             else
             {
                 enemy.NavMeshAgent.isStopped = true;
                 enemy.NavMeshAgent.speed = 0;
                 enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
+                return;
             }
-
-            return;
         }
         else if (distance >= _attackStanceToWalkDistance)
         {

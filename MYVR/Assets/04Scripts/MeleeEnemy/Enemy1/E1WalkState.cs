@@ -18,13 +18,20 @@ public class E1WalkState : State<Enemy1>
     {
         Debug.Log("WalkState");
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.updatePosition = true;
+        enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _walkSpeed;
-        enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
     }
 
     public override void Execute(Enemy1 enemy)
     {
         if (enemy.Target == null) return;
+
+        if (enemy.DamageHandler.IsDamaged)
+        {
+            enemy.ChangeState(Enemy1State.Damaged);
+            return;
+        }
 
         float distance = Vector3.Distance(enemy.transform.position, enemy.Target.transform.position);
 
@@ -32,10 +39,6 @@ public class E1WalkState : State<Enemy1>
         {
             enemy.ChangeState(Enemy1State.AttackStance);
             return;
-        }
-        else if (enemy.DamageHandler.IsDamaged)
-        {
-            enemy.ChangeState(Enemy1State.Damaged);
         }
 
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);

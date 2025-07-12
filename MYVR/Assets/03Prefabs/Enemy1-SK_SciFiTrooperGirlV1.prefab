@@ -1834,8 +1834,9 @@ GameObject:
   - component: {fileID: 1909916064981475866}
   - component: {fileID: 2724284644177986095}
   - component: {fileID: 2468926969168059679}
+  - component: {fileID: 2062592969175938013}
   m_Layer: 0
-  m_Name: StatusHandlers
+  m_Name: Handlers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1868,7 +1869,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c54e04cdabd132c43b88e88fc83fef1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemy: {fileID: 3314555903353591885}
 --- !u!114 &1909916064981475866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1881,11 +1881,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54083bfdf40c1bc46878ef2125f465c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxDamagedAvoidCount: 6
-  _minDamagedAvoidCount: 2
-  _maxAttackAvoidCount: 4
-  _minAttackAvoidCount: 2
-  _enemy: {fileID: 3314555903353591885}
 --- !u!114 &2724284644177986095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1898,8 +1893,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d891a20bcbf46e4091329632ef5fa82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 9999999
-  _enemy: {fileID: 3314555903353591885}
 --- !u!114 &2468926969168059679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1912,9 +1905,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61c8aa0d597ebb5418f0152ea3eefdfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemy: {fileID: 3314555903353591885}
-  _minWaitTime: 3
-  _maxWaitTime: 5
+--- !u!114 &2062592969175938013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4701462441452700960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a8b69afa2a900c4ab46878c8d6cf23a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4810349024227673443
 GameObject:
   m_ObjectHideFlags: 0
@@ -2514,7 +2516,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6459096249686998103}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

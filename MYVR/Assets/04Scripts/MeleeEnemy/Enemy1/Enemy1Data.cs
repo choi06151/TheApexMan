@@ -1,45 +1,43 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "E1Data", menuName = "EnemyData/Enemy1")]
 public class Enemy1Data : ScriptableObject
 {
+    [Header("ExplosionHandler")]
+    [SerializeField] private GameObject _explosionPrefab;
+
     [Header("AttackTimeHandlerData")]
-    [SerializeField] private float _minWaitTime = 2f;                   //ÃÖ¼Ò °ø°Ý ´ë±â½Ã°£
-    [SerializeField] private float _maxWaitTime = 5f;                   //ÃÖ´ë °ø°Ý ´ë±â½Ã°£
+    [SerializeField] private float _minWaitTime = 2f;                   //ìµœì†Œ ê³µê²© ëŒ€ê¸°ì‹œê°„
+    [SerializeField] private float _maxWaitTime = 5f;                   //ìµœëŒ€ ê³µê²© ëŒ€ê¸°ì‹œê°„
 
     [Header("AvoidHandlerData")]
-    [SerializeField] private int _maxDamagedAvoidCount = 6;             //ÃÖ´ë ÇÇ°Ý ¼ö(¹«ÀûÆÇÁ¤µÇ±â À§ÇÑ)
-    [SerializeField] private int _minDamagedAvoidCount = 2;             //ÃÖ¼Ò ÇÇ°Ý ¼ö(¹«ÀûÆÇÁ¤µÇ±â À§ÇÑ)
-    [SerializeField] private int _maxAttackAvoidCount = 4;              //ÃÖ´ë °ø°Ý Äµ½½ ¼ö(¹«ÀûÆÇÁ¤µÇ±â À§ÇÑ)
-    [SerializeField] private int _minAttackAvoidCount = 2;              //ÃÖ¼Ò °ø°Ý Äµ½½ ¼ö(¹«ÀûÆÇÁ¤µÇ±â À§ÇÑ)
-
-    [Header("DamageHandlerData")]
-    [SerializeField] private float _maxHealth = 999999f;                //ÃÖ´ëÃ¼·Â
+    [SerializeField] private int _maxDamagedAvoidCount = 6;             //ìµœëŒ€ í”¼ê²© ìˆ˜(ë¬´ì íŒì •ë˜ê¸° ìœ„í•œ)
+    [SerializeField] private int _minDamagedAvoidCount = 2;             //ìµœì†Œ í”¼ê²© ìˆ˜(ë¬´ì íŒì •ë˜ê¸° ìœ„í•œ)
+    [SerializeField] private int _maxAttackAvoidCount = 4;              //ìµœëŒ€ ê³µê²© ìº”ìŠ¬ ìˆ˜(ë¬´ì íŒì •ë˜ê¸° ìœ„í•œ)
+    [SerializeField] private int _minAttackAvoidCount = 2;              //ìµœì†Œ ê³µê²© ìº”ìŠ¬ ìˆ˜(ë¬´ì íŒì •ë˜ê¸° ìœ„í•œ)
 
     [Header("ManageData")]
-    [SerializeField] private float _moveToAttackStanceDistance = 4f;    //Walk->AttackStance ÀüÈ¯µÇ´Â °Å¸®
-    [SerializeField] private float _attackStanceToWalkDistance = 6f;    //AttackStance->Walk ÀüÈ¯µÇ´Â °Å¸®
-    [SerializeField] private float _attackDistance = 3f;                //AttackStance->Attack ÀüÈ¯µÇ´Â °Å¸® (°ø°Ý »ç°Å¸®)
-
-    [Header("WalkStateData")]
-    [SerializeField] private float _walkSpeed = 3f;                     //Walk ÀÌµ¿¼Óµµ
-
-    [Header("AttackStanceStateData")]
-    [SerializeField] private float _attackStanceSpeed = 1f;             //AttackStance ÀÌµ¿¼Óµµ
+    [SerializeField] private float _maxHealth = 999999f;                //ìµœëŒ€ì²´ë ¥
+    [SerializeField] private float _moveToAttackStanceDistance = 4f;    //Walk->AttackStance ì „í™˜ë˜ëŠ” ê±°ë¦¬
+    [SerializeField] private float _attackStanceToWalkDistance = 6f;    //AttackStance->Walk ì „í™˜ë˜ëŠ” ê±°ë¦¬
+    [SerializeField] private float _attackDistance = 3f;                //AttackStance->Attack ì „í™˜ë˜ëŠ” ê±°ë¦¬ (ê³µê²© ì‚¬ê±°ë¦¬)
+    [SerializeField] private float _walkSpeed = 3f;                     //Walk ì´ë™ì†ë„
+    [SerializeField] private float _attackStanceSpeed = 1f;             //AttackStance ì´ë™ì†ë„
 
     [Header("AttackStateData")]
-    [SerializeField] private float _maxTime = 0.5f;                     //AttackÀüÈ¯ ÈÄ °ø°Ý ¾Ö´Ï¸ÞÀÌ¼Ç ½ÃÀü Àü ´ë±â½Ã°£
-    [SerializeField] private float _parringExistTime = 1.0f;            //AttackÀüÈ¯ ÈÄ ÆÐ¸µ Áö¼Ó½Ã°£
-    [SerializeField] private float _attack0Rot = 15f;                                   //Á÷¼±º£±â ÆÐ¸µ °¢µµ
-    [SerializeField] private Vector3 _attack0AddPos = new Vector3(-0.1f, -0.7f, 0f);    //Á÷¼±º£±â À§Ä¡ Ãß°¡Á¶Á¤
-    [SerializeField] private float _attack1Rot = -49f;                                  //»ç¼±º£±â ÆÐ¸µ °¢µµ
-    [SerializeField] private Vector3 _attack1AddPos = new Vector3(0f, -0.7f, 0f);       //»ç¼±º£±â À§Ä¡ Ãß°¡Á¶Á¤
+    [SerializeField] private float _maxTime = 0.5f;                     //Attackì „í™˜ í›„ ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ì‹œì „ ì „ ëŒ€ê¸°ì‹œê°„
+    [SerializeField] private float _parringExistTime = 1.0f;            //Attackì „í™˜ í›„ íŒ¨ë§ ì§€ì†ì‹œê°„
+    [SerializeField] private float _attack0Rot = 15f;                                   //ì§ì„ ë² ê¸° íŒ¨ë§ ê°ë„
+    [SerializeField] private Vector3 _attack0AddPos = new Vector3(-0.1f, -0.7f, 0f);    //ì§ì„ ë² ê¸° ìœ„ì¹˜ ì¶”ê°€ì¡°ì •
+    [SerializeField] private float _attack1Rot = -49f;                                  //ì‚¬ì„ ë² ê¸° íŒ¨ë§ ê°ë„
+    [SerializeField] private Vector3 _attack1AddPos = new Vector3(0f, -0.7f, 0f);       //ì‚¬ì„ ë² ê¸° ìœ„ì¹˜ ì¶”ê°€ì¡°ì •
 
     [Header("StunStateData")]
-    [SerializeField] private float _stunTime = 2f;                      //½ºÅÏ Áö¼Ó ½Ã°£
+    [SerializeField] private float _stunTime = 2f;                      //ìŠ¤í„´ ì§€ì† ì‹œê°„
 
+    public GameObject ExplosionPrefab => _explosionPrefab;
     public float MinWaitTime => _minWaitTime;
     public float MaxWaitTime => _maxWaitTime;
     public int MaxDamagedAvoidCount => _maxDamagedAvoidCount;

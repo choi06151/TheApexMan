@@ -11,70 +11,81 @@ public class E1AttackState : State<Enemy1>
     private float _attack1Rot;
     private Vector3 _attack1AddPos;
 
-    private int _randomAttackIndex;
     private float _curTime;
+    private int _randomAttackIndex;
 
-    public E1AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack1Rot, Vector3 attack1AddPos)
+    private enum Step { WaitBeforeAttack, Attack, Done }
+    private Step _step = Step.WaitBeforeAttack;
+
+    public E1AttackState(
+        float maxTime,
+        float parringExistTime,
+        float attack0Rot,
+        Vector3 attack0AddPos,
+        float attack1Rot,
+        Vector3 attack1AddPos
+    )
     {
         _maxTime = maxTime;
         _parringExistTime = parringExistTime;
         _attack0Rot = attack0Rot;
-        _attack1Rot = attack1Rot;
         _attack0AddPos = attack0AddPos;
+        _attack1Rot = attack1Rot;
         _attack1AddPos = attack1AddPos;
     }
 
     public override void Enter(Enemy1 enemy)
     {
         Debug.Log("AttackState");
+
+        _curTime = 0f;
+        _step = Step.WaitBeforeAttack;
+
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
-        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
-        _curTime = 0f;
-
-        Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
-        direction.y = 0f;
-        enemy.transform.rotation = Quaternion.LookRotation(direction);
+        enemy.NavMeshAgent.velocity = Vector3.zero;
+        enemy.Animator.SetFloat("moveSpeed", 0f);
 
         _randomAttackIndex = Random.Range(0, 2);
         enemy.Animator.SetFloat("attackIndex", _randomAttackIndex);
-        float rot = 0;
-        Vector3 addPos = Vector3.zero;
-        switch(_randomAttackIndex)
-        {
-            case 0:
-                rot = _attack0Rot;
-                addPos = _attack0AddPos;
-                break;
-            case 1:
-                rot = _attack1Rot;
-                addPos = _attack1AddPos;
-                break;
-        }
 
+        float rot = (_randomAttackIndex == 0) ? _attack0Rot : _attack1Rot;
+        Vector3 addPos = (_randomAttackIndex == 0) ? _attack0AddPos : _attack1AddPos;
         ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
     }
 
     public override void Execute(Enemy1 enemy)
     {
-        _curTime += Time.deltaTime;
-
-        if(_curTime>_maxTime)
+        if (enemy.StunHandler.IsStunned)
         {
-            enemy.Animator.SetTrigger("doAttack");
-            _curTime = -10f;
+            enemy.ChangeState(Enemy1State.Stuned);
+            return;
         }
 
-        if(enemy.StunHandler.IsStunned)
-            enemy.ChangeState(Enemy1State.Stuned);
-
         if (enemy.DamageHandler.IsDamaged)
+        {
             enemy.AvoidHandler.GetDamagedWhileAttackState();
+            return;
+        }
+
+        _curTime += Time.deltaTime;
+
+        switch (_step)
+        {
+            case Step.WaitBeforeAttack:
+                LookAtTarget(enemy);
+                HandleWaitBeforeAttack(enemy);
+                break;
+            case Step.Attack:
+                HandleAttack(enemy);
+                break;
+            case Step.Done:
+                HandleDone(enemy);
+                break;
+        }
     }
 
-    public override void FixedExecute(Enemy1 enemy)
-    {
-    }
+    public override void FixedExecute(Enemy1 enemy) { }
 
     public override void Exit(Enemy1 enemy)
     {
@@ -83,5 +94,42 @@ public class E1AttackState : State<Enemy1>
             enemy.AvoidHandler.ResetIsAvoid();
             enemy.DamageHandler.ResetIsDamaged();
         }
+    }
+
+    private void LookAtTarget(Enemy1 enemy)
+    {
+        Vector3 dir = (enemy.Target.transform.position - enemy.transform.position);
+        dir.y = 0f;
+
+        if (dir.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(dir.normalized);
+            enemy.transform.rotation = Quaternion.Slerp(
+                enemy.transform.rotation,
+                targetRot,
+                Time.deltaTime * 5f
+            );
+        }
+    }
+
+    private void HandleWaitBeforeAttack(Enemy1 enemy)
+    {
+        if (_curTime > _maxTime)
+        {
+            _step = Step.Attack;
+            _curTime = 0f;
+            enemy.Animator.SetTrigger("doAttack");
+        }
+    }
+
+    private void HandleAttack(Enemy1 enemy)
+    {
+        _step = Step.Done;
+        // 애니메이션 이벤트나 후속 로직 필요 시 추가 가능
+    }
+
+    private void HandleDone(Enemy1 enemy)
+    {
+        // 다음 상태 전이 준비나 후처리 추가 가능
     }
 }

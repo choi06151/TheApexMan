@@ -40,9 +40,10 @@ public class B2Phaze2AttackState : State<Boss2>
         Debug.Log("B2Phaze2AttackState Enter");
 
         enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
-
+        enemy.AvoidHandler.SetIsAvoidTrue();
         enemy.StunHandler.StopStun();
 
         _currentAttack = 0;

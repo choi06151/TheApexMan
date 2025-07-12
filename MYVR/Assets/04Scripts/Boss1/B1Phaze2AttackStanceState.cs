@@ -53,8 +53,6 @@ public class B1Phaze2AttackStanceState : State<Boss1>
             return;
         }
 
-        enemy.NavMeshAgent.isStopped = false;
-        enemy.NavMeshAgent.speed = _attackStanceSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
         enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
     }

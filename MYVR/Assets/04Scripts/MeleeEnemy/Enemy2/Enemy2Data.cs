@@ -5,6 +5,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "E2Data", menuName = "EnemyData/Enemy2")]
 public class Enemy2Data : ScriptableObject
 {
+    [Header("ExplosionHandler")]
+    [SerializeField] private GameObject _explosionPrefab;
+
     [Header("AttackTimeHandlerData")]
     [SerializeField] private float _minWaitTime = 2f;                   //최소 공격 대기시간
     [SerializeField] private float _maxWaitTime = 5f;                   //최대 공격 대기시간
@@ -15,18 +18,12 @@ public class Enemy2Data : ScriptableObject
     [SerializeField] private int _maxAttackAvoidCount = 4;              //최대 공격 캔슬 수(무적판정되기 위한)
     [SerializeField] private int _minAttackAvoidCount = 2;              //최소 공격 캔슬 수(무적판정되기 위한)
 
-    [Header("DamageHandlerData")]
-    [SerializeField] private float _maxHealth = 999999f;                //최대체력
-
     [Header("ManageData")]
+    [SerializeField] private float _maxHealth = 999999f;                //최대체력
     [SerializeField] private float _moveToAttackStanceDistance = 4f;    //Walk->AttackStance 전환되는 거리
     [SerializeField] private float _attackStanceToWalkDistance = 6f;    //AttackStance->Walk 전환되는 거리
     [SerializeField] private float _attackDistance = 3f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
-
-    [Header("WalkStateData")]
     [SerializeField] private float _walkSpeed = 3f;                     //Walk 이동속도
-
-    [Header("AttackStanceStateData")]
     [SerializeField] private float _attackStanceSpeed = 1f;             //AttackStance 이동속도
 
     [Header("AttackStateData")]
@@ -40,6 +37,7 @@ public class Enemy2Data : ScriptableObject
     [Header("StunStateData")]
     [SerializeField] private float _stunTime = 2f;                      //스턴 지속 시간
 
+    public GameObject ExplosionPrefab => _explosionPrefab;
     public float MinWaitTime => _minWaitTime;
     public float MaxWaitTime => _maxWaitTime;
     public int MaxDamagedAvoidCount => _maxDamagedAvoidCount;
