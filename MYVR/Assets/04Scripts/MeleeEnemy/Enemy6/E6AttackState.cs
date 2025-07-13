@@ -6,111 +6,113 @@ public class E6AttackState : State<Enemy6>
 {
     private float _maxTime;
     private float _parringExistTime;
+
     private float _attack0Rot;
     private Vector3 _attack0AddPos;
-    private float _attack2Rot;
-    private Vector3 _attack2AddPos;
+
     private float _attack1FirstRot;
     private Vector3 _attack1FirstAddPos;
     private float _attack1SecondRot;
     private Vector3 _attack1SecondAddPos;
-    private float _attack3FirstRot;
-    private float _attack3SecondRot;
-    private Vector3 _attack3FirstAddPos;
-    private Vector3 _attack3SecondAddPos;
+
+    private float _attack2Rot;
+    private Vector3 _attack2AddPos;
 
     private int _randomAttackIndex;
     private float _curTime;
 
-    public E6AttackState(float maxTime, float parringExistTime, float attack0Rot, Vector3 attack0AddPos, float attack2Rot, Vector3 attack2AddPos,
-                         float attack1FirstRot, Vector3 attack1FirstAddPos, float attack1SecondRot, Vector3 attack1SecondAddPos
-        , float attack3FirstRot, float attack3SecondRot, Vector3 attack3FirstAddPos, Vector3 attack3SecondAddPos)
+    private enum Step { WaitBeforeAttack, Attack, Done }
+    private Step _step = Step.WaitBeforeAttack;
+
+    public E6AttackState(
+        float maxTime,
+        float parringExistTime,
+        float attack0Rot, Vector3 attack0AddPos,
+        float attack1FirstRot, Vector3 attack1FirstAddPos,
+        float attack1SecondRot, Vector3 attack1SecondAddPos,
+        float attack2Rot, Vector3 attack2AddPos
+    )
     {
         _maxTime = maxTime;
         _parringExistTime = parringExistTime;
         _attack0Rot = attack0Rot;
-        _attack2Rot = attack2Rot;
         _attack0AddPos = attack0AddPos;
-        _attack2AddPos = attack2AddPos;
         _attack1FirstRot = attack1FirstRot;
-        _attack1SecondRot = attack1SecondRot;
         _attack1FirstAddPos = attack1FirstAddPos;
+        _attack1SecondRot = attack1SecondRot;
         _attack1SecondAddPos = attack1SecondAddPos;
-        _attack3FirstRot = attack3FirstRot;
-        _attack3SecondRot = attack3SecondRot;
-        _attack3FirstAddPos = attack3FirstAddPos;
-        _attack3SecondAddPos = attack3SecondAddPos;
+        _attack2Rot = attack2Rot;
+        _attack2AddPos = attack2AddPos;
     }
 
     public override void Enter(Enemy6 enemy)
     {
-        Debug.Log("AttackState");
+        Debug.Log("E6 AttackState");
+
+        enemy.StunHandler.StopStun();
+
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
-        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
-        _curTime = 0f;
+        enemy.NavMeshAgent.velocity = Vector3.zero;
+        enemy.Animator.SetFloat("moveSpeed", 0f);
 
-        Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
-        direction.y = 0f;
-        enemy.transform.rotation = Quaternion.LookRotation(direction);
+        Vector3 dir = (enemy.Target.transform.position - enemy.transform.position);
+        dir.y = 0f;
+        if (dir.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(dir.normalized);
+            enemy.transform.rotation = Quaternion.Slerp(
+                enemy.transform.rotation,
+                targetRot,
+                Time.deltaTime * 5f
+            );
+        }
 
-        _randomAttackIndex = Random.Range(0, 4); 
-
-        float rot = 0;
-        Vector3 addPos = Vector3.zero;
+        _randomAttackIndex = Random.Range(0, 3);
+        enemy.Animator.SetFloat("attackIndex", _randomAttackIndex);
 
         if (_randomAttackIndex == 0)
-        {
-            rot = _attack0Rot;
-            addPos = _attack0AddPos;
-        }
-        else if (_randomAttackIndex == 2)
-        {
-            rot = _attack2Rot;
-            addPos = _attack2AddPos;
-        }
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack0Rot, _attack0AddPos);
         else if (_randomAttackIndex == 1)
         {
-            rot = _attack1FirstRot;
-            addPos = _attack1FirstAddPos;
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack1FirstRot, _attack1FirstAddPos);
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack1SecondRot, _attack1SecondAddPos);
         }
-        else if(_randomAttackIndex == 3)
-        {
-            rot = _attack3FirstRot;
-            addPos = _attack3FirstAddPos;
-            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
-            rot = _attack3SecondRot;
-            addPos = _attack3SecondAddPos;
-        }
+        else if(_randomAttackIndex == 2)
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack2Rot, _attack2AddPos);
 
-        ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
+        _curTime = 0f;
+        _step = Step.WaitBeforeAttack;
     }
 
     public override void Execute(Enemy6 enemy)
     {
-        _curTime += Time.deltaTime;
-
-        if (_curTime > _maxTime)
+        if (enemy.StunHandler.IsStunned)
         {
-            if (_randomAttackIndex == 1)
-            {
-                // 1번 공격: 애니메이션 실행 후 2차 패링 생성
-                enemy.Animator.Play("Attack1", 0, 0);
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack1SecondRot, _attack1SecondAddPos);
-            }
-            else
-            {
-                enemy.Animator.Play($"Attack{_randomAttackIndex}", 0, 0);
-            }
-
-            _curTime = -10f;
+            enemy.ChangeState(Enemy6State.Stuned);
+            return;
         }
 
-        if (enemy.StunHandler.IsStunned)
-            enemy.ChangeState(Enemy6State.Stuned);
-
         if (enemy.DamageHandler.IsDamaged)
+        {
             enemy.AvoidHandler.GetDamagedWhileAttackState();
+            return;
+        }
+
+        _curTime += Time.deltaTime;
+
+        switch (_step)
+        {
+            case Step.WaitBeforeAttack:
+                HandleWaitBeforeAttack(enemy);
+                break;
+            case Step.Attack:
+                HandleAttack(enemy);
+                break;
+            case Step.Done:
+                HandleDone(enemy);
+                break;
+        }
     }
 
     public override void FixedExecute(Enemy6 enemy) { }
@@ -122,5 +124,26 @@ public class E6AttackState : State<Enemy6>
             enemy.AvoidHandler.ResetIsAvoid();
             enemy.DamageHandler.ResetIsDamaged();
         }
+    }
+
+    private void HandleWaitBeforeAttack(Enemy6 enemy)
+    {
+        if (_curTime > _maxTime)
+        {
+            _step = Step.Attack;
+            _curTime = 0f;
+            enemy.Animator.SetTrigger("doAttack");
+        }
+    }
+
+    private void HandleAttack(Enemy6 enemy)
+    {
+        _step = Step.Done;
+        // 애니메이션 이벤트나 후속 로직 필요 시 추가 가능
+    }
+
+    private void HandleDone(Enemy6 enemy)
+    {
+        // 다음 상태 전이 준비나 후처리
     }
 }

@@ -36,6 +36,8 @@ public class E2AttackState : State<Enemy2>
     {
         Debug.Log("E2AttackState Enter");
 
+        enemy.StunHandler.StopStun();
+
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;

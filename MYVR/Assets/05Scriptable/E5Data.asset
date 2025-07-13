@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2349e360abc24644bb0db93c65658ac, type: 3}
   m_Name: E5Data
   m_EditorClassIdentifier: 
+  _explosionPrefab: {fileID: 8658713714081100821, guid: 0fe009cdbd2deca46b54650e8db72797,
+    type: 3}
+  _minWaitTime: 2
+  _maxWaitTime: 5
+  _maxDamagedAvoidCount: 6
+  _minDamagedAvoidCount: 2
+  _maxAttackAvoidCount: 4
+  _minAttackAvoidCount: 2
+  _maxHealth: 999999
   _moveToAttackStanceDistance: 4
   _attackStanceToWalkDistance: 6
   _attackDistance: 2.5
@@ -23,3 +32,4 @@ MonoBehaviour:
   _attack0AddPos: {x: -0.1, y: -0.7, z: 0}
   _attack1Rot: -49
   _attack1AddPos: {x: 0, y: -0.7, z: 0}
+  _stunTime: 2

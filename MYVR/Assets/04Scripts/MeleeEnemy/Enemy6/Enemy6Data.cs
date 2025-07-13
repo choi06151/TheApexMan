@@ -5,6 +5,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "E6Data", menuName = "EnemyData/Enemy6")]
 public class Enemy6Data : ScriptableObject
 {
+    [Header("ExplosionHandler")]
+    [SerializeField] private GameObject _explosionPrefab;
+
     [Header("AttackTimeHandlerData")]
     [SerializeField] private float _minWaitTime = 2f;                   //최소 공격 대기시간
     [SerializeField] private float _maxWaitTime = 5f;                   //최대 공격 대기시간
@@ -15,18 +18,12 @@ public class Enemy6Data : ScriptableObject
     [SerializeField] private int _maxAttackAvoidCount = 4;              //최대 공격 캔슬 수(무적판정되기 위한)
     [SerializeField] private int _minAttackAvoidCount = 2;              //최소 공격 캔슬 수(무적판정되기 위한)
 
-    [Header("DamageHandlerData")]
-    [SerializeField] private float _maxHealth = 999999f;                //최대체력
-
     [Header("ManageData")]
+    [SerializeField] private float _maxHealth = 999999f;                //최대체력
     [SerializeField] private float _moveToAttackStanceDistance = 4f;    //Walk->AttackStance 전환되는 거리
     [SerializeField] private float _attackStanceToWalkDistance = 6f;    //AttackStance->Walk 전환되는 거리
     [SerializeField] private float _attackDistance = 3f;                //AttackStance->Attack 전환되는 거리 (공격 사거리)
-
-    [Header("WalkStateData")]
     [SerializeField] private float _walkSpeed = 3f;                     //Walk 이동속도
-
-    [Header("AttackStanceStateData")]
     [SerializeField] private float _attackStanceSpeed = 1f;             //AttackStance 이동속도
 
     [Header("AttackStateData")]
@@ -40,14 +37,11 @@ public class Enemy6Data : ScriptableObject
     [SerializeField] private Vector3 _attack1FirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //연속베기 위치 추가조정
     [SerializeField] private float _attack1SecondRot = -49f;                                  //연속베기 패링 각도
     [SerializeField] private Vector3 _attack1SecondAddPos = new Vector3(0f, -0.7f, 0f);       //연속베기 위치 추가조정
-    [SerializeField] private float _attack3FirstRot = -49f;                                   //이중베기 패링 각도
-    [SerializeField] private Vector3 _attack3FirstAddPos = new Vector3(-0.1f, -0.7f, 0f);     //이중베기 위치 추가조정
-    [SerializeField] private float _attack3SecondRot = -49f;                                  //이중베기 패링 각도
-    [SerializeField] private Vector3 _attack3SecondAddPos = new Vector3(0f, -0.7f, 0f);       //이중베기 위치 추가조정
 
     [Header("StunStateData")]
     [SerializeField] private float _stunTime = 2f;                      //스턴 지속 시간
 
+    public GameObject ExplosionPrefab => _explosionPrefab;
     public float MinWaitTime => _minWaitTime;
     public float MaxWaitTime => _maxWaitTime;
     public int MaxDamagedAvoidCount => _maxDamagedAvoidCount;
@@ -70,9 +64,5 @@ public class Enemy6Data : ScriptableObject
     public Vector3 Attack1SecondAddPos => _attack1SecondAddPos;
     public float Attack2Rot => _attack2Rot;
     public Vector3 Attack2AddPos => _attack2AddPos;
-    public float Attack3FirstRot => _attack3FirstRot;
-    public Vector3 Attack3FirstAddPos => _attack3FirstAddPos;
-    public float Attack3SecondRot => _attack3SecondRot;
-    public Vector3 Attack3SecondAddPos => _attack3SecondAddPos;
     public float StunTime => _stunTime;
 }

@@ -42,6 +42,8 @@ public class E6StunHandler : MonoBehaviour
         }
 
         _isStunned = false;
+        _enemy.Animator.speed = 1;
+        _enemy.NavMeshAgent.speed = 1;
     }
 
     private IEnumerator StunCoroutine(float duration)

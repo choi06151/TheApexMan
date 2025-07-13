@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 840d2b15d7120d4489fc5c57b0537a60, type: 3}
   m_Name: E6Data
   m_EditorClassIdentifier: 
+  _explosionPrefab: {fileID: 8658713714081100821, guid: 0fe009cdbd2deca46b54650e8db72797,
+    type: 3}
   _minWaitTime: 2
   _maxWaitTime: 3
   _maxDamagedAvoidCount: 6
   _minDamagedAvoidCount: 2
   _maxAttackAvoidCount: 4
   _minAttackAvoidCount: 2
-  _maxHealth: 999999
+  _maxHealth: 100
   _moveToAttackStanceDistance: 4
   _attackStanceToWalkDistance: 6
   _attackDistance: 3
@@ -34,8 +36,4 @@ MonoBehaviour:
   _attack1FirstAddPos: {x: 0, y: -0.6, z: 0}
   _attack1SecondRot: -49
   _attack1SecondAddPos: {x: 0, y: -0.6, z: 0}
-  _attack3FirstRot: -49
-  _attack3FirstAddPos: {x: -0.1, y: -0.6, z: 0}
-  _attack3SecondRot: 20
-  _attack3SecondAddPos: {x: 0.2, y: -0.6, z: 0}
   _stunTime: 2

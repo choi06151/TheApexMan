@@ -14,21 +14,28 @@ public class E6StunedState : State<Enemy6>
     public override void Enter(Enemy6 enemy)
     {
         Debug.Log("StunedState");
+        enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.velocity = Vector3.zero;
+        enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.StunHandler.StartStun(_stunTime);
     }
 
     public override void Execute(Enemy6 enemy)
     {
-        if (enemy.DamageHandler.IsDamaged)
-        {
-            int random = Random.Range(0, 8);
-            enemy.Animator.Play($"Stun{random}", 0, 1);
-            enemy.DamageHandler.ResetIsDamaged();
-        }
-
         if (!enemy.StunHandler.IsStunned)
         {
             enemy.ChangeState(Enemy6State.AttackStance);
+            enemy.Animator.Play("Movement", 0, 0f);
+            return;
+        }
+
+        if (enemy.DamageHandler.IsDamaged)
+        {
+            int random = Random.Range(0, 3);
+            enemy.Animator.Play($"Stun{random}", 0, 1f);
+            enemy.DamageHandler.ResetIsDamaged();
+            return;
         }
     }
 
@@ -38,5 +45,6 @@ public class E6StunedState : State<Enemy6>
 
     public override void Exit(Enemy6 enemy)
     {
+        enemy.DamageHandler.ResetIsDamaged();
     }
 }

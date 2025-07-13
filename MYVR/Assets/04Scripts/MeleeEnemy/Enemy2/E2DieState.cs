@@ -19,6 +19,9 @@ public class E2DieState : State<Enemy2>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
+
+        enemy.StunHandler.StopStun();
+
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.Animator.SetTrigger("doDie");
 

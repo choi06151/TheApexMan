@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 
 public enum Enemy6State
 {
-    Idle, Walk, AttackStance, Attack, Damaged, Stuned
+    Idle, Walk, AttackStance, Attack, Damaged, Stuned, Die
 }
 public class Enemy6 : BaseObject
 {
@@ -23,6 +23,7 @@ public class Enemy6 : BaseObject
     private E6AttackTimeHandler _attackTimeHandler;
     private E6AvoidHandler _avoidHandler;
     private E6DamageHandler _damageHandler;
+    private E6ExplosionHandler _explosionHandler;
 
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
@@ -31,6 +32,7 @@ public class Enemy6 : BaseObject
     public E6AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
     public E6AvoidHandler AvoidHandler => _avoidHandler;
     public E6DamageHandler DamageHandler => _damageHandler;
+    public E6ExplosionHandler ExplosionHandler => _explosionHandler;
 
     protected override void Awake()
     {
@@ -42,11 +44,13 @@ public class Enemy6 : BaseObject
         _attackTimeHandler = handlerTransform.GetComponent<E6AttackTimeHandler>();
         _avoidHandler = handlerTransform.GetComponent<E6AvoidHandler>();
         _damageHandler = handlerTransform.GetComponent<E6DamageHandler>();
+        _explosionHandler = handlerTransform.GetComponent<E6ExplosionHandler>();
 
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
-        _damageHandler.Initialize(_data.MaxHealth);
+        _damageHandler.Initialize(this, _data.MaxHealth);
+        _explosionHandler.Initialize(_data.ExplosionPrefab);
     }
 
     private void Start()
@@ -61,14 +65,15 @@ public class Enemy6 : BaseObject
 
     public override void SetUp()
     {
-        _states = new State<Enemy6>[6];
+        _states = new State<Enemy6>[7];
         _states[(int)Enemy6State.Idle] = new E6IdleState();
         _states[(int)Enemy6State.Walk] = new E6WalkState(_data.WalkSpeed, _data.MoveToAttackStanceDistance);
         _states[(int)Enemy6State.AttackStance] = new E6AttackStanceState(_data.AttackStanceSpeed, _data.AttackDistance, _data.AttackStanceToWalkDistance);
         _states[(int)Enemy6State.Attack] = new E6AttackState(_data.MaxTime, _data.ParringExistTime, _data.Attack0Rot, _data.Attack0AddPos, _data.Attack2Rot, _data.Attack2AddPos,
-            _data.Attack1FirstRot, _data.Attack1FirstAddPos, _data.Attack1SecondRot, _data.Attack1SecondAddPos, _data.Attack3FirstRot, _data.Attack3SecondRot, _data.Attack3FirstAddPos, _data.Attack3SecondAddPos);
+            _data.Attack1FirstRot, _data.Attack1FirstAddPos, _data.Attack1SecondRot, _data.Attack1SecondAddPos);
         _states[(int)Enemy6State.Damaged] = new E6DamagedState();
         _states[(int)Enemy6State.Stuned] = new E6StunedState(_data.StunTime);
+        _states[(int)Enemy6State.Die] = new E6DieState();
 
         _stateMachine = new StateMachine<Enemy6>();
         _stateMachine.SetUp(this, _states[(int)Enemy6State.Idle]);

@@ -41,6 +41,8 @@ public class E1StunHandler : MonoBehaviour
             _stunCoroutine = null;
         }
 
+        _enemy.Animator.speed = 1;
+        _enemy.NavMeshAgent.speed = 1;
         _isStunned = false;
     }
 

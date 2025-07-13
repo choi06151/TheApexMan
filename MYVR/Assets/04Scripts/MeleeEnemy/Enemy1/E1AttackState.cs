@@ -38,8 +38,7 @@ public class E1AttackState : State<Enemy1>
     {
         Debug.Log("AttackState");
 
-        _curTime = 0f;
-        _step = Step.WaitBeforeAttack;
+        enemy.StunHandler.StopStun();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
@@ -52,6 +51,9 @@ public class E1AttackState : State<Enemy1>
         float rot = (_randomAttackIndex == 0) ? _attack0Rot : _attack1Rot;
         Vector3 addPos = (_randomAttackIndex == 0) ? _attack0AddPos : _attack1AddPos;
         ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
+
+        _curTime = 0f;
+        _step = Step.WaitBeforeAttack;
     }
 
     public override void Execute(Enemy1 enemy)
