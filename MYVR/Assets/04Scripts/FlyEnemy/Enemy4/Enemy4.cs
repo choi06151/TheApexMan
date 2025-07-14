@@ -6,24 +6,35 @@ using UnityEngine.Playables;
 
 public enum Enemy4State
 {
-    Idle, Fly, VibrateBeforeAttack
+    Idle, Fly, VibrateBeforeAttack, Die
 }
 public class Enemy4 : BaseObject
 {
     public State<Enemy4>[] states;
     public StateMachine<Enemy4> stateMachine;
 
-    public float moveToAttackStanceDistance;
+    [SerializeField] private Enemy4Data _data;
 
     private NavMeshAgent _navMeshAgent;
     private GameObject _target;
+    private E4ExplosionHandler _explosionHandler;
+    private E4DamageHandler _damageHandler;
 
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
+    public E4ExplosionHandler ExplosionHandler => _explosionHandler;
+    public E4DamageHandler DamageHandler => _damageHandler;
 
     protected override void Awake()
     {
         _navMeshAgent = GetComponent<NavMeshAgent>();
+
+        Transform handlerTransform = transform.GetChild(0);
+        _explosionHandler = handlerTransform.GetComponent<E4ExplosionHandler>();
+        _damageHandler = handlerTransform.GetComponent<E4DamageHandler>();
+
+        _explosionHandler.Initialize(_data.ExplosionPrefab);
+        _damageHandler.Initialize(this, _data.MaxHealth);
     }
 
     private void Start()
@@ -38,10 +49,11 @@ public class Enemy4 : BaseObject
 
     public override void SetUp()
     {
-        states = new State<Enemy4>[3];
+        states = new State<Enemy4>[4];
         states[(int)Enemy4State.Idle] = new E4IdleState();
-        states[(int)Enemy4State.Fly] = new E4FlyState();
-        states[(int)Enemy4State.VibrateBeforeAttack] = new E4VibrateBeforeAttackState();
+        states[(int)Enemy4State.Fly] = new E4FlyState(_data.FlyHeight,_data.FlyNormalSpeed,_data.FlySlowSpeed,_data.FlyPitchLerpDuration, _data.MoveToAttackStanceDistance);
+        states[(int)Enemy4State.VibrateBeforeAttack] = new E4VibrateBeforeAttackState(_data.VibrateDuration,_data.VibrateMaxPosAmplitude,_data.VibrateMaxRotAmplitude,_data.VibrateMaxSpeed,_data.VibrateAccelerationPower,_data.VibrateTargetY);
+        states[(int)Enemy4State.Die] = new E4DieState(_data.DieVibrateDuration, _data.DieFallDuration, _data.DieTiltMinAngle, _data.DieTiltMaxAngle, _data.DieSideMoveMin, _data.DieSideMoveMax);
 
         stateMachine = new StateMachine<Enemy4>();
         stateMachine.SetUp(this, states[(int)Enemy3State.Fly]);

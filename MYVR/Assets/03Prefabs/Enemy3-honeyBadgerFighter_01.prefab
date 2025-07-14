@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef0f4e106ceb3c14ebaa064fc46aca07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveToAttackStanceDistance: 10
+  _data: {fileID: 11400000, guid: 0b61245f9525a2a47b8c883875ac364e, type: 2}
 --- !u!1 &2929506332661022157
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 8188680738768758099}
   - component: {fileID: 55250290290992664}
   - component: {fileID: 8588411252114704015}
+  - component: {fileID: 1621789940049389015}
   m_Layer: 0
   m_Name: Handlers
   m_TagString: Untagged
@@ -182,3 +183,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHealth: 5
   _enemy: {fileID: 7913722720114671455}
+--- !u!114 &1621789940049389015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2929506332661022157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b6de819fc478041a8df9416d0433fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

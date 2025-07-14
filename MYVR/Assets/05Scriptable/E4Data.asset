@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0cc5f9c45e6a24419e5b29e9154e2d7, type: 3}
+  m_Name: E4Data
+  m_EditorClassIdentifier: 
+  _explosionPrefab: {fileID: 8658713714081100821, guid: 0fe009cdbd2deca46b54650e8db72797,
+    type: 3}
+  _maxHealth: 999999
+  _moveToAttackStanceDistance: 8
+  _flyHeight: 3
+  _flyNormalSpeed: 2
+  _flySlowSpeed: 0.1
+  _flyPitchLerpDuration: 1
+  _dieVibrateDuration: 0.5
+  _dieFallDuration: 2
+  _dieTiltMinAngle: 15
+  _dieTiltMaxAngle: 45
+  _dieSideMoveMin: 3
+  _dieSideMoveMax: 5
+  _vibrateDuration: 2
+  _vibrateMaxPosAmplitude: 0.03
+  _vibrateMaxRotAmplitude: 1.5
+  _vibrateMaxSpeed: 10
+  _vibrateAccelerationPower: 2.5
+  _vibrateTargetY: 0

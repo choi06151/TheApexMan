@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964de3f362def2d4ab5301c25bbd1054, type: 3}
+  m_Name: E3Data
+  m_EditorClassIdentifier: 
+  _explosionPrefab: {fileID: 8658713714081100821, guid: 0fe009cdbd2deca46b54650e8db72797,
+    type: 3}
+  _maxHealth: 30
+  _moveToAttackStanceDistance: 10
+  _customFlyingY: 5
+  _zigzagAmplitude: 3
+  _zigzagFrequency: 2
+  _maxRollAngle: 20
+  _pitchAngle: 30
+  _preTurnDelay: 0.1
+  _slowSpeed: 0.1
+  _normalSpeed: 5
+  _damping: 2.5
+  _orbitSpeed: 50
+  _orbitHeightAmplitude: 0.5
+  _orbitHeightFrequency: 2
+  _orbitMaxRollAngle: 25
+  _orbitMaxPitchAngle: 15
+  _orbitEnterLerpTime: 1
+  _orbitExitLerpTime: 1
+  _orbitSlowdownDuration: 1.5
+  _orbitRepeatCountMin: 2
+  _orbitRepeatCountMax: 5
+  _orbitDurationMin: 2.5
+  _orbitDurationMax: 4.5
+  _orbitRadiusMin: 8
+  _orbitRadiusMax: 12
+  _moveDownDuration: 1
+  _moveDownHeight: 2
+  _rotateToTargetSpeed: 5
+  _dieVibrateDuration: 0.5
+  _dieFallDuration: 2
+  _dieTiltMinAngle: 15
+  _dieTiltMaxAngle: 45
+  _dieSideMoveMin: 3
+  _dieSideMoveMax: 5
+  _attackMaxTime: 1.5
+  _attackWobbleAmplitude: 0.03
+  _attackWobbleFrequency: 2
+  _attackKnockbackDistance: 0.2
+  _attackKnockbackDuration: 0.1
+  _attackAfterDelay: 1
+  _attackTargetOffset: {x: 0, y: 0.3, z: 0}

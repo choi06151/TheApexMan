@@ -1,24 +1,24 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class E3DamageHandler : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth;
+    private float _maxHealth;
 
-    private float _health;
     private float _curHealth;
-
     private bool _isDamaged;
+    private bool _isDead;
+    private Enemy3 _enemy;
+
     public bool IsDamaged => _isDamaged;
+    public bool IsDead => _isDead;
 
-    [SerializeField] private Enemy3 _enemy;
-
-
-    private void Awake()
+    public void Initialize(Enemy3 enemy, float maxHealth)
     {
-        _health = _maxHealth;
-        _curHealth = _health;
+        _enemy = enemy;
+        _maxHealth = maxHealth;
+        _curHealth = _maxHealth;
     }
 
     private void Update()
@@ -39,14 +39,14 @@ public class E3DamageHandler : MonoBehaviour
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
 
-        //ªÁ∏¡ ¿Ã∫•∆Æ ¿€º∫ øπ¡§
-        if (_curHealth <= 0f)
+        if (_curHealth <= 0f && !_isDead)
         {
-            Debug.Log("ªÁ∏¡¿ÃøÎ~~!");
+            _isDead = true;
+            _enemy.ChangeState(Enemy3State.Die);
+            return;
         }
-        else
-        {
+
+        if (!_isDead)
             _isDamaged = true;
-        }
     }
 }
