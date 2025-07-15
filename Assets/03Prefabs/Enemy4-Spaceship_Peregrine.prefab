@@ -29666,9 +29666,9 @@ GameObject:
   - component: {fileID: 1866248925282844833}
   - component: {fileID: 7602308056197246156}
   - component: {fileID: 5947010137704276366}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy4-Spaceship_Peregrine
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29683,7 +29683,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -0, y: 4.01, z: 17.44}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5680666403393331302}
@@ -29767,7 +29767,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300002, guid: d80f728711b752d4e9674f2edff130f3, type: 3}
 --- !u!114 &7602308056197246156

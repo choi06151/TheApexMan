@@ -62,7 +62,7 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 1
-  m_CustomRenderQueue: 2225
+  m_CustomRenderQueue: 0
   stringTagMap:
     MotionVector: User
   disabledShaderPasses:
@@ -331,7 +331,7 @@ Material:
     - _Panner_speed: 0.1
     - _Power: 6
     - _QueueControl: 1
-    - _QueueOffset: 0
+    - _QueueOffset: -50
     - _RayTracing: 0
     - _ReceivesSSR: 1
     - _ReceivesSSRTransparent: 0

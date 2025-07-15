@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Meta.XR.MRUtilityKit;
+using UnityEngine.AI;
 
 public class SpaceMappingController : MonoBehaviour
 {
@@ -152,6 +153,9 @@ public class SpaceMappingController : MonoBehaviour
                 cube.transform.localScale = Vector3.one * step;
                 cube.tag = "SceneCube";
 
+             
+
+                
                 if (cubeMaterial != null)
                     cube.GetComponent<Renderer>().material = cubeMaterial;
 
@@ -195,6 +199,13 @@ public class SpaceMappingController : MonoBehaviour
                 cube.transform.position = pos;
                 cube.transform.localScale = Vector3.one * cubeSize;
                 cube.tag = "SceneCube";
+                
+                NavMeshObstacle obstacle = cube.AddComponent<NavMeshObstacle>();
+                obstacle.carving = true;
+                obstacle.carveOnlyStationary = false;
+                obstacle.shape = NavMeshObstacleShape.Box;
+                obstacle.center=new Vector3(0f, 2f, 0f);
+                obstacle.size = new Vector3(0.2f, 0.2f, 0.2f);
                 
                 if (cubeMaterial != null)
                     cube.GetComponent<Renderer>().material = cubeMaterial;

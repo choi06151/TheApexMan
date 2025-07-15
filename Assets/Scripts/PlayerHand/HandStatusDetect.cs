@@ -71,8 +71,8 @@ public class HandStatusDetectScript : MonoBehaviour
     void Update()
     {
 
-        if (!_isMakeAble) //제작 불가상태 
-            return;
+        //if (!_isMakeAble) //제작 불가상태 
+            //return;
 
 
         if (0.5 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Index) &&
@@ -173,7 +173,7 @@ public class HandStatusDetectScript : MonoBehaviour
 
 
         float distance = Vector3.Distance(leftHandWrist.position, rightHandWrist.position);
-        RigTest.instance.callDebug(_leftIndex + "\n" + _leftMiddle + "\n" + _leftRing + "\n" + _leftDetectedGesture);
+     
         if (_leftDetectedGesture == HandGesture.Fist && _rightDetectedGesture == HandGesture.Fist && distance <= 0.14f)
         {
             _distanceTimer += Time.deltaTime;

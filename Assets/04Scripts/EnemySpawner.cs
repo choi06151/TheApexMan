@@ -121,4 +121,37 @@ public class EnemySpawner : MonoBehaviour
         Boss2 boss2 = b2Clone.GetComponent<Boss2>();
         boss2.Initialize(_player);
     }
+
+    public void SpawnEnemy(int type) // CJW 제작 임시 생성
+    {
+        switch (type)
+        {
+            case 0:
+                SpawnEnemy1AtRandomSpawnPosition();
+                break;
+            case 1:
+                SpawnEnemy2AtRandomSpawnPosition();
+                break;
+            case 2:
+                SpawnEnemy3AtRandomSpawnPosition();
+                break;
+            case 3:
+                SpawnEnemy4AtRandomSpawnPosition();
+                break;
+            case 4:
+                SpawnEnemy5AtRandomSpawnPosition();
+                break;
+            case 5:
+                SpawnEnemy6AtRandomSpawnPosition();
+                break;
+            case 6:
+                SpawnBoss1AtRandomSpawnPosition();
+                break;
+            case 7:
+                SpawnBoss2AtRandomSpawnPosition();
+                break;
+            
+            
+        }
+    }
 }

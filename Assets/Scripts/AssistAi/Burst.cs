@@ -31,9 +31,10 @@ public class Burst : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Enemy")
+        if (other.CompareTag("Enemy"))
         {
-            Destroy(other);
+            
+            Destroy(other.gameObject);
         }
     }
 }

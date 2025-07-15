@@ -184,7 +184,6 @@ public class AssistAIController : MonoBehaviour
     public void ClearRoom()
     {
         Instantiate(roomClearer,transform.position,Quaternion.identity);
-       
     }
     
     private void OnTriggerEnter(Collider other)

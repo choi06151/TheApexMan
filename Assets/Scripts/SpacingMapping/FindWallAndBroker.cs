@@ -14,7 +14,7 @@ public class FindWallAndBroker : MonoBehaviour
     public GameObject explosionEffect;
     
     [Header("표면으로부터의 오프셋")] 
-    public float offsetFromWall = 0.01f;
+    public float offsetFromWall = 0;
 
     public static FindWallAndBroker Instance { get; private set; }
 
@@ -58,7 +58,7 @@ public class FindWallAndBroker : MonoBehaviour
                     out var normal))
             {
                 Vector3 finalPos = pos + normal * offsetFromWall;
-                finalPos.y = 0.2f;
+                finalPos.y = -0.2f;
                 Quaternion rot = Quaternion.LookRotation(-normal);
 
                 // 👇 코루틴으로 벽 폭발 시퀀스 실행

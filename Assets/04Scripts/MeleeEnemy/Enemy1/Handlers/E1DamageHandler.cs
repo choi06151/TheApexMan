@@ -42,6 +42,7 @@ public class E1DamageHandler : MonoBehaviour, IDamageable
 
     public void GetDamaged(float damage)
     {
+        
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
 
@@ -51,7 +52,7 @@ public class E1DamageHandler : MonoBehaviour, IDamageable
             _enemy.ChangeState(Enemy1State.Die);
             return;
         }
-
+        Debug.Log(_curHealth);
         if (!_avoidHandler.IsAvoid && !_isDead)
             _isDamaged = true;
     }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -20,11 +21,6 @@ public class GameManager : MonoBehaviour
         Normal,
         Hard,
     }
-    public enum TraitType
-    {
-        Apply,
-        Core
-    }
     
     public enum StageType
     {
@@ -43,27 +39,28 @@ public class GameManager : MonoBehaviour
     {
         public StageType stageType;
         public EnemySpawnType enemySpawnType;
-        public TraitType traitType;
         public float timeLimit = 90f;
         public float spawnInterval = 5f;
-        public List<GameObject> enemyPrefabs;
-        public GameObject bossPrefab;
+        public List <int> enemyIdx;
     }
 
     public static GameManager instance { get; private set; }
 
     public GameState CurrentState { get; private set; }
     
+    [Header("Player UISettings")]
+    public TextMeshProUGUI percentText;
+    public GameObject percentBar;
+    public GameObject hpUI;
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
-    public TraitType traitType;
     public int currentStage = 1;
     public int maxStage = 8;
 
     [Header("Spawn Settings")]
-    public List<Transform> breakWallPoint = new List<Transform>();        // 일반 적 스폰 위치들
-    public Transform bossSpawnPoint;            // 보스 전용 위치
-
+    public List<Transform> breakWallPoint = new List<Transform>();        // 일반 적 스폰 위치들// 보스 전용 위치
+    public EnemySpawner enemyspawner; 
+        
     private float stageTimer = 0f;
     private bool bossDefeated = false;
     private bool _isFirstConneted;
@@ -86,7 +83,7 @@ public class GameManager : MonoBehaviour
     {
         playerData=GetComponent<PlayerData>();
         
-        SetState(GameState.WaitingToStart);
+        //SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
@@ -123,7 +120,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleWaitingToStart()
     {
-        WatchController.Instance.SetCanOnHandStatusAll(true);
+        WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성 불가능 
         if (_isFirstConneted)
         {
@@ -132,7 +129,7 @@ public class GameManager : MonoBehaviour
         else
         {
             _isFirstConneted = true;
-            //DialogueText.Instance.ShowDialogue(0);
+            DialogueText.Instance.ShowDialogue(0);
         }
        
         
@@ -154,6 +151,11 @@ public class GameManager : MonoBehaviour
         // 시작 연출
         OffBarrier();
         
+        percentText.text = currentStage+"라운드";
+        percentText.GetComponent<UITextMeshTypeWriter>().startText();
+        
+        percentBar.SetActive(true);
+        hpUI.SetActive(true);
         yield return new WaitForSeconds(3f);
         SetState(GameState.Playing);
     }
@@ -169,7 +171,7 @@ public class GameManager : MonoBehaviour
         if (stage.enemySpawnType == EnemySpawnType.RandomWave)
             StartCoroutine(RandomWaveRoutine(stage));
         else if (stage.enemySpawnType == EnemySpawnType.BossOnly)
-            SpawnBoss(stage.bossPrefab);
+            SpawnBoss(stage);
 
         // 종료 조건 처리
         if (stage.stageType == StageType.Timed)
@@ -202,6 +204,8 @@ public class GameManager : MonoBehaviour
             }
             case 5:
             {
+                FindWallAndBroker.Instance.BreakWall();
+                FindWallAndBroker.Instance.BreakWall();
                 break;
             }
             case 6:
@@ -252,36 +256,33 @@ public class GameManager : MonoBehaviour
     {
         while (CurrentState == GameState.Playing)
         {
-            if (stage.enemyPrefabs.Count > 0 && breakWallPoint.Count > 0)
+            if ( breakWallPoint.Count > 0&&stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
             {
-                int enemyIndex = Random.Range(0, stage.enemyPrefabs.Count);
-                int spawnIndex = Random.Range(0, breakWallPoint.Count);
-
-                GameObject enemy = stage.enemyPrefabs[enemyIndex];
-                Vector3 spawnPos = breakWallPoint[spawnIndex].position;
-
-                Instantiate(enemy, spawnPos, Quaternion.identity);
+                int randomIndex = Random.Range(0, stage.enemyIdx.Count);
+                int randomValue = stage.enemyIdx[randomIndex];
+                enemyspawner.SpawnEnemy(randomValue);
             }
 
             yield return new WaitForSeconds(stage.spawnInterval);
         }
     }
 
-    private void SpawnBoss(GameObject bossPrefab)
+    private void SpawnBoss(StageInfo stage)
     {
-        if (bossPrefab != null && bossSpawnPoint != null)
+        if ( breakWallPoint.Count > 0&&stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
         {
-            Instantiate(bossPrefab, bossSpawnPoint.position, Quaternion.identity);
-        }
-        else
-        {
-            Debug.LogWarning("보스 프리팹 또는 스폰 위치가 설정되지 않았습니다.");
+            int randomIndex = Random.Range(0, stage.enemyIdx.Count);
+            int randomValue = stage.enemyIdx[randomIndex];
+            enemyspawner.SpawnEnemy(randomValue);
         }
     }
 
     private void EndStage()
     {
+        percentBar.SetActive(false);
+        percentText.text = "특성칩을 선택하세요";
         
+        percentText.GetComponent<UITextMeshTypeWriter>().startText();
         OnBarrier();
         if (currentStage < maxStage)
         {

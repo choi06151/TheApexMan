@@ -168,7 +168,7 @@ public class WeaponControl : MonoBehaviour
                 _leftSpawnedWeapon.transform.SetParent(leftThrowObjectSlot.transform);
                 PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.ThrowObject;
                 
-                if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.MakeBonusThrow, true)||true)
+                if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.MakeBonusThrow, true))
                 {
                     GameObject extraWeapon = Instantiate(data.prefab);
                     extraWeapon.transform.position = _leftSpawnedWeapon.transform.position + new Vector3(0.004f, 0.003f, 0);
@@ -204,7 +204,7 @@ public class WeaponControl : MonoBehaviour
                 _rightSpawnedWeapon.transform.SetParent(rightThrowObjectSlot.transform);
                 PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.ThrowObject;
                 
-                if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.MakeBonusThrow, false)||true)
+                if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.MakeBonusThrow, false))
                 {
                     GameObject extraWeapon = Instantiate(data.prefab);
                     extraWeapon.transform.position = _rightSpawnedWeapon.transform.position + new Vector3(0.004f,  0.003f, 0);
@@ -318,6 +318,8 @@ public class WeaponControl : MonoBehaviour
             }
             else if (isLeftHand&&weaponType==PlayerStatus.WeaponType.ShortSword) //단검 이펙트 세팅 추가 원할때  왼손
             {
+                if (_leftSpawnedWeapon == null)
+                    return;
                 switch (level)
                 {
                     case 0:
@@ -359,6 +361,8 @@ public class WeaponControl : MonoBehaviour
             }
             else if (!isLeftHand&&weaponType==PlayerStatus.WeaponType.ShortSword)  //오른손
             {
+                if (_rightSpawnedWeapon == null)
+                    return;
                 switch (level)
                 {
                     case 0:

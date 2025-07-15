@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class SceneMeshCutterApplier : MonoBehaviour
 {
@@ -29,7 +30,7 @@ public class SceneMeshCutterApplier : MonoBehaviour
             return;
 
         GameObject cube = other.gameObject;
-
+        Destroy(cube.GetComponent<NavMeshObstacle>());
         // ✅ 복제 생성
         GameObject replica = GameObject.CreatePrimitive(PrimitiveType.Cube);
         replica.transform.position = cube.transform.position;

@@ -749,7 +749,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 8558219793739017484, guid: 7e6cc67697911264599c59a8dfc30491, type: 3}
+  - {fileID: 2100000, guid: 9a2ee52363bc72f48996b284a50889b8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2963,9 +2963,9 @@ GameObject:
   - component: {fileID: 2249381721884020525}
   - component: {fileID: 4195306208393378204}
   - component: {fileID: 8579966758555176358}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy5-SKM_SciFiTrooperGirlV2
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3022,7 +3022,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 7952342373064420668}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -3054,8 +3054,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.3
-  m_Height: 2
+  m_Radius: 0.25
+  m_Height: 1.6
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &2249381721884020525

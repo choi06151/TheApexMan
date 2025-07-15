@@ -28,4 +28,11 @@ public class UITextMeshTypeWriter : MonoBehaviour
 	
 
 	}
+
+	public void startText()
+	{
+		story = txt.text;
+		txt.text = "";
+		StartCoroutine("PlayText");
+	}
 }

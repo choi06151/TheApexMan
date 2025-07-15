@@ -3136,9 +3136,9 @@ GameObject:
   - component: {fileID: 4535125251811092160}
   - component: {fileID: 4714301108689841373}
   - component: {fileID: 4466963696029686281}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Enemy2-SK_Sci-FI_Trooper_Man_v.1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3194,7 +3194,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 8686975592193755925}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -3226,8 +3226,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.3
-  m_Height: 2
+  m_Radius: 0.25
+  m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &4535125251811092160

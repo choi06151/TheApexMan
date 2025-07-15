@@ -152,7 +152,7 @@ public class DamageController : MonoBehaviour
         
         Debug.Log(result.ToString());
         Collider col = target.GetComponent<Collider>();
-        float offsetY = 0.1f;
+        float offsetY = 0f;
         Vector3 spawnPos;
         if (col != null)
         {
@@ -180,8 +180,9 @@ public class DamageController : MonoBehaviour
             //흡수 칩을 가지고있다면 
             stat.getHp(result*0.5f);
         }
+        target.GetComponentInChildren<IDamageable>().GetDamaged(result);
+        //Destroy(target.gameObject);
         
-      
     }
     public void OnLongEnhancer( )
     {
