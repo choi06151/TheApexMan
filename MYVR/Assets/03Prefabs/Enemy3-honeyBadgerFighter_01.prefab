@@ -121,6 +121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _data: {fileID: 11400000, guid: 0b61245f9525a2a47b8c883875ac364e, type: 2}
+  _handlerTransform: {fileID: 8188680738768758099}
 --- !u!1 &2929506332661022157
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,8 +182,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f493b647b11b1a4980f305e6ada796a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 5
-  _enemy: {fileID: 7913722720114671455}
 --- !u!114 &1621789940049389015
 MonoBehaviour:
   m_ObjectHideFlags: 0

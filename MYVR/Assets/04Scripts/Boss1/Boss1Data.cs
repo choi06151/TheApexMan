@@ -61,6 +61,8 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private int _kneelShootCount = 3;
     [SerializeField] private float _bulletParringExistTime = 1f;
     [SerializeField] private float _shootDelay = 0.633f;
+    [SerializeField] private Vector3 _standShootTargetOffset = new Vector3(0, 0.3f, 0);
+    [SerializeField] private Vector3 _kneelShootTargetOffset = new Vector3(0, 0.3f, 0);
 
     public float MinWaitTime => _minWaitTime;
     public float MaxWaitTime => _maxWaitTime;
@@ -85,6 +87,8 @@ public class Boss1Data : ScriptableObject
     public int KneelShootCount => _kneelShootCount;
     public float BulletParringExistTime => _bulletParringExistTime;
     public float ShootDelay => _shootDelay;
+    public Vector3 StandShootTargetOffset => _standShootTargetOffset;
+    public Vector3 KneelShootTargetOffset => _kneelShootTargetOffset;
     public float JumpAttackFirstRot => _jumpAttackFirstRot;
     public Vector3 JumpAttackFirstAddPos => _jumpAttackFirstAddPos;
     public float JumpAttackSecondRot => _jumpAttackSecondRot;

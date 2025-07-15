@@ -14,12 +14,14 @@ public class Enemy4 : BaseObject
     public StateMachine<Enemy4> stateMachine;
 
     [SerializeField] private Enemy4Data _data;
+    [SerializeField] private Transform _handlerTransform;
 
     private NavMeshAgent _navMeshAgent;
     private GameObject _target;
     private E4ExplosionHandler _explosionHandler;
     private E4DamageHandler _damageHandler;
 
+    public Transform HandlerTransform => _handlerTransform;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
     public E4ExplosionHandler ExplosionHandler => _explosionHandler;
@@ -29,9 +31,8 @@ public class Enemy4 : BaseObject
     {
         _navMeshAgent = GetComponent<NavMeshAgent>();
 
-        Transform handlerTransform = transform.GetChild(0);
-        _explosionHandler = handlerTransform.GetComponent<E4ExplosionHandler>();
-        _damageHandler = handlerTransform.GetComponent<E4DamageHandler>();
+        _explosionHandler = _handlerTransform.GetComponent<E4ExplosionHandler>();
+        _damageHandler = _handlerTransform.GetComponent<E4DamageHandler>();
 
         _explosionHandler.Initialize(_data.ExplosionPrefab);
         _damageHandler.Initialize(this, _data.MaxHealth);

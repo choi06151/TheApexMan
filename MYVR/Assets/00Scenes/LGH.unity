@@ -121,7 +121,7 @@ NavMeshSettings:
     preserveTilesOutsideBounds: 0
     debug:
       m_Flags: 0
-  m_NavMeshData: {fileID: 23800000, guid: 27c14f5cde1b8354893cf3ee315da17f, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 79f54a96b6a7d8e4082166c20f054fa3, type: 2}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0

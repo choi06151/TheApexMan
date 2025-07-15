@@ -1,4 +1,4 @@
-<mxfile host="Electron" modified="2025-07-04T14:19:03.129Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.0 Chrome/114.0.5735.289 Electron/25.8.3 Safari/537.36" etag="Zl4Ligrm8mQpjho4yGSb" version="22.0.0" type="device">
+<mxfile host="Electron" modified="2025-07-15T14:28:20.235Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.0 Chrome/114.0.5735.289 Electron/25.8.3 Safari/537.36" etag="xC2XGgzOOqx0FagTl5GD" version="22.0.0" type="device">
   <diagram name="페이지-1" id="h5bfMNEdk9xgeyMd59FJ">
     <mxGraphModel dx="2476" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
@@ -392,6 +392,9 @@
         </mxCell>
         <mxCell id="vcFIUHoTRt7WKS2jnPA--1" value="보스1&lt;br&gt;쏘다가 근접공격 전환&lt;br&gt;페이즈&lt;br&gt;&lt;br&gt;1페이즈&lt;br&gt;표창으로 상대함.&lt;br&gt;플레이어가 표창을 던지면 일정 확률로 회피&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="-1410" y="420" width="260" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lRko4Nw6sfYqFwhotoyL-1" value="문제1&lt;br&gt;무한회전 문제&lt;br&gt;엘리트,상급형 리타겟팅&lt;br&gt;드론 속도 조절&lt;br&gt;적들 대기 상태 제작&lt;br&gt;보스2 공격태세 거리 조절" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-1410" y="920" width="260" height="470" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -15,6 +15,7 @@ public class Enemy3 : BaseObject
     public StateMachine<Enemy3> stateMachine;
 
     [SerializeField] private Enemy3Data _data;
+    [SerializeField] private Transform _handlerTransform;
 
     private NavMeshAgent _navMeshAgent;
     private GameObject _target;
@@ -22,6 +23,7 @@ public class Enemy3 : BaseObject
     private E3ShootHandler _shootHandler;
     private E3DamageHandler _damageHandler;
 
+    public Transform HandlerTransform => _handlerTransform;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
     public E3ShootHandler ShootHandler => _shootHandler;
@@ -32,10 +34,9 @@ public class Enemy3 : BaseObject
     {
         _navMeshAgent = GetComponent<NavMeshAgent>();
 
-        Transform handlerTransform = transform.GetChild(0);
-        _shootHandler = handlerTransform.GetComponent<E3ShootHandler>();
-        _explosionHandler = handlerTransform.GetComponent<E3ExplosionHandler>();
-        _damageHandler = handlerTransform.GetComponent<E3DamageHandler>();
+        _shootHandler = _handlerTransform.GetComponent<E3ShootHandler>();
+        _explosionHandler = _handlerTransform.GetComponent<E3ExplosionHandler>();
+        _damageHandler = _handlerTransform.GetComponent<E3DamageHandler>();
 
         _explosionHandler.Initialize(_data.ExplosionPrefab);
         _damageHandler.Initialize(this, _data.MaxHealth);

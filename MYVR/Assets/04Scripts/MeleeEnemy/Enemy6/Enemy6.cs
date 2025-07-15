@@ -14,6 +14,7 @@ public class Enemy6 : BaseObject
     public StateMachine<Enemy6> _stateMachine;
 
     [SerializeField] private Enemy6Data _data;
+    [SerializeField] private Transform _handlerTransform;
 
     private Animator _animator;
     private NavMeshAgent _navMeshAgent;
@@ -25,6 +26,7 @@ public class Enemy6 : BaseObject
     private E6DamageHandler _damageHandler;
     private E6ExplosionHandler _explosionHandler;
 
+    public Transform HandlerTransform => _handlerTransform;
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
@@ -39,12 +41,11 @@ public class Enemy6 : BaseObject
         _navMeshAgent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
 
-        Transform handlerTransform = transform.GetChild(1);
-        _stunHandler = handlerTransform.GetComponent<E6StunHandler>();
-        _attackTimeHandler = handlerTransform.GetComponent<E6AttackTimeHandler>();
-        _avoidHandler = handlerTransform.GetComponent<E6AvoidHandler>();
-        _damageHandler = handlerTransform.GetComponent<E6DamageHandler>();
-        _explosionHandler = handlerTransform.GetComponent<E6ExplosionHandler>();
+        _stunHandler = _handlerTransform.GetComponent<E6StunHandler>();
+        _attackTimeHandler = _handlerTransform.GetComponent<E6AttackTimeHandler>();
+        _avoidHandler = _handlerTransform.GetComponent<E6AvoidHandler>();
+        _damageHandler = _handlerTransform.GetComponent<E6DamageHandler>();
+        _explosionHandler = _handlerTransform.GetComponent<E6ExplosionHandler>();
 
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);

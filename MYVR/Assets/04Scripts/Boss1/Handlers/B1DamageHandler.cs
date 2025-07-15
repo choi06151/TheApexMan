@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class B1DamageHandler : MonoBehaviour
+public class B1DamageHandler : MonoBehaviour, IDamageable
 {
     private float _maxHealth;
     private float _curHealth;

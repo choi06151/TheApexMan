@@ -143,6 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _data: {fileID: 11400000, guid: 6f7a7c1eeeff2cd41b8c6d54dda8b4aa, type: 2}
+  _handlerTransform: {fileID: 5717678488634386109}
 --- !u!136 &4468679045564982235
 CapsuleCollider:
   m_ObjectHideFlags: 0

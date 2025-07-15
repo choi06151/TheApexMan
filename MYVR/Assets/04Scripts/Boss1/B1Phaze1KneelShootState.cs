@@ -8,6 +8,7 @@ public class B1Phaze1KneelShootState : State<Boss1>
     private float _aimStart = 0.1f;
     private float _aimEnd = 0.433f;
     private int _shootCount = 3;
+    private Vector3 _targetOffset;
 
     private int _curShootCount;
     private float _curTime;
@@ -27,12 +28,13 @@ public class B1Phaze1KneelShootState : State<Boss1>
     }
     private PhaseStep _step;
 
-    public B1Phaze1KneelShootState(float parringExistTime, float kneelShootWaitTime, int shootCount, float shootDelay)
+    public B1Phaze1KneelShootState(float parringExistTime, float kneelShootWaitTime, int shootCount, float shootDelay, Vector3 targetOffset)
     {
         _parringExistTime = parringExistTime;
         _waitBeforeShoot = kneelShootWaitTime;
         _shootCount = shootCount;
         _shootDelay = shootDelay;
+        _targetOffset = targetOffset;
     }
 
     public override void Enter(Boss1 enemy)
@@ -118,7 +120,7 @@ public class B1Phaze1KneelShootState : State<Boss1>
             LookAtTarget(enemy);
 
             Vector3 from = enemy.RifleShootPos.position;
-            Vector3 to = enemy.Target.transform.position;
+            Vector3 to = enemy.Target.transform.position + _targetOffset;
             to.y -= 0.1f;
 
             _midPoint = Vector3.Lerp(from, to, 0.5f);

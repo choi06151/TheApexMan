@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class E1StunHandler : MonoBehaviour
+public class E1StunHandler : MonoBehaviour, IStunable
 {
     private Coroutine _stunCoroutine;
     private bool _isStunned = false;

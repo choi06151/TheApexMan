@@ -19,16 +19,19 @@ public class Boss2 : BaseObject
     public StateMachine<Boss2> _stateMachine;
 
     [SerializeField] private Boss2Data _data;
+    [SerializeField] private Transform _handlerTransform;
+
     private Animator _animator;
     private NavMeshAgent _navMeshAgent;
 
-    [SerializeField] private GameObject _target;
+    private GameObject _target;
     private B2StunHandler _stunHandler;
     private B2AttackTimeHandler _attackTimeHandler;
     private B2AvoidHandler _avoidHandler;
     private B2DamageHandler _damageHandler;
     private Boss2Phaze _boss2Phaze;
 
+    public Transform HandlerTransform => _handlerTransform;
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
@@ -43,11 +46,10 @@ public class Boss2 : BaseObject
         _navMeshAgent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
 
-        Transform handlerTransform = transform.GetChild(1);
-        _stunHandler = handlerTransform.GetComponent<B2StunHandler>();
-        _attackTimeHandler = handlerTransform.GetComponent<B2AttackTimeHandler>();
-        _avoidHandler = handlerTransform.GetComponent<B2AvoidHandler>();
-        _damageHandler = handlerTransform.GetComponent<B2DamageHandler>();
+        _stunHandler = _handlerTransform.GetComponent<B2StunHandler>();
+        _attackTimeHandler = _handlerTransform.GetComponent<B2AttackTimeHandler>();
+        _avoidHandler = _handlerTransform.GetComponent<B2AvoidHandler>();
+        _damageHandler = _handlerTransform.GetComponent<B2DamageHandler>();
 
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinAttackCoolTime, _data.MaxAttackCoolTime);

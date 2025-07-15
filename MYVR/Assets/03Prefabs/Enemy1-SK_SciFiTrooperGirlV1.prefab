@@ -2647,6 +2647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _data: {fileID: 11400000, guid: 9f24d9d43d6d4f6489fe0f5b00d688fb, type: 2}
+  _handlerTransform: {fileID: 1672384833697635452}
 --- !u!1 &6459145513767853057
 GameObject:
   m_ObjectHideFlags: 0

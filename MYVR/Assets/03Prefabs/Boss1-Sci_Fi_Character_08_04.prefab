@@ -4363,6 +4363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _data: {fileID: 11400000, guid: 53292babbabcb31449c91b32856b6aed, type: 2}
+  _handlerTransform: {fileID: 4860548651089506142}
   _target: {fileID: 0}
   _rifleShootPos: {fileID: 4313508042595980284}
 --- !u!114 &995295436962371541

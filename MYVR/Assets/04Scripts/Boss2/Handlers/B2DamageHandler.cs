@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class B2DamageHandler : MonoBehaviour
+public class B2DamageHandler : MonoBehaviour, IDamageable
 {
     private float _maxHealth;
     private float _curHealth;

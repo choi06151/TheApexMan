@@ -17,17 +17,19 @@ public class Boss1 : BaseObject
     public StateMachine<Boss1> _stateMachine;
 
     [SerializeField] private Boss1Data _data;
+    [SerializeField] private Transform _handlerTransform;
 
     private Animator _animator;
     private NavMeshAgent _navMeshAgent;
 
-    [SerializeField] private GameObject _target;
+    private GameObject _target;
     [SerializeField] private Transform _rifleShootPos;
     private B1AvoidHandler _avoidHandler;
     private B1DamageHandler _damageHandler;
     private B1ShootHandler _shootHandler;
     private Boss1Phaze _boss1Phaze;
 
+    public Transform HandlerTransform => _handlerTransform;
     public Transform RifleShootPos => _rifleShootPos;
     public Animator Animator => _animator;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
@@ -42,11 +44,10 @@ public class Boss1 : BaseObject
         _navMeshAgent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
 
-        Transform handlerTransform = transform.GetChild(1);
-        _avoidHandler = handlerTransform.GetComponent<B1AvoidHandler>();
-        _damageHandler = handlerTransform.GetComponent<B1DamageHandler>();
-        _shootHandler = handlerTransform.GetComponent<B1ShootHandler>();
-        
+        _avoidHandler = _handlerTransform.GetComponent<B1AvoidHandler>();
+        _damageHandler = _handlerTransform.GetComponent<B1DamageHandler>();
+        _shootHandler = _handlerTransform.GetComponent<B1ShootHandler>();
+
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount);
         _damageHandler.Initialize(this, _data.MaxHealth);
         _shootHandler.Initialize(_data.BulletPrefab);
@@ -68,8 +69,8 @@ public class Boss1 : BaseObject
         _states[(int)Boss1State.Phaze1Idle] = new B1Phaze1IdleState();
         _states[(int)Boss1State.Phaze1Walk] = new B1Phaze1WalkState(_data.Phase1WalkSpeed, _data.Phase1MoveToAttackStanceDistance);
         _states[(int)Boss1State.Phaze1AttackStance] = new B1Phaze1AttackStanceState(_data.Phase1AttackStanceSpeed, _data.Phase1ShootDistance, _data.Phase1AttackStanceToWalkDistance);
-        _states[(int)Boss1State.Phaze1StandShoot] = new B1Phaze1StandShootState(_data.ShootParringExistTime, _data.StandShootDelay, _data.StandShootCount, _data.ShootDelay);
-        _states[(int)Boss1State.Phaze1KneelShoot] = new B1Phaze1KneelShootState(_data.ShootParringExistTime, _data.KneelShootDelay, _data.KneelShootCount, _data.ShootDelay);
+        _states[(int)Boss1State.Phaze1StandShoot] = new B1Phaze1StandShootState(_data.ShootParringExistTime, _data.StandShootDelay, _data.StandShootCount, _data.ShootDelay, _data.StandShootTargetOffset);
+        _states[(int)Boss1State.Phaze1KneelShoot] = new B1Phaze1KneelShootState(_data.ShootParringExistTime, _data.KneelShootDelay, _data.KneelShootCount, _data.ShootDelay, _data.KneelShootTargetOffset);
         _states[(int)Boss1State.Phaze1Roll] = new B1Phaze1RollState();
         _states[(int)Boss1State.Damaged] = new B1DamagedState();
         _states[(int)Boss1State.PhazeChange] = new B1PhazeChangeState();

@@ -16,11 +16,9 @@ MonoBehaviour:
   _maxWaitTime: 5
   _maxDamagedAvoidCount: 5
   _minDamagedAvoidCount: 2
-  _maxAttackAvoidCount: 0
-  _minAttackAvoidCount: 0
-  _maxHealth: 100
   _bulletPrefab: {fileID: 6811060780871579468, guid: e325d4ad4ff66ef47b5ffa30d85a5387,
     type: 3}
+  _maxHealth: 100
   _phase1MoveToAttackStanceDistance: 10
   _phase2MoveToAttackStanceDistance: 4
   _phase1AttackStanceToWalkDistance: 12
@@ -91,4 +89,5 @@ MonoBehaviour:
   _kneelShootCount: 3
   _bulletParringExistTime: 0.8
   _shootDelay: 0.633
-  _stunTime: 2
+  _standShootTargetOffset: {x: 0, y: 0.4, z: 0}
+  _kneelShootTargetOffset: {x: 0, y: 0.4, z: 0}
