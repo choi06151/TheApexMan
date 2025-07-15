@@ -132,7 +132,7 @@ public class GameManager : MonoBehaviour
         else
         {
             _isFirstConneted = true;
-            DialogueText.Instance.ShowDialogue(0);
+            //DialogueText.Instance.ShowDialogue(0);
         }
        
         

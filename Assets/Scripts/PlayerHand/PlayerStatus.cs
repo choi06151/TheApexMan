@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.UI;
+using UnityEngine.UI;
 
 public class PlayerStatus : MonoBehaviour
 {
@@ -42,6 +43,8 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField]
     private List<HandUIWeapon> _weaponUILists = new List<HandUIWeapon>();
 
+    public GameObject brokenGlass;
+    
     private void Awake()
     {
 
@@ -277,6 +280,22 @@ public class PlayerStatus : MonoBehaviour
     public float getMaxHpStat()
     {
         return _maxHp;
+    }
+
+    public void SetHpState(float input)
+    {
+        _currentHp = input;
+        hpIndicator.UpdateHp();
+        if (_currentHp <= 0)
+        {
+            Image crackImage = brokenGlass.GetComponent<Image>();
+
+            // 알파를 0.4로 설정
+            Color color = crackImage.color;
+            color.a = 0.4f;
+            crackImage.color = color;
+            //죽음처리
+        }
     }
 
     public float GetCaledDamage(WatchController.WatchType location, WeaponType weaponType)

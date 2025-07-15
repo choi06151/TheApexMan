@@ -167,6 +167,18 @@ public class WeaponControl : MonoBehaviour
             {
                 _leftSpawnedWeapon.transform.SetParent(leftThrowObjectSlot.transform);
                 PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.ThrowObject;
+                
+                if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.MakeBonusThrow, true)||true)
+                {
+                    GameObject extraWeapon = Instantiate(data.prefab);
+                    extraWeapon.transform.position = _leftSpawnedWeapon.transform.position + new Vector3(0.004f, 0.003f, 0);
+                    extraWeapon.transform.rotation = _leftSpawnedWeapon.transform.rotation;
+                    extraWeapon.transform.localScale = _leftSpawnedWeapon.transform.localScale;
+                    extraWeapon.transform.SetParent(_leftSpawnedWeapon.transform);
+                    extraWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.LeftWatch,data.type);
+                    extraWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
+                }
+                
             }
             else
             {
@@ -180,7 +192,7 @@ public class WeaponControl : MonoBehaviour
             
             _leftSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.LeftWatch,data.type);
             _leftSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
-
+            
         }
         else //오른손 무기 생성일때
         {
@@ -191,6 +203,17 @@ public class WeaponControl : MonoBehaviour
             {
                 _rightSpawnedWeapon.transform.SetParent(rightThrowObjectSlot.transform);
                 PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.ThrowObject;
+                
+                if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.MakeBonusThrow, false)||true)
+                {
+                    GameObject extraWeapon = Instantiate(data.prefab);
+                    extraWeapon.transform.position = _rightSpawnedWeapon.transform.position + new Vector3(0.004f,  0.003f, 0);
+                    extraWeapon.transform.rotation = _rightSpawnedWeapon.transform.rotation;
+                    extraWeapon.transform.localScale = _rightSpawnedWeapon.transform.localScale;
+                    extraWeapon.transform.SetParent(_rightSpawnedWeapon.transform);
+                    extraWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.RightWatch,data.type);
+                    extraWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
+                }
             }
             else
             {
@@ -203,7 +226,9 @@ public class WeaponControl : MonoBehaviour
             _rightSpawnedWeapon.transform.localPosition = data.rightPosOffset;
             _rightSpawnedWeapon.transform.localRotation = data.rightRotOffset;
             _rightSpawnedWeapon.transform.localScale = data.rightScale;
+
             
+
             _rightSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.RightWatch,data.type);
             _rightSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
             
@@ -279,6 +304,97 @@ public class WeaponControl : MonoBehaviour
                 _rightSpawnedWeapon.AddComponent<ThrowObjectControll>().ThrowStart(rightHandVelocity);
                 
                 _rightSpawnedWeapon = null;
+            }
+            
+            
+        }
+
+
+        public void SetSkillEffect(PlayerStatus.WeaponType weaponType,bool isLeftHand,int level)
+        {
+            if (weaponType == PlayerStatus.WeaponType.LongSword) //장검 이펙트 세팅 추가 원할때 
+            {
+                
+            }
+            else if (isLeftHand&&weaponType==PlayerStatus.WeaponType.ShortSword) //단검 이펙트 세팅 추가 원할때  왼손
+            {
+                switch (level)
+                {
+                    case 0:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0);
+                        break;
+                    case 1:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.01f);
+                        break;
+                    case 2:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.02f);
+                        break;
+                    case 3:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.03f);
+                        break;
+                    case 4:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.04f);
+                        break;
+                    case 5:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.05f);
+                        break;
+                    case 6:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.06f);
+                        break;
+                    case 7:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.07f);
+                        break;
+                    case 8:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.08f);
+                        break;
+                    case 9:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.09f);
+                        break;
+                    case 10:
+                        _leftSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.1f);
+                        break;
+                }
+                
+                
+            }
+            else if (!isLeftHand&&weaponType==PlayerStatus.WeaponType.ShortSword)  //오른손
+            {
+                switch (level)
+                {
+                    case 0:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0);
+                        break;
+                    case 1:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.01f);
+                        break;
+                    case 2:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.02f);
+                        break;
+                    case 3:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.03f);
+                        break;
+                    case 4:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.04f);
+                        break;
+                    case 5:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.05f);
+                        break;
+                    case 6:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.06f);
+                        break;
+                    case 7:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.07f);
+                        break;
+                    case 8:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.08f);
+                        break;
+                    case 9:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.09f);
+                        break;
+                    case 10:
+                        _rightSpawnedWeapon.GetComponent<SwordEffectController>().SetEffectScale(0.1f);
+                        break;
+                }
             }
             
             

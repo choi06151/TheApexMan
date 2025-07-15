@@ -2,11 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DamageController : MonoBehaviour
 {
     public GameObject center;
     public GameObject damageIndicator;
+
+    public GameObject CrackGlass;
     
     private float _LlastAttackTime = -10f; //단검 
     private int _LcomboCount = 0;
@@ -33,15 +36,50 @@ public class DamageController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        _RShortComboOn = true;
+        _LShortComboOn = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        // 왼손 단검 콤보 시간 초과시 초기화
+        if (_LcomboCount > 0 && Time.time - _LlastAttackTime > _LcomboTimeWindow)
+        {
+            _LcomboCount = 0;
+            WeaponControl.instance.SetSkillEffect(PlayerStatus.WeaponType.ShortSword,true,_LcomboCount);
+        }
+
+        // 오른손 단검 콤보 시간 초과시 초기화
+        if (_RcomboCount > 0 && Time.time - _RlastAttackTime > _RcomboTimeWindow)
+        {
+            _RcomboCount = 0;
+            WeaponControl.instance.SetSkillEffect(PlayerStatus.WeaponType.ShortSword,false,_RcomboCount);
+        }
+        Debug.Log(_RcomboCount);
+        // 장검 보너스 실시간 증가
+        if (_longEnhancerOn)
+        {
+            float elapsed = Time.time - _longLastAttackTime;
+            float ratio = Mathf.Clamp01(elapsed / _longChargeTime);
+            _longDamageBonus = ratio * _longFullBonus;
+        }
     }
 
+    public void CalculateGetDamage(float input)  //플레이어 데미지 받았을대 - 패링실패시
+    {
+        PlayerStatus.instance.SetHpState(input);
+        Image crackImage = CrackGlass.GetComponent<Image>();
+
+        // 알파를 0.4로 설정
+        Color color = crackImage.color;
+        color.a = 0.4f;
+        crackImage.color = color;
+
+        // 2초 동안 알파를 0으로 페이드 아웃
+        crackImage.DOFade(0f, 2f);
+    }
+    
 
     public void CalculateDamage(float inputDamage,PlayerStatus.WeaponType usingWeapon,WatchController.WatchType location,GameObject target)
     {
@@ -63,17 +101,15 @@ public class DamageController : MonoBehaviour
         {
             if (usingWeapon == PlayerStatus.WeaponType.ShortSword&&_LShortComboOn) // 왼손 단검이라면
             {
-                if (Time.time - _LlastAttackTime <= _LcomboTimeWindow)
-                {
+                
                     _LcomboCount++;
+                    _LlastAttackTime = Time.time;
+                
                     if(_LcomboCount>=10)
                         _LcomboCount=10;
-                }
-                else
-                {
-                    _LcomboCount = 1;
-                }
-                _LlastAttackTime = Time.time;
+                    
+                WeaponControl.instance.SetSkillEffect(PlayerStatus.WeaponType.ShortSword,true,_LcomboCount);
+               
 
                  skillDamage = 1 + (_LcomboCount - 1) * _LcomboDamageIncrease;
                 
@@ -85,21 +121,18 @@ public class DamageController : MonoBehaviour
         }
         else // 오른손에 대한 데미지 계산 
         {
-            if (usingWeapon == PlayerStatus.WeaponType.ShortSword&&_RShortComboOn) // 오른손 단검이라면 또한 특성을 가지고 있다면
+            if (usingWeapon == PlayerStatus.WeaponType.ShortSword && _RShortComboOn) // 오른손 단검이라면 또한 특성을 가지고 있다면
             {
-                if (Time.time - _RlastAttackTime <= _RcomboTimeWindow)
-                {
-                    _RcomboCount++;
-                    
-                    if(_RcomboCount>=10)
-                        _RcomboCount=10;
-                }
-                else
-                {
-                    _RcomboCount = 1;
-                }
-                _RlastAttackTime = Time.time;
 
+                _RcomboCount++;
+                _RlastAttackTime = Time.time;
+                
+                if (_RcomboCount >= 10)
+                    _RcomboCount = 10;
+
+
+                WeaponControl.instance.SetSkillEffect(PlayerStatus.WeaponType.ShortSword, false, _RcomboCount);
+                
                 skillDamage = 1 + (_RcomboCount - 1) * _RcomboDamageIncrease;
             }
             else if(usingWeapon == PlayerStatus.WeaponType.ThrowObject)// 왼손 투척물이라면
@@ -134,7 +167,7 @@ public class DamageController : MonoBehaviour
 
         indicator.GetComponent<DamageIndicator>().InitSet(Mathf.FloorToInt(result));
         
-        center.transform.DOScale(new Vector3(1.2f, 1.2f, 1.2f), 0.1f)
+        center.transform.DOScale(new Vector3(1.2f, 1.2f, 1.2f), 0.1f) // 1.2
             .OnComplete(() =>
             {
                 center.transform.DOScale(Vector3.one, 0.1f);

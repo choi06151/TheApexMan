@@ -101,11 +101,14 @@ public class ThrowObjectControll : MonoBehaviour
 
     public void OnCollisionEnter(Collision  collision)
     {
+        
+        Debug.Log(collision.gameObject.name);
         if (collision.gameObject.CompareTag("Enemy"))
         {
             ContactPoint contact = collision.contacts[0]; 
             GameObject hitEffect=Instantiate(WeaponControl.instance.throwHitEffect, contact.point, Quaternion.LookRotation(contact.normal));
-            Destroy(hitEffect,2);//히트 판정 2초후 알아서 삭제
+            Destroy(hitEffect,1);//히트 판정 2초후 알아서 삭제
+            GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject);
             Destroy(gameObject);
         }
     }

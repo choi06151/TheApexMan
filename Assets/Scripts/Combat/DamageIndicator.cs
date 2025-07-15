@@ -22,19 +22,29 @@ public class DamageIndicator : MonoBehaviour
     }
 
 
-    public void InitSet(int damage) 
+    public void InitSet(int damage)
     {
         text.text = damage.ToString();
 
         // 처음 scale 0
         transform.localScale = Vector3.zero;
 
+        // 플레이어(카메라) 위치 가져오기
+        Vector3 playerPosition = Camera.main.transform.position;
+
+        // 거리 계산
+        float distance = Vector3.Distance(transform.position, playerPosition);
+
+        // 거리에 따라 scale 계산
+        float scale = Mathf.Lerp(0.5f, 6f, distance / 15f);
+        scale = Mathf.Clamp(scale, 0.5f, 6f);
+
         // 스케일 키우기
-        transform.DOScale(0.5f, 2f);
+        transform.DOScale(scale, 2f);
 
         // XZ 살짝 랜덤
-        float randomX = Random.Range(-0.03f, 0.03f);
-        float randomZ = Random.Range(-0.03f, 0.03f);
+        float randomX = Random.Range(-0.1f, 0.1f);
+        float randomZ = Random.Range(-0.1f, 0.1f);
 
         Vector3 targetPos = new Vector3(
             transform.position.x + randomX,
@@ -51,5 +61,7 @@ public class DamageIndicator : MonoBehaviour
         // 제거
         Destroy(this.gameObject, 3.3f);
     }
+
+
 
 }
