@@ -19,19 +19,26 @@ public class FenseDestroyer : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.CompareTag("Fense"))
+        if (other.gameObject.CompareTag("Fence"))
         {
             Rigidbody fenceRb = other.gameObject.GetComponent<Rigidbody>();
             if (fenceRb != null)
             {
-                // 충돌 방향으로 힘을 주기
-                Vector3 forceDir = other.contacts[0].normal * -1; // 충돌면의 법선 반대방향
-                float forcePower = 500f;
+                Vector3 playerPos = Camera.main.transform.position;
 
-                fenceRb.AddForce(forceDir * forcePower);
+              
+                Vector3 forceDir = (playerPos - other.transform.position).normalized;
 
-                Destroy(other.gameObject,4f);
+                float forcePower = 5f;
+                fenceRb.AddForce(forceDir * forcePower, ForceMode.Impulse);
+
+             
+                Debug.DrawRay(other.transform.position, forceDir * 2, Color.green, 2f);
+                Debug.Log($"Fence에 Force {forceDir * forcePower} 적용");
+
+                Destroy(other.gameObject, 4f);
             }
         }
     }
+
 }

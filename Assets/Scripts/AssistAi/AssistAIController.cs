@@ -9,7 +9,7 @@ public class AssistAIController : MonoBehaviour
 
     private Transform _playerCamera;    // 카메라 기준 (정면용)
     [SerializeField] private Transform _playerRig;   // 플레이어 기준 오브젝트 (오른쪽용)
-
+   
     
     private float _moveSpeed = 1f;
     private float _distanceForward = 0.4f;
@@ -21,6 +21,8 @@ public class AssistAIController : MonoBehaviour
     private Vector3 _targetPosition;
 
     public GameObject roomClearer;
+    
+    
     
     private void Awake()
     {

@@ -40,7 +40,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy1AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 0);
 
         GameObject e1Clone = Instantiate(_enemy1Prefab);
         e1Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f,2f), 0, Random.Range(-2f, 2f));
@@ -51,7 +51,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy2AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 0);
 
         GameObject e2Clone = Instantiate(_enemy2Prefab);
         e2Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
@@ -62,7 +62,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy3AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 1);
 
         GameObject e3Clone = Instantiate(_enemy3Prefab);
         e3Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 3, Random.Range(-2f, 2f));
@@ -73,7 +73,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy4AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 1);
 
         GameObject e4Clone = Instantiate(_enemy4Prefab);
         e4Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 3, Random.Range(-2f, 2f));
@@ -83,7 +83,7 @@ public class EnemySpawner : MonoBehaviour
     }
     private void SpawnEnemy5AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 3);
 
         GameObject e5Clone = Instantiate(_enemy5Prefab);
         e5Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
@@ -93,7 +93,7 @@ public class EnemySpawner : MonoBehaviour
     }
     private void SpawnEnemy6AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 3);
 
         GameObject e6Clone = Instantiate(_enemy6Prefab);
         e6Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
@@ -103,7 +103,7 @@ public class EnemySpawner : MonoBehaviour
     }
     private void SpawnBoss1AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(1, 1);
 
         GameObject b1Clone = Instantiate(_boss1Prefab);
         b1Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
@@ -113,7 +113,7 @@ public class EnemySpawner : MonoBehaviour
     }
     private void SpawnBoss2AtRandomSpawnPosition()
     {
-        int posNum = Random.Range(0, _spawnPositions.Length);
+        int posNum = Random.Range(0, 3);
 
         GameObject b2Clone = Instantiate(_boss2Prefab);
         b2Clone.transform.position = _spawnPositions[posNum].position + new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));

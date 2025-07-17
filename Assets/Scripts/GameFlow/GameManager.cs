@@ -83,7 +83,7 @@ public class GameManager : MonoBehaviour
     {
         playerData=GetComponent<PlayerData>();
         
-        //SetState(GameState.WaitingToStart);
+        SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
