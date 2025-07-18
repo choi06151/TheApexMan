@@ -17649,8 +17649,8 @@ Transform:
   m_GameObject: {fileID: 6809397105166559955}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: -2.44, y: 0, z: 7.04}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2356456636926250473}
@@ -21759,6 +21759,8 @@ GameObject:
   m_Component:
   - component: {fileID: 216460406353477489}
   - component: {fileID: 6061257160146074564}
+  - component: {fileID: 88732616801321931}
+  - component: {fileID: 5217929740472695093}
   m_Layer: 3
   m_Name: Sword
   m_TagString: Untagged
@@ -21835,6 +21837,42 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.0000000018626451, y: -0.33912843, z: -0.005891137}
     m_Extent: {x: 0.013906982, y: 0.5396337, z: 0.058411673}
   m_DirtyAABB: 0
+--- !u!114 &88732616801321931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9034967106634794797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+    type: 3}
+  handler: {fileID: 3769160873445007939}
+--- !u!65 &5217929740472695093
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9034967106634794797}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.027814392, y: 0.11682448, z: 1.0792686}
+  m_Center: {x: 0.00000050638175, y: -0.005891011, z: 0.33912873}
 --- !u!1 &9088204445532854316
 GameObject:
   m_ObjectHideFlags: 0

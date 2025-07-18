@@ -10,6 +10,8 @@ public class PlayerStatus : MonoBehaviour
 
     public DamageController damageController;
     public HPIndicator hpIndicator;
+    
+    
     public enum WeaponType
     {
         None,
@@ -284,7 +286,7 @@ public class PlayerStatus : MonoBehaviour
 
     public void SetHpState(float input)
     {
-        _currentHp = input;
+        _currentHp -= input;
         hpIndicator.UpdateHp();
         if (_currentHp <= 0)
         {

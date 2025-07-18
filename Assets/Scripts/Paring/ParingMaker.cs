@@ -31,29 +31,30 @@ public class ParingMaker : MonoBehaviour
     {
         if (caller == null) return;
 
-        Transform cam = Camera.main.transform;
-        Transform player = this.transform;
+        Transform enemy = caller.transform;
 
-        // ✅ caller 방향으로 0.4m 전진한 위치
-        Vector3 toCallerDir = (caller.transform.position - cam.position).normalized;
-        float forwardDistance = 0.4f;
-        Vector3 spawnPos = cam.position + toCallerDir * forwardDistance + cam.up + addPos;
+        // ✅ caller 기준 앞 방향으로 0.5m, 위로 1m, 추가 위치 보정
+        Vector3 forward = enemy.forward;
+        Vector3 up = enemy.up;
+        float forwardDistance = 0.35f;
+
+        Vector3 spawnPos = enemy.position + forward * forwardDistance + up * 1.0f + addPos;
 
         // 🔹 plane 생성
         GameObject plane = Instantiate(paringPrefab);
         plane.transform.position = spawnPos;
 
-        // 🔹 caller 쪽 바라보기
-        // z값 매개변수 인자로 초기화 추가함.
-        Quaternion lookRotation = Quaternion.LookRotation(caller.transform.position - spawnPos);
-        Quaternion zRoll = Quaternion.AngleAxis(zAngle, (caller.transform.position - spawnPos).normalized);
-
-        //추가부분 x,y축 회전 0
+        // 🔹 caller 쪽으로 고정 회전 (자기 기준 뒤쪽을 보도록)
+        Quaternion lookRotation = Quaternion.LookRotation(-forward); // 칼이 적을 바라보게
+        Quaternion zRoll = Quaternion.AngleAxis(zAngle, forward);
         Vector3 rot = (zRoll * lookRotation).eulerAngles;
         plane.transform.rotation = Quaternion.Euler(0f, rot.y, rot.z);
+
+        // 🔹 실행 및 부모 설정
         plane.GetComponent<Paring>().ShrinkOverTime(paringTime, caller);
         plane.transform.SetParent(transform, worldPositionStays: true);
     }
+
 
 
 

@@ -55,7 +55,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         Vector3 dirToPlayer = (enemy.Target.transform.position - enemy.transform.position).normalized;
         dirToPlayer.y = 0f;
 
-        float stopDistance = 2f;
+        float stopDistance = 1.3f;
         _targetPos = enemy.Target.transform.position - dirToPlayer * stopDistance;
         enemy.transform.rotation = Quaternion.LookRotation(dirToPlayer);
 

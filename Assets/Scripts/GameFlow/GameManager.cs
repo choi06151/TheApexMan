@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -58,8 +60,8 @@ public class GameManager : MonoBehaviour
     public int maxStage = 8;
 
     [Header("Spawn Settings")]
-    public List<Transform> breakWallPoint = new List<Transform>();        // 일반 적 스폰 위치들// 보스 전용 위치
-    public EnemySpawner enemyspawner; 
+     
+ 
         
     private float stageTimer = 0f;
     private bool bossDefeated = false;
@@ -82,7 +84,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         playerData=GetComponent<PlayerData>();
-        
+        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
         SetState(GameState.WaitingToStart);
     }
 
@@ -168,16 +170,20 @@ public class GameManager : MonoBehaviour
         SetStageDetail();
 
         // 적 스폰 방식 처리
-        if (stage.enemySpawnType == EnemySpawnType.RandomWave)
-            StartCoroutine(RandomWaveRoutine(stage));
-        else if (stage.enemySpawnType == EnemySpawnType.BossOnly)
-            SpawnBoss(stage);
+        DOVirtual.DelayedCall(4f, () =>
+        {
+            // 적 스폰 방식 처리
+            if (stage.enemySpawnType == EnemySpawnType.RandomWave)
+                StartCoroutine(RandomWaveRoutine(stage));
+            else if (stage.enemySpawnType == EnemySpawnType.BossOnly)
+                SpawnBoss(stage);
 
-        // 종료 조건 처리
-        if (stage.stageType == StageType.Timed)
-            StartCoroutine(TimedStageRoutine(stage.timeLimit));
-        else if (stage.stageType == StageType.Boss)
-            StartCoroutine(BossStageRoutine());
+            // 종료 조건 처리
+            if (stage.stageType == StageType.Timed)
+                StartCoroutine(TimedStageRoutine(stage.timeLimit));
+            else if (stage.stageType == StageType.Boss)
+                StartCoroutine(BossStageRoutine());
+        });
     }
 
     private void SetStageDetail()
@@ -256,11 +262,34 @@ public class GameManager : MonoBehaviour
     {
         while (CurrentState == GameState.Playing)
         {
-            if ( breakWallPoint.Count > 0&&stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
+            if (stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
             {
-                int randomIndex = Random.Range(0, stage.enemyIdx.Count);
-                int randomValue = stage.enemyIdx[randomIndex];
-                enemyspawner.SpawnEnemy(randomValue);
+                int random = Random.Range(0, 2);
+
+                if (random == 0)//한명소환 or 여러명 소환 
+                {
+                    int randomIndex = Random.Range(0, stage.enemyIdx.Count);
+                    int randomValue = stage.enemyIdx[randomIndex]; //소환가능 한 적들중랜덤한 적 소환
+                    FindWallAndBroker.Instance.MoveHoverTowardsCircle(randomValue);
+                   
+                }
+                else
+                {
+                    int randomCount = Random.Range(2, 4); // 2 또는 3개
+
+                    List<int> selectedValues = new List<int>();
+                    for (int i = 0; i < randomCount; i++)
+                    {
+                        int randIdx = Random.Range(0, stage.enemyIdx.Count);
+                        selectedValues.Add(stage.enemyIdx[randIdx]);
+                    }
+                    FindWallAndBroker.Instance.MovePlatformTowardsCircle(selectedValues);
+                  
+                }
+                
+                
+                
+                
             }
 
             yield return new WaitForSeconds(stage.spawnInterval);
@@ -269,11 +298,14 @@ public class GameManager : MonoBehaviour
 
     private void SpawnBoss(StageInfo stage)
     {
-        if ( breakWallPoint.Count > 0&&stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
+        if (stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
         {
             int randomIndex = Random.Range(0, stage.enemyIdx.Count);
             int randomValue = stage.enemyIdx[randomIndex];
-            enemyspawner.SpawnEnemy(randomValue);
+            
+            List<int> selectedValues = new List<int>();
+            selectedValues.Add(stage.enemyIdx[randomValue]);
+            FindWallAndBroker.Instance.MovePlatformTowardsCircle(selectedValues);
         }
     }
 

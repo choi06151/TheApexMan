@@ -88,7 +88,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4506447367699625353}
@@ -2347,6 +2347,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4506447367699625353}
   - component: {fileID: 1551923579740785968}
+  - component: {fileID: 339359450441179340}
+  - component: {fileID: 3046272870840920891}
   m_Layer: 3
   m_Name: Sword
   m_TagString: Untagged
@@ -2423,6 +2425,42 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.0000000018626451, y: -0.33912843, z: -0.005891137}
     m_Extent: {x: 0.013906982, y: 0.5396337, z: 0.058411673}
   m_DirtyAABB: 0
+--- !u!65 &339359450441179340
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6367942479729414196}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.02, y: 0.116823934, z: 1.0792686}
+  m_Center: {x: 0.00000035955878, y: -0.0058912933, z: 0.33912885}
+--- !u!114 &3046272870840920891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6367942479729414196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+    type: 3}
+  handler: {fileID: 1672384833697635452}
 --- !u!1 &6428143207082739625
 GameObject:
   m_ObjectHideFlags: 0
@@ -2517,8 +2555,8 @@ Transform:
   m_GameObject: {fileID: 6459096249686998103}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 20}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3083456348444890322}

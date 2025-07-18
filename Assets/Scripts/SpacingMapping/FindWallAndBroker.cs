@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Meta.XR.MRUtilityKit;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class FindWallAndBroker : MonoBehaviour
 {
@@ -19,11 +20,20 @@ public class FindWallAndBroker : MonoBehaviour
     public float offsetFromWall = 0;
 
 
-    private int _spawnCount=0;
+
     
-    [SerializeField] private List<GameObject> _platforms;
+    [SerializeField] 
+    private List<GameObject> _platforms;
+    [SerializeField] 
+    private List<GameObject> _hovers;
+    [SerializeField] private List<Transform> _breakWallPoints;
+    [SerializeField] private List<Transform> _spawnPoints;
+    [SerializeField] private List<GameObject> _spawnedObjects;
     public static FindWallAndBroker Instance { get; private set; }
 
+    
+    public EnemySpawner enemySpawner; 
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -103,56 +113,223 @@ public class FindWallAndBroker : MonoBehaviour
         {
             GameObject spawned = Instantiate(spawnObject, position, rotation, transform);
             Transform spawnPoint = spawned.transform;
-            GameManager.instance.breakWallPoint.Add(spawnPoint);
+            _breakWallPoints.Add(spawnPoint); //부서진 벽이 누적됌
         }
 
-        // ⭐ 6. _platforms를 원 위로 이동
-        MovePlatformsTowardsCircle(position);
+      
     }
 
-    private void MovePlatformsTowardsCircle(Vector3 breakWallPos)
+    public void MovePlatformTowardsCircle(List<int> spawnInts)
+{
+    Vector3 playerPos = Camera.main.transform.position;
+    float radius = 10f;
+
+    int randomIndex = Random.Range(0, _breakWallPoints.Count);
+    Vector3 breakWallPos = _breakWallPoints[randomIndex].position;
+
+    Vector3 flatBreakWallPos = new Vector3(breakWallPos.x, playerPos.y, breakWallPos.z);
+    Vector3 dir = (flatBreakWallPos - playerPos).normalized;
+    Vector3 targetPos = playerPos + dir * radius;
+    targetPos.y = -0.98f;
+
+    int platformIdx = Random.Range(0, _platforms.Count);
+    GameObject platform = _platforms[platformIdx];
+
+    _spawnedObjects.Clear();
+
+    foreach (var spawnType in spawnInts)
     {
-        Vector3 playerPos = Camera.main.transform.position;
-        float radius = 10f;
-
-        Vector3 flatBreakWallPos = new Vector3(breakWallPos.x, playerPos.y, breakWallPos.z);
-        Vector3 dir = (flatBreakWallPos - playerPos).normalized;
-        Vector3 targetPos = playerPos + dir * radius;
-        targetPos.y = -0.5f;
-
-        GameObject platform = _platforms[_spawnCount];
-        _spawnCount++;
-        if (platform != null)
-        {
-            Vector3 startPos = targetPos;
-            float offset = Random.Range(4f, 6f);
-            startPos.y += (Random.value < 0.5f ? -offset : offset);
-            startPos.z = targetPos.z;
-
-            platform.transform.position = startPos;
-
-            Rigidbody rb = platform.GetComponent<Rigidbody>();
-            if (rb != null)
-            {
-                rb.DOMove(targetPos, 2f)
-                    .SetEase(Ease.OutCubic);
-
-            }
-            else
-            {
-                platform.transform.DOMove(targetPos, 2f)
-                    .SetEase(Ease.OutCubic);
-
-            }
-
-            // ⭐ 추가: 자연스럽게 회전해서 플레이어 바라보게
-            platform.transform.DOLookAt(playerPos, 2f, AxisConstraint.Y)
-                .SetEase(Ease.OutCubic);
-        }
+        enemySpawner.SpawnEnemy(spawnType);
     }
 
+    if (platform != null)
+    {
+        Vector3 originalPos = platform.transform.position;
+
+        Vector3 startPos = targetPos;
+        float offset = Random.Range(4f, 6f);
+        startPos.y += (Random.value < 0.5f ? -offset : offset);
+        startPos.z = targetPos.z;
+
+        platform.transform.position = startPos;
+
+        Sequence seq = DOTween.Sequence();
+
+        foreach (var enemy in _spawnedObjects)
+        {
+            if (enemy == null) continue;
+
+            // AI 및 충돌 비활성화
+            var agent = enemy.GetComponent<NavMeshAgent>();
+            if (agent != null) agent.enabled = false;
+
+            var rb = enemy.GetComponent<Rigidbody>();
+            if (rb != null) rb.isKinematic = true;
+
+            var col = enemy.GetComponent<Collider>();
+            if (col != null) col.enabled = false;
+
+            enemy.transform.SetParent(platform.transform);
+            enemy.transform.localPosition = Vector3.zero;
+
+         
+        }
+
+        seq.AppendInterval(0.5f);
+        seq.Append(platform.transform.DOMove(targetPos, 2f).SetEase(Ease.OutCubic));
+        seq.Join(platform.transform.DOLookAt(playerPos, 2f, AxisConstraint.Y).SetEase(Ease.OutCubic));
+
+        // ✅ 도착 후 적 내리기 + NavMeshAgent 활성화
+        seq.AppendCallback(() =>
+        {
+            foreach (var enemy in _spawnedObjects)
+            {
+                if (enemy == null) continue;
+
+                enemy.transform.SetParent(null);
+                Vector3 lookTarget = new Vector3(playerPos.x, enemy.transform.position.y, playerPos.z);
+                enemy.transform.LookAt(lookTarget);
+                // NavMeshAgent 위치 보정 + 활성화
+                var agent = enemy.GetComponent<NavMeshAgent>();
+                if (agent != null)
+                {
+                    if (NavMesh.SamplePosition(enemy.transform.position, out var hit, 1.0f, NavMesh.AllAreas))
+                    {
+                        agent.Warp(hit.position);
+                        agent.enabled = true;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("⚠️ NavMesh 위가 아님: " + enemy.name);
+                    }
+                }
+
+                // 충돌 복구
+                var rb = enemy.GetComponent<Rigidbody>();
+                if (rb != null) rb.isKinematic = false;
+
+                var col = enemy.GetComponent<Collider>();
+                if (col != null) col.enabled = true;
+            }
+        });
+
+        seq.AppendInterval(3.5f);
+        seq.Append(platform.transform.DOMove(originalPos, 2f).SetEase(Ease.InCubic));
+    }
+}
 
 
 
+   public void MoveHoverTowardsCircle(int spawnType)
+{
+    Vector3 playerPos = Camera.main.transform.position;
+    float radius = 10f;
+
+    int randomIndex = Random.Range(0, _breakWallPoints.Count);
+    Vector3 breakWallPos = _breakWallPoints[randomIndex].position;
+
+    Vector3 flatBreakWallPos = new Vector3(breakWallPos.x, playerPos.y, breakWallPos.z);
+    Vector3 dir = (flatBreakWallPos - playerPos).normalized;
+    Vector3 targetPos = playerPos + dir * radius;
+    targetPos.y = -0.98f;
+
+    int hoverIndex = Random.Range(0, _hovers.Count);
+    GameObject hover = _hovers[hoverIndex];
+
+    _spawnedObjects.Clear();
+
+    enemySpawner.SpawnEnemy(spawnType); // 적 1명 스폰됨
+
+    if (hover != null)
+    {
+        Vector3 originalPos = hover.transform.position;
+
+        Vector3 startPos = targetPos;
+        float offset = Random.Range(4f, 6f);
+        startPos.y += (Random.value < 0.5f ? -offset : offset);
+        startPos.z = targetPos.z;
+
+        // Hover 시작 위치로 이동
+        hover.transform.position = startPos;
+
+        Sequence seq = DOTween.Sequence();
+
+        // 적을 hover에 부착 (이동 전)
+        foreach (var enemy in _spawnedObjects)
+        {
+            if (enemy == null) continue;
+
+            // AI, 물리 충돌 비활성화
+            NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
+            if (agent != null) agent.enabled = false;
+
+            Rigidbody rb = enemy.GetComponent<Rigidbody>();
+            if (rb != null) rb.isKinematic = true;
+
+            Collider col = enemy.GetComponent<Collider>();
+            if (col != null) col.enabled = false;
+
+            enemy.transform.SetParent(hover.transform);
+            enemy.transform.localPosition = Vector3.zero;
+
+            
+        }
+
+        // 잠깐 대기 후 이동 시작
+        seq.AppendInterval(0.5f);
+
+        // Hover 이동
+        seq.Append(hover.transform.DOMove(targetPos, 2f).SetEase(Ease.OutCubic));
+        seq.Join(hover.transform.DOLookAt(playerPos, 2f, AxisConstraint.Y).SetEase(Ease.OutCubic));
+
+        // 도착 후 적 분리 및 NavMeshAgent 재활성화
+        seq.AppendCallback(() =>
+        {
+            foreach (var enemy in _spawnedObjects)
+            {
+                if (enemy == null) continue;
+
+                enemy.transform.SetParent(null);
+                Vector3 lookTarget = new Vector3(playerPos.x, enemy.transform.position.y, playerPos.z);
+                enemy.transform.LookAt(lookTarget);
+                // 위치 보정 및 NavMeshAgent 활성화
+                NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
+                if (agent != null)
+                {
+                    if (UnityEngine.AI.NavMesh.SamplePosition(enemy.transform.position, out var hit, 1f, UnityEngine.AI.NavMesh.AllAreas))
+                    {
+                        agent.Warp(hit.position);
+                        agent.enabled = true;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("⚠️ NavMesh 위에 없음: " + enemy.name);
+                    }
+                }
+
+                // 물리 다시 켜기
+                Rigidbody rb = enemy.GetComponent<Rigidbody>();
+                if (rb != null) rb.isKinematic = false;
+
+                Collider col = enemy.GetComponent<Collider>();
+                if (col != null) col.enabled = true;
+            }
+        });
+
+        // 도착 후 대기
+        seq.AppendInterval(3.5f);
+
+        // Hover 복귀
+        seq.Append(hover.transform.DOMove(originalPos, 2f).SetEase(Ease.InCubic));
+    }
+}
+
+
+
+
+    public void GetSpawnedGameObject(GameObject spawnedObject)
+    {
+        _spawnedObjects.Add(spawnedObject);
+    }
 
 }

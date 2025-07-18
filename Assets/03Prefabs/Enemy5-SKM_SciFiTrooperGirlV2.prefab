@@ -699,6 +699,8 @@ GameObject:
   - component: {fileID: 5600479042779796530}
   - component: {fileID: 5373408228545822944}
   - component: {fileID: 9052447280529134100}
+  - component: {fileID: 413163089462915136}
+  - component: {fileID: 8728018430147167595}
   m_Layer: 0
   m_Name: SwordCollection
   m_TagString: Untagged
@@ -771,6 +773,42 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &413163089462915136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910528929540340440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+    type: 3}
+  handler: {fileID: 2538413995192281392}
+--- !u!65 &8728018430147167595
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910528929540340440}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.19351335, y: 0.028969735, z: 1.1988493}
+  m_Center: {x: -0.00000017370822, y: -0.00000021987533, z: -0.4592644}
 --- !u!1 &2121964770244378756
 GameObject:
   m_ObjectHideFlags: 0
@@ -2979,7 +3017,7 @@ Transform:
   m_GameObject: {fileID: 7952342373064420668}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 7.77, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

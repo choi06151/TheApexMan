@@ -2,10 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HPIndicator : MonoBehaviour
 {
     private TextMeshProUGUI text;
+    public Image barImage;  
+ 
     
     // Start is called before the first frame update
     void Start()
@@ -24,6 +27,11 @@ public class HPIndicator : MonoBehaviour
     {
         PlayerStatus player=PlayerStatus.instance;
         text.text = Mathf.Floor(player.getCurrentHpStat()) + "/" + Mathf.Floor(player.getMaxHpStat());
-        
+        SetHPBarParcent(player.getMaxHpStat(), player.getCurrentHpStat());
+    }
+    
+    public void SetHPBarParcent(float maxHp, float currentHp)
+    {
+        barImage.fillAmount = currentHp / maxHp;
     }
 }

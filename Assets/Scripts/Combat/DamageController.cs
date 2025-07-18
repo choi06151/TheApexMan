@@ -8,8 +8,8 @@ public class DamageController : MonoBehaviour
 {
     public GameObject center;
     public GameObject damageIndicator;
-
     public GameObject CrackGlass;
+    
     
     private float _LlastAttackTime = -10f; //단검 
     private int _LcomboCount = 0;
@@ -36,8 +36,7 @@ public class DamageController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _RShortComboOn = true;
-        _LShortComboOn = true;
+        
     }
 
     // Update is called once per frame
@@ -75,14 +74,51 @@ public class DamageController : MonoBehaviour
         Color color = crackImage.color;
         color.a = 0.4f;
         crackImage.color = color;
-
         // 2초 동안 알파를 0으로 페이드 아웃
-        crackImage.DOFade(0f, 2f);
+        crackImage.DOFade(0f, 1f);
     }
     
 
     public void CalculateDamage(float inputDamage,PlayerStatus.WeaponType usingWeapon,WatchController.WatchType location,GameObject target)
     {
+
+        if (inputDamage < 0)//패링 성공 데미지 주기 
+        {
+            Collider coll = target.GetComponent<Collider>();
+            float offsetYY = 0f;
+            Vector3 spawnPoss;
+            if (coll != null)
+            {
+                spawnPoss = coll.bounds.center + Vector3.up * (coll.bounds.extents.y + offsetYY);
+            }
+            else
+            {
+                spawnPoss = target.transform.position + Vector3.up * offsetYY;
+            }
+
+            GameObject indicatorr = Instantiate(damageIndicator, spawnPoss, Quaternion.identity);
+
+            indicatorr.GetComponent<DamageIndicator>().InitSet(Mathf.FloorToInt(-inputDamage));
+        
+            center.transform.DOScale(new Vector3(1.2f, 1.2f, 1.2f), 0.1f) // 1.2
+                .OnComplete(() =>
+                {
+                    center.transform.DOScale(Vector3.one, 0.1f);
+                });
+
+
+            if (WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.ApplyAbsorbFuntion, true) ||
+                WatchController.Instance.CheckIsContainType(ChipCreator.ChipType.ApplyAbsorbFuntion, false))
+            {
+                //흡수 칩을 가지고있다면 
+                PlayerStatus.instance.getHp(-inputDamage*0.5f);
+            }
+            target.GetComponentInChildren<IDamageable>().GetDamaged(-inputDamage);
+
+            return;
+        }
+   
+        
         float skillDamage=1;
         
         //아래는 추가효과
@@ -108,10 +144,10 @@ public class DamageController : MonoBehaviour
                     if(_LcomboCount>=10)
                         _LcomboCount=10;
                     
-                WeaponControl.instance.SetSkillEffect(PlayerStatus.WeaponType.ShortSword,true,_LcomboCount);
+                     WeaponControl.instance.SetSkillEffect(PlayerStatus.WeaponType.ShortSword,true,_LcomboCount);
                
 
-                 skillDamage = 1 + (_LcomboCount - 1) * _LcomboDamageIncrease;
+                     skillDamage = 1 + (_LcomboCount - 1) * _LcomboDamageIncrease;
                 
             }
             else if(usingWeapon == PlayerStatus.WeaponType.ThrowObject) // 왼손 투척물이라면
@@ -149,6 +185,7 @@ public class DamageController : MonoBehaviour
         
         result*=usingRate; // 플레이어스탯 * 무기 공격력
         result *= skillDamage; //특성적용데미지
+        
         
         Debug.Log(result.ToString());
         Collider col = target.GetComponent<Collider>();

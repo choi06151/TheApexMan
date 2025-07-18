@@ -60,7 +60,7 @@ public class ThrowObjectControll : MonoBehaviour
         if (_isOnHomingMode && _target != null)
         {
             
-            Vector3 direction = (_target.position - transform.position).normalized;
+            Vector3 direction = (_target.GetComponent<Collider>().bounds.center - transform.position).normalized;
             
             float speed = _rb.velocity.magnitude;
             float adjustedHomingStrength = Mathf.Lerp(maxStrength, minStrength, speed / maxSpeed); 
@@ -108,7 +108,7 @@ public class ThrowObjectControll : MonoBehaviour
             ContactPoint contact = collision.contacts[0]; 
             GameObject hitEffect=Instantiate(WeaponControl.instance.throwHitEffect, contact.point, Quaternion.LookRotation(contact.normal));
             Destroy(hitEffect,1);//히트 판정 2초후 알아서 삭제
-            GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject);
+            GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject,1);
             Destroy(gameObject);
         }
     }

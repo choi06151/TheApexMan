@@ -41,12 +41,15 @@ public class KnifeController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            _rb.isKinematic = true;
-            
-            ContactPoint contact = collision.contacts[0];
-            GameObject HitEffect = Instantiate(hitEffect, contact.point, Quaternion.identity);
-            Destroy(HitEffect,0.2f);
-            GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject);
+            if (currentSpeed >= 1.0f) // ✅ 이 조건 추가! 1.0은 예시, 무기별로 조정 가능
+            {
+                _rb.isKinematic = true;
+
+                ContactPoint contact = collision.contacts[0];
+                GameObject HitEffect = Instantiate(hitEffect, contact.point, Quaternion.identity);
+                Destroy(HitEffect, 0.2f);
+                GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject,currentSpeed);
+            }
         }
     }
 
