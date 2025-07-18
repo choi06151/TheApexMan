@@ -40,101 +40,231 @@ public class EnemySpawner : MonoBehaviour
 
     }
 
-    private void SpawnEnemy1AtRandomSpawnPosition()
+    private void SpawnEnemy1AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject e1Clone = Instantiate(_enemy1Prefab);
-        FindWallAndBroker.Instance.GetSpawnedGameObject(e1Clone);
+
+        if (isTester)
+        {
+            e1Clone.transform.position = _spawnPositions[posNum].position;
+            
+            Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
+            enemy1.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(e1Clone);
         
-        NavMeshAgent agent = e1Clone.GetComponent<NavMeshAgent>();
-        agent.enabled = false;
+            NavMeshAgent agent = e1Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
 
      
-        Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
-        enemy1.Initialize(_player); // AI 본격 시작
-// 1초 뒤에 AI 재시작
-        // DOVirtual.DelayedCall(3f, () => {
-        //     agent.enabled = true;
-        //     if (anim != null)
-        //         anim.enabled = true;
-        //
+            Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
+            enemy1.Initialize(_player); // AI 본격 시작
+        }
         
-        // });
-
+        
     }
 
-    private void SpawnEnemy2AtRandomSpawnPosition()
+    private void SpawnEnemy2AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject e2Clone = Instantiate(_enemy2Prefab);
-        e2Clone.transform.position = _spawnPositions[posNum].position;
+        
 
-        Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
-        enemy2.Initialize(_player);
+        if (isTester)
+        {
+            e2Clone.transform.position = _spawnPositions[posNum].position;
+            
+            Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
+            enemy2.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(e2Clone);
+        
+            NavMeshAgent agent = e2Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
+
+     
+            Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
+            enemy2.Initialize(_player);
+        }
+        
+        
     }
 
-    private void SpawnEnemy3AtRandomSpawnPosition()
+    private void SpawnEnemy3AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject e3Clone = Instantiate(_enemy3Prefab);
-        e3Clone.transform.position = _spawnPositions[posNum].position ;
+        
+        if (isTester)
+        {
+            e3Clone.transform.position = _spawnPositions[posNum].position ;
+            
+            Enemy3 enemy3 = e3Clone.GetComponent<Enemy3>();
+            enemy3.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(e3Clone);
+        
+            NavMeshAgent agent = e3Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
 
-        Enemy3 enemy3 = e3Clone.GetComponent<Enemy3>();
-        enemy3.Initialize(_player);
+     
+            Enemy3 enemy3 = e3Clone.GetComponent<Enemy3>();
+            enemy3.Initialize(_player);
+        }
+        
+        
+        
+        
+       
+
+        
     }
 
-    private void SpawnEnemy4AtRandomSpawnPosition()
+    private void SpawnEnemy4AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject e4Clone = Instantiate(_enemy4Prefab);
-        e4Clone.transform.position = _spawnPositions[posNum].position ;
+        if (isTester)
+        {
+            e4Clone.transform.position = _spawnPositions[posNum].position ;
+            
+            Enemy4 enemy4 = e4Clone.GetComponent<Enemy4>();
+            enemy4.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(e4Clone);
+        
+            NavMeshAgent agent = e4Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
 
-        Enemy4 enemy4 = e4Clone.GetComponent<Enemy4>();
-        enemy4.Initialize(_player);
+     
+            Enemy4 enemy4 = e4Clone.GetComponent<Enemy4>();
+            enemy4.Initialize(_player);
+        }
+      
+
+        
     }
-    private void SpawnEnemy5AtRandomSpawnPosition()
+    private void SpawnEnemy5AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject e5Clone = Instantiate(_enemy5Prefab);
-        e5Clone.transform.position = _spawnPositions[posNum].position ;
+       
+        if (isTester)
+        {
+            e5Clone.transform.position = _spawnPositions[posNum].position ;
+            
+            Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
+            enemy5.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(e5Clone);
+        
+            NavMeshAgent agent = e5Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
 
-        Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
-        enemy5.Initialize(_player);
+     
+            Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
+            enemy5.Initialize(_player);
+        }
+        
+
+        
     }
-    private void SpawnEnemy6AtRandomSpawnPosition()
+    private void SpawnEnemy6AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject e6Clone = Instantiate(_enemy6Prefab);
-        e6Clone.transform.position = _spawnPositions[posNum].position ;
+        if (isTester)
+        {
+            e6Clone.transform.position = _spawnPositions[posNum].position ;
+            
+            Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
+            enemy6.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(e6Clone);
+        
+            NavMeshAgent agent = e6Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
 
-        Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
-        enemy6.Initialize(_player);
+     
+            Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
+            enemy6.Initialize(_player);
+        }
+
+     
+
+      
     }
-    private void SpawnBoss1AtRandomSpawnPosition()
+    private void SpawnBoss1AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject b1Clone = Instantiate(_boss1Prefab);
-        b1Clone.transform.position = _spawnPositions[posNum].position;
+        if (isTester)
+        {
+            b1Clone.transform.position = _spawnPositions[posNum].position;
+            
+            Boss1 boss1 = b1Clone.GetComponent<Boss1>(bool isTester = true);
+            boss1.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(b1Clone);
+        
+            NavMeshAgent agent = b1Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
 
-        Boss1 boss1 = b1Clone.GetComponent<Boss1>();
-        boss1.Initialize(_player);
+     
+            Boss1 boss1 = b1Clone.GetComponent<Boss1>(bool isTester = true);
+            boss1.Initialize(_player);
+        }
+        
+
+        
     }
-    private void SpawnBoss2AtRandomSpawnPosition()
+    private void SpawnBoss2AtRandomSpawnPosition(bool isTester = true)
     {
         int posNum = Random.Range(0, 4);
 
         GameObject b2Clone = Instantiate(_boss2Prefab);
-        b2Clone.transform.position = _spawnPositions[posNum].position;
+        if (isTester)
+        {
+            b2Clone.transform.position = _spawnPositions[posNum].position;
+            
+            Boss2 boss2 = b2Clone.GetComponent<Boss2>();
+            boss2.Initialize(_player);
+        }
+        else
+        {
+            FindWallAndBroker.Instance.GetSpawnedGameObject(b2Clone);
 
-        Boss2 boss2 = b2Clone.GetComponent<Boss2>();
-        boss2.Initialize(_player);
+            NavMeshAgent agent = b2Clone.GetComponent<NavMeshAgent>();
+            agent.enabled = false;
+
+
+            Boss2 boss2 = b2Clone.GetComponent<Boss2>();
+            boss2.Initialize(_player);
+
+
+        }
     }
 
     public void SpawnEnemy(int type) // CJW 제작 임시 생성
@@ -144,28 +274,28 @@ public class EnemySpawner : MonoBehaviour
         switch (type)//pos에 소환 
         {
             case 0:
-                SpawnEnemy1AtRandomSpawnPosition();
+                SpawnEnemy1AtRandomSpawnPosition(false);
                 break;
             case 1:
-                SpawnEnemy2AtRandomSpawnPosition();
+                SpawnEnemy2AtRandomSpawnPosition(false);
                 break;
             case 2:
-                SpawnEnemy3AtRandomSpawnPosition();
+                SpawnEnemy3AtRandomSpawnPosition(false);
                 break;
             case 3:
-                SpawnEnemy4AtRandomSpawnPosition();
+                SpawnEnemy4AtRandomSpawnPosition(false);
                 break;
             case 4:
-                SpawnEnemy5AtRandomSpawnPosition();
+                SpawnEnemy5AtRandomSpawnPosition(false);
                 break;
             case 5:
-                SpawnEnemy6AtRandomSpawnPosition();
+                SpawnEnemy6AtRandomSpawnPosition(false);
                 break;
             case 6:
-                SpawnBoss1AtRandomSpawnPosition();
+                SpawnBoss1AtRandomSpawnPosition(false);
                 break;
             case 7:
-                SpawnBoss2AtRandomSpawnPosition();
+                SpawnBoss2AtRandomSpawnPosition(false);
                 break;
         }
     }
