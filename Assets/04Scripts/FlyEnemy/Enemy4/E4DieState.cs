@@ -86,6 +86,7 @@ public class E4DieState : State<Enemy4>
 
             case Step.Done:
                 enemy.ExplosionHandler.ExecuteExplosion();
+                PlayerStatus.instance.damageController.CalculateGetDamage(40);
                 enemy.gameObject.SetActive(false);
                 break;
         }

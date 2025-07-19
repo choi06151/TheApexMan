@@ -24,7 +24,6 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
-        enemy.Animator.applyRootMotion = true;
         enemy.AvoidHandler.SetIsAvoidTrue();
 
         _curTime = 0f;
@@ -82,7 +81,6 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
-        enemy.Animator.applyRootMotion = false;
     }
 
     public override void FixedExecute(Boss1 enemy) { }
