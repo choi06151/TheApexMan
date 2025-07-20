@@ -47,6 +47,7 @@ public class B2Phaze2AttackState : State<Boss2>
         enemy.StunHandler.StopStun();
 
         enemy.JudgeAttackHandler.SetIsAttacking();
+        enemy.WeaponParticleHandler.ResumeParticle();
 
         _currentAttack = 0;
         _curTime = 0f;
@@ -159,6 +160,7 @@ public class B2Phaze2AttackState : State<Boss2>
         _isInitialized = false;
 
         enemy.JudgeAttackHandler.ResetIsAttacking();
+        enemy.WeaponParticleHandler.PauseParticle();
 
         if (enemy.AvoidHandler.IsAvoid)
         {

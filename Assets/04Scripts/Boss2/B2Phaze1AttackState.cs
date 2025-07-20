@@ -53,6 +53,7 @@ public class B2Phaze1AttackState : State<Boss2>
         enemy.StunHandler.StopStun();
 
         enemy.JudgeAttackHandler.SetIsAttacking();
+        enemy.WeaponParticleHandler.ResumeParticle();
 
         Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
         dir.y = 0f;
@@ -108,7 +109,9 @@ public class B2Phaze1AttackState : State<Boss2>
                 enemy.transform.rotation = Quaternion.Slerp(_startRot, _endRot, t2);
 
                 if (t2 >= 1f)
-                {
+                {        
+                    enemy.JudgeAttackHandler.ResetIsAttacking();
+                    enemy.WeaponParticleHandler.PauseParticle();
                     _step = PhaseStep.WaitAfterAttack;
                     _curTime = 0f;
                 }
@@ -170,7 +173,6 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Exit(Boss2 enemy)
     {
         _step = PhaseStep.Done;
-        enemy.JudgeAttackHandler.ResetIsAttacking();
 
         if (enemy.AvoidHandler.IsAvoid)
         {
