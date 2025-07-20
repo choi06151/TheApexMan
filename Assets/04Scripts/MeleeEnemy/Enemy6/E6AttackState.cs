@@ -56,6 +56,8 @@ public class E6AttackState : State<Enemy6>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         Vector3 dir = (enemy.Target.transform.position - enemy.transform.position);
         dir.y = 0f;
         if (dir.sqrMagnitude > 0.01f)
@@ -119,6 +121,7 @@ public class E6AttackState : State<Enemy6>
 
     public override void Exit(Enemy6 enemy)
     {
+        enemy.JudgeAttackHandler.ResetIsAttacking();
         if (enemy.AvoidHandler.IsAvoid)
         {
             enemy.AvoidHandler.ResetIsAvoid();

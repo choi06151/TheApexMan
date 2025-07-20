@@ -52,6 +52,8 @@ public class B2Phaze1AttackState : State<Boss2>
         enemy.AvoidHandler.SetIsAvoidTrue();
         enemy.StunHandler.StopStun();
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         Vector3 dir = (enemy.Target.transform.position - enemy.transform.position).normalized;
         dir.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(dir);
@@ -168,6 +170,7 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Exit(Boss2 enemy)
     {
         _step = PhaseStep.Done;
+        enemy.JudgeAttackHandler.ResetIsAttacking();
 
         if (enemy.AvoidHandler.IsAvoid)
         {

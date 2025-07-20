@@ -25,6 +25,7 @@ public class Enemy2 : BaseObject
     private E2AvoidHandler _avoidHandler;
     private E2DamageHandler _damageHandler;
     private E2ExplosionHandler _explosionHandler;
+    private E2JudgeAttackHandler _judgeAttackHandler;
 
     public Transform HandlerTransform => _handlerTransform;
     public Animator Animator => _animator;
@@ -35,6 +36,7 @@ public class Enemy2 : BaseObject
     public E2AvoidHandler AvoidHandler => _avoidHandler;
     public E2DamageHandler DamageHandler => _damageHandler;
     public E2ExplosionHandler ExplosionHandler => _explosionHandler;
+    public E2JudgeAttackHandler JudgeAttackHandler => _judgeAttackHandler;
 
     protected override void Awake()
     {
@@ -46,6 +48,7 @@ public class Enemy2 : BaseObject
         _avoidHandler = _handlerTransform.GetComponent<E2AvoidHandler>();
         _damageHandler = _handlerTransform.GetComponent<E2DamageHandler>();
         _explosionHandler = _handlerTransform.GetComponent<E2ExplosionHandler>();
+        _judgeAttackHandler = _handlerTransform.GetComponent<E2JudgeAttackHandler>();
 
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);

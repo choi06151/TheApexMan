@@ -29,6 +29,7 @@ public class Boss2 : BaseObject
     private B2AttackTimeHandler _attackTimeHandler;
     private B2AvoidHandler _avoidHandler;
     private B2DamageHandler _damageHandler;
+    private B2JudgeAttackHandler _judgeAttackHandler;
     private Boss2Phaze _boss2Phaze;
 
     public Transform HandlerTransform => _handlerTransform;
@@ -39,6 +40,7 @@ public class Boss2 : BaseObject
     public B2AttackTimeHandler AttackTimeHandler => _attackTimeHandler;
     public B2AvoidHandler AvoidHandler => _avoidHandler;
     public B2DamageHandler DamageHandler => _damageHandler;
+    public B2JudgeAttackHandler JudgeAttackHandler => _judgeAttackHandler;
     public Boss2Phaze Boss2Phaze => _boss2Phaze;
 
     protected override void Awake()
@@ -50,6 +52,7 @@ public class Boss2 : BaseObject
         _attackTimeHandler = _handlerTransform.GetComponent<B2AttackTimeHandler>();
         _avoidHandler = _handlerTransform.GetComponent<B2AvoidHandler>();
         _damageHandler = _handlerTransform.GetComponent<B2DamageHandler>();
+        _judgeAttackHandler = _handlerTransform.GetComponent<B2JudgeAttackHandler>();
 
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinAttackCoolTime, _data.MaxAttackCoolTime);

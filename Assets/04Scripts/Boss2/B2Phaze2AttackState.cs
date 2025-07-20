@@ -46,6 +46,8 @@ public class B2Phaze2AttackState : State<Boss2>
         enemy.AvoidHandler.SetIsAvoidTrue();
         enemy.StunHandler.StopStun();
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         _currentAttack = 0;
         _curTime = 0f;
         _phase = AttackPhase.PlayAnimation;
@@ -155,6 +157,8 @@ public class B2Phaze2AttackState : State<Boss2>
     public override void Exit(Boss2 enemy)
     {
         _isInitialized = false;
+
+        enemy.JudgeAttackHandler.ResetIsAttacking();
 
         if (enemy.AvoidHandler.IsAvoid)
         {

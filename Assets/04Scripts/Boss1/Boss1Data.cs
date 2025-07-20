@@ -40,6 +40,7 @@ public class Boss1Data : ScriptableObject
     [SerializeField] private float _jumpAttackFourthRots;                                  //이중베기 패링 각도
     [SerializeField] private Vector3 _jumpAttackFourthAddPos;
     [SerializeField] private float _jumpAttackParringExistTime;
+    [SerializeField] private float _stopFrontOfPlayerDistance = 1.3f;                          //플레이어 앞에 멈출 거리
 
     [Header("AlbowAttackStateData")]
     [SerializeField] private float[] _albowAttackRots;                                  //이중베기 패링 각도
@@ -89,6 +90,7 @@ public class Boss1Data : ScriptableObject
     public float ShootDelay => _shootDelay;
     public Vector3 StandShootTargetOffset => _standShootTargetOffset;
     public Vector3 KneelShootTargetOffset => _kneelShootTargetOffset;
+
     public float JumpAttackFirstRot => _jumpAttackFirstRot;
     public Vector3 JumpAttackFirstAddPos => _jumpAttackFirstAddPos;
     public float JumpAttackSecondRot => _jumpAttackSecondRot;
@@ -98,6 +100,8 @@ public class Boss1Data : ScriptableObject
     public float JumpAttackFourthRots => _jumpAttackFourthRots;
     public Vector3 JumpAttackFourthAddPos => _jumpAttackFourthAddPos;
     public float JumpAttackParringExistTime => _jumpAttackParringExistTime;
+    public float StopFrontOfPlayerDistance => _stopFrontOfPlayerDistance;
+
     public float[] AlbowAttackRots => _albowAttackRots;
     public Vector3[] AlbowAttackAddPos => _albowAttackAddPos;
     public float[] AlbowAttackParringTimes => _albowAttackParringTimes;

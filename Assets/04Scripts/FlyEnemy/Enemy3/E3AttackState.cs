@@ -40,6 +40,8 @@ public class E3AttackState : State<Enemy3>
         _curTime = 0f;
         enemy.NavMeshAgent.velocity = Vector3.zero;
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         _basePosition = enemy.transform.position;
 
         Vector3 toTarget = enemy.Target.transform.position - enemy.transform.position;
@@ -122,5 +124,8 @@ public class E3AttackState : State<Enemy3>
     }
 
     public override void FixedExecute(Enemy3 enemy) { }
-    public override void Exit(Enemy3 enemy) { }
+    public override void Exit(Enemy3 enemy) 
+    {
+        enemy.JudgeAttackHandler.ResetIsAttacking();
+    }
 }

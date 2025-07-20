@@ -949,6 +949,7 @@ GameObject:
   - component: {fileID: 620599854991027964}
   - component: {fileID: 2839266859798710908}
   - component: {fileID: 4291511310795006093}
+  - component: {fileID: 5041362027417366660}
   m_Layer: 0
   m_Name: Handlers
   m_TagString: Untagged
@@ -1029,6 +1030,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a8b69afa2a900c4ab46878c8d6cf23a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5041362027417366660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2365690264549159093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177e9119b2491644eb04c8d7de3b7120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &2436197567696903577

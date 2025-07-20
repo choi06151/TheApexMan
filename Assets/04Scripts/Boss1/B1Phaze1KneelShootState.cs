@@ -47,6 +47,8 @@ public class B1Phaze1KneelShootState : State<Boss1>
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         _curShootCount = 0;
         _curTime = 0f;
         _step = PhaseStep.WaitBeforeShoot;
@@ -105,6 +107,7 @@ public class B1Phaze1KneelShootState : State<Boss1>
         {
             enemy.AvoidHandler.ResetIsAvoid();
             _step = PhaseStep.WaitAfterShoot;
+            enemy.JudgeAttackHandler.ResetIsAttacking();
             _afterShootWaitTime = Random.Range(2f, 4f);
             _curAfterShootWaitTime = 0f;
             return;

@@ -47,6 +47,8 @@ public class B1Phaze1StandShootState : State<Boss1>
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         _curShootCount = 0;
         _step = PhaseStep.WaitBeforeShoot;
         _curTime = 0f;
@@ -104,6 +106,7 @@ public class B1Phaze1StandShootState : State<Boss1>
         if (_curShootCount >= _shootCount)
         {
             enemy.AvoidHandler.ResetIsAvoid();
+            enemy.JudgeAttackHandler.ResetIsAttacking();
             _step = PhaseStep.WaitAfterShoot;
             _afterShootWaitTime = Random.Range(2f, 4f);
             _curAfterShootWaitTime = 0f;

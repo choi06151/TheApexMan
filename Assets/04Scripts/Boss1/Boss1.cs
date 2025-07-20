@@ -27,6 +27,7 @@ public class Boss1 : BaseObject
     private B1AvoidHandler _avoidHandler;
     private B1DamageHandler _damageHandler;
     private B1ShootHandler _shootHandler;
+    private B1JudgeAttackHandler _judgeAttackHandler;
     private Boss1Phaze _boss1Phaze;
 
     public Transform HandlerTransform => _handlerTransform;
@@ -37,6 +38,7 @@ public class Boss1 : BaseObject
     public B1AvoidHandler AvoidHandler => _avoidHandler;
     public B1DamageHandler DamageHandler => _damageHandler;
     public B1ShootHandler ShootHandler => _shootHandler;
+    public B1JudgeAttackHandler JudgeAttackHandler => _judgeAttackHandler;
     public Boss1Phaze Boss1Phaze => _boss1Phaze;
 
     protected override void Awake()
@@ -47,6 +49,7 @@ public class Boss1 : BaseObject
         _avoidHandler = _handlerTransform.GetComponent<B1AvoidHandler>();
         _damageHandler = _handlerTransform.GetComponent<B1DamageHandler>();
         _shootHandler = _handlerTransform.GetComponent<B1ShootHandler>();
+        _judgeAttackHandler = _handlerTransform.GetComponent<B1JudgeAttackHandler>();
 
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount);
         _damageHandler.Initialize(this, _data.MaxHealth);
@@ -76,7 +79,7 @@ public class Boss1 : BaseObject
         _states[(int)Boss1State.PhazeChange] = new B1PhazeChangeState();
         _states[(int)Boss1State.Phaze2Walk] = new B1Phaze2WalkState(_data.Phase2WalkSpeed, _data.Phase2MoveToAttackStanceDistance);
         _states[(int)Boss1State.Phaze2AttackStance] = new B1Phaze2AttackStanceState(_data.Phase2AttackStanceSpeed, _data.Phase2AttackDistance, _data.Phase2AttackStanceToWalkDistance);
-        _states[(int)Boss1State.Phaze2JumpAttack] = new B1Phaze2JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos, _data.JumpAttackThirdRots, _data.JumpAttackThirdAddPos, _data.JumpAttackFourthRots, _data.JumpAttackFourthAddPos, _data.JumpAttackParringExistTime);
+        _states[(int)Boss1State.Phaze2JumpAttack] = new B1Phaze2JumpAttackState(_data.JumpAttackFirstRot, _data.JumpAttackFirstAddPos, _data.JumpAttackSecondRot, _data.JumpAttackSecondAddPos, _data.JumpAttackThirdRots, _data.JumpAttackThirdAddPos, _data.JumpAttackFourthRots, _data.JumpAttackFourthAddPos, _data.JumpAttackParringExistTime, _data.StopFrontOfPlayerDistance);
         _states[(int)Boss1State.Phaze2AlbowAttack] = new B1Phaze2AlbowAttackState(_data.AlbowAttackRots, _data.AlbowAttackAddPos, _data.AlbowAttackParringTimes, _data.AlbowAttackParringExistTime);
         _states[(int)Boss1State.Phaze2ComboAttack] = new B1Phaze2ComboState(_data.ComboAttackRots, _data.ComboAttackAddPos, _data.ComboAttackParringTimes, _data.ComboAttackParringExistTime);
         _states[(int)Boss1State.Die] = new B1DieState();

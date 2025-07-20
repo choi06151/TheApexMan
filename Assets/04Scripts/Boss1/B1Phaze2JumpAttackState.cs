@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class B1Phaze2JumpAttackState : State<Boss1>
 {
-    private float _vibrateTime = 0.35f;
-    private float _jumpDuration = 1f;
-
     private float _jumpAttackFirstRot;
     private Vector3 _jumpAttackFirstAddPos;
     private float _jumpAttackSecondRot;
@@ -16,17 +13,33 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     private float _jumpAttackFourthRot;
     private Vector3 _jumpAttackFourthAddPos;
     private float _parringExistTime;
+    private float _stopFrontOfPlayerDistance;
 
+    private enum Step
+    {
+        Vibrate,
+        Jump,
+        WaitForThirdParing,
+        WaitForFourthParing,
+        WaitBeforeEnd,
+        Done
+    }
+
+    private Step _step = Step.Vibrate;
     private float _curTime;
+
+    private float _vibrateTime = 0.35f;
+    private float _jumpDuration = 1f;
+
     private Vector3 _startPos;
     private Vector3 _targetPos;
+    private bool _hasResetAvoid;
 
-    private bool _isJumping;
-    private bool _hasSpawnedThirdParing;
-    private bool _hasSpawnedFourthParing;
-    private bool _hasResetAvoid = false;
-
-    public B1Phaze2JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos, float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos, float jumpAttackThirdRot, Vector3 jumpAttackThirdAddPos, float jumpAttackFourthRot, Vector3 jumpAttackFourthAddPos, float parringExistTime)
+    public B1Phaze2JumpAttackState(float jumpAttackFirstRot, Vector3 jumpAttackFirstAddPos,
+        float jumpAttackSecondRot, Vector3 jumpAttackSecondAddPos,
+        float jumpAttackThirdRot, Vector3 jumpAttackThirdAddPos,
+        float jumpAttackFourthRot, Vector3 jumpAttackFourthAddPos,
+        float parringExistTime, float stopFrontOfPlayerDistance)
     {
         _jumpAttackFirstRot = jumpAttackFirstRot;
         _jumpAttackFirstAddPos = jumpAttackFirstAddPos;
@@ -37,6 +50,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         _jumpAttackFourthRot = jumpAttackFourthRot;
         _jumpAttackFourthAddPos = jumpAttackFourthAddPos;
         _parringExistTime = parringExistTime;
+        _stopFrontOfPlayerDistance = stopFrontOfPlayerDistance;
     }
 
     public override void Enter(Boss1 enemy)
@@ -47,16 +61,18 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         _curTime = 0f;
-        _isJumping = false;
+        _step = Step.Vibrate;
         _hasResetAvoid = false;
 
         _startPos = enemy.transform.position;
-        Vector3 dirToPlayer = (enemy.Target.transform.position - enemy.transform.position).normalized;
+
+        Vector3 dirToPlayer = (enemy.Target.transform.position - _startPos).normalized;
         dirToPlayer.y = 0f;
 
-        float stopDistance = 1.3f;
-        _targetPos = enemy.Target.transform.position - dirToPlayer * stopDistance;
+        _targetPos = enemy.Target.transform.position - dirToPlayer * _stopFrontOfPlayerDistance;
         enemy.transform.rotation = Quaternion.LookRotation(dirToPlayer);
 
         enemy.Animator.Play("JumpAttack", 0, 0f);
@@ -72,58 +88,96 @@ public class B1Phaze2JumpAttackState : State<Boss1>
             _hasResetAvoid = true;
         }
 
-        if (!_isJumping)
+        if (_curTime > 5f && _curTime < 9f && enemy.DamageHandler.IsDamaged)
         {
-            if (_curTime < _vibrateTime)
-            {
-                float shakeAmount = 0.05f;
-                Vector3 shake = enemy.transform.right * Mathf.Sin(_curTime * 100f) * shakeAmount;
-                enemy.transform.position = _startPos + shake;
-            }
-            else
-            {
-                _curTime = 0f;
-                _isJumping = true;
-                _startPos = enemy.transform.position;
+            enemy.ChangeState(Boss1State.Damaged);
+            return;
+        }
 
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
-            }
+        switch (_step)
+        {
+            case Step.Vibrate:
+                DoVibrate(enemy);
+                break;
+            case Step.Jump:
+                DoJump(enemy);
+                break;
+            case Step.WaitForThirdParing:
+                DoWaitForThirdParing(enemy);
+                break;
+            case Step.WaitForFourthParing:
+                DoWaitForFourthParing(enemy);
+                break;
+            case Step.WaitBeforeEnd:
+                DoWaitBeforeEnd(enemy);
+                break;
+            case Step.Done:
+                enemy.ChangeState(Boss1State.Phaze2AttackStance);
+                break;
+        }
+    }
+
+    private void DoVibrate(Boss1 enemy)
+    {
+        if (_curTime < _vibrateTime)
+        {
+            float shakeAmount = 0.05f;
+            Vector3 shake = enemy.transform.right * Mathf.Sin(_curTime * 100f) * shakeAmount;
+            enemy.transform.position = _startPos + shake;
         }
         else
         {
-            float t = _curTime / _jumpDuration;
-            if (_curTime > 5f && _curTime < 9f)
-            {
-                if (enemy.DamageHandler.IsDamaged)
-                {
-                    enemy.ChangeState(Boss1State.Damaged);
-                    return;
-                }
-            }
+            _curTime = 0f;
+            _step = Step.Jump;
+            _startPos = enemy.transform.position;
 
-            if (_curTime >= 9f)
-            {
-                enemy.ChangeState(Boss1State.Phaze2AttackStance);
-            }
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
+        }
+    }
 
-            if (_curTime >= 3f && !_hasSpawnedThirdParing)
-            {
-                _hasSpawnedThirdParing = true;
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackThirdRot, _jumpAttackThirdAddPos);
-            }
+    private void DoJump(Boss1 enemy)
+    {
+        float t = Mathf.Clamp01(_curTime / _jumpDuration);
+        Vector3 horizontal = Vector3.Lerp(_startPos, _targetPos, t);
+        float height = 1.5f;
+        float yOffset = 4 * height * t * (1 - t);
+        float y = Mathf.Max(_startPos.y, _startPos.y + yOffset);
+        enemy.transform.position = new Vector3(horizontal.x, y, horizontal.z);
 
-            if (_curTime >= 4f && !_hasSpawnedFourthParing)
-            {
-                _hasSpawnedFourthParing = true;
-                ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFourthRot, _jumpAttackFourthAddPos);
-            }
+        if (_curTime >= _jumpDuration)
+        {
+            _curTime = 0f;
+            _step = Step.WaitForThirdParing;
+        }
+    }
 
-            float height = 1.5f;
-            Vector3 horizontal = Vector3.Lerp(_startPos, _targetPos, t);
-            float yOffset = 4 * height * t * (1 - t);
-            float y = Mathf.Max(_startPos.y, _startPos.y + yOffset);
-            enemy.transform.position = new Vector3(horizontal.x, y, horizontal.z);
+    private void DoWaitForThirdParing(Boss1 enemy)
+    {
+        if (_curTime >= 2f)
+        {
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackThirdRot, _jumpAttackThirdAddPos);
+            _curTime = 0f;
+            _step = Step.WaitForFourthParing;
+        }
+    }
+
+    private void DoWaitForFourthParing(Boss1 enemy)
+    {
+        if (_curTime >= 1f)
+        {
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFourthRot, _jumpAttackFourthAddPos);
+            _curTime = 0f;
+            _step = Step.WaitBeforeEnd;
+        }
+    }
+
+    private void DoWaitBeforeEnd(Boss1 enemy)
+    {
+        if (_curTime >= 2f)
+        {
+            enemy.JudgeAttackHandler.ResetIsAttacking();
+            _step = Step.Done;
         }
     }
 

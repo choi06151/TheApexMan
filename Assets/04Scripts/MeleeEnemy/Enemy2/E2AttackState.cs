@@ -43,6 +43,8 @@ public class E2AttackState : State<Enemy2>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
+        enemy.JudgeAttackHandler.SetIsAttacking();
+
         _curTime = 0f;
         _step = Step.WaitBeforeAttack;
 
@@ -84,6 +86,7 @@ public class E2AttackState : State<Enemy2>
 
     public override void Exit(Enemy2 enemy)
     {
+        enemy.JudgeAttackHandler.ResetIsAttacking();
         if (enemy.AvoidHandler.IsAvoid)
         {
             enemy.AvoidHandler.ResetIsAvoid();
