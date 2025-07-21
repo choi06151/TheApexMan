@@ -10,12 +10,14 @@ public class PlayerParingDetecter : MonoBehaviour
     public Transform handler;
     private IStunable Istunable;
     private IDamageable Idamageable;
+    private IJudgeAttackable iJudgeAttackable;
     // Start is called before the first frame update
 
     private void Awake()
     {
         Istunable=handler.GetComponent<IStunable>();
         Idamageable=handler.GetComponent<IDamageable>();
+        iJudgeAttackable=handler.GetComponent<IJudgeAttackable>();
     }
 
     void Start()
@@ -31,7 +33,7 @@ public class PlayerParingDetecter : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("PlayerWeapon"))
+        if (other.CompareTag("PlayerWeapon")&&iJudgeAttackable.IsAttacking)
         {
             // 트리거 충돌 위치 유사값 계산
             Vector3 hitPoint = other.ClosestPoint(transform.position);
@@ -53,7 +55,7 @@ public class PlayerParingDetecter : MonoBehaviour
             });
             
         }
-        else if (other.CompareTag("MainCamera"))
+        else if (other.CompareTag("MainCamera")&&iJudgeAttackable.IsAttacking)
         {
             PlayerStatus.instance.damageController.CalculateGetDamage(10); //플레이어한테 데미지 주기
         }

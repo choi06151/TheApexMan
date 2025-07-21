@@ -84,8 +84,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         playerData=GetComponent<PlayerData>();
-        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        SetState(GameState.WaitingToStart);
+        HandStatusDetectScript.instance.SwitchIsMakeAble(true);
+        //SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
