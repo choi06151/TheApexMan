@@ -585,7 +585,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 1c2515adf9d032b4885e02070551d0fb, type: 2}
+    m_Motion: {fileID: 7400000, guid: b43fbe92206ec5940a23bd8a970d9f3d, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -593,25 +593,25 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 86b0ea2cb85f09a4c8d992bcb78a0911, type: 2}
-    m_Threshold: 1
+    m_Motion: {fileID: 7400000, guid: 0736cd4163fc3eb4db513f8d046f364f, type: 2}
+    m_Threshold: 0.8
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 0.8
     m_CycleOffset: 0
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 65f5594f0f3310b4081bcb604c235e79, type: 2}
-    m_Threshold: 3
+    m_Motion: {fileID: 7400000, guid: f1d092c35a9c71743b6770f44de2afe5, type: 2}
+    m_Threshold: 1.5
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 1.2
     m_CycleOffset: 0
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   m_BlendParameter: moveSpeed
   m_BlendParameterY: Blend
   m_MinThreshold: 0
-  m_MaxThreshold: 3
+  m_MaxThreshold: 1.5
   m_UseAutomaticThresholds: 0
   m_NormalizedBlendValues: 0
   m_BlendType: 0
