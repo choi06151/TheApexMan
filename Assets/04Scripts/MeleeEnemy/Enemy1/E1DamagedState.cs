@@ -16,7 +16,7 @@ public class E1DamagedState : State<Enemy1>
 
         int random = 0;
         enemy.Animator.SetFloat("damageIndex", random);
-        enemy.Animator.SetTrigger("doDamage");
+        enemy.Animator.Play("DamageTree",0,0);
     }
 
     public override void Execute(Enemy1 enemy)
