@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.AI;
 
 public class B2AttackStanceState : State<Boss2>
 {
@@ -129,20 +130,32 @@ public class B2AttackStanceState : State<Boss2>
 
         for (int i = 0; i < maxAttempts; i++)
         {
-            Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(_attackDistance-0.5f, _attackStanceToWalkDistance);
+            // 기존 방식 유지
+            Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(_attackDistance - 0.5f, _attackStanceToWalkDistance);
             Vector3 candidate = targetPos + new Vector3(randomCircle.x, 0f, randomCircle.y);
 
+            // 플레이어 기준 각도 제한 (정면 ±120도)
             Vector3 dirToCandidate = (candidate - targetPos).normalized;
             float angle = Vector3.Angle(targetForward, dirToCandidate);
-            if (angle < 120f)
+            if (angle > 120f) continue;
+
+            // ❗ NavMesh 유효성 검사 추가
+            NavMeshPath path = new NavMeshPath();
+            if (enemy.NavMeshAgent.CalculatePath(candidate, path) && path.status == NavMeshPathStatus.PathComplete)
             {
                 _currentDestination = candidate;
+
+                // 시각화 (선택된 경로)
+                Debug.DrawLine(targetPos, candidate, Color.green, 2f);
                 return;
             }
         }
 
-        _currentDestination = enemy.transform.position;
+        // fallback 목적지: 플레이어 앞쪽
+        _currentDestination = targetPos + targetForward * (_attackDistance + 0.5f);
+        Debug.DrawLine(targetPos, _currentDestination, Color.red, 2f);
     }
+
     private void LookAtTarget(Boss2 enemy)
     {
         Vector3 lookDir = (enemy.Target.transform.position - enemy.transform.position);

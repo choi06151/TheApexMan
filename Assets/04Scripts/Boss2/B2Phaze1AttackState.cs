@@ -46,6 +46,8 @@ public class B2Phaze1AttackState : State<Boss2>
         Debug.Log("B2Phaze1AttackState");
 
         enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.updatePosition = true;
+        enemy.NavMeshAgent.updateRotation = false;
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
