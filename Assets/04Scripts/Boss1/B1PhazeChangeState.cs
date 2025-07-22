@@ -16,6 +16,7 @@ public class B1PhazeChangeState : State<Boss1>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
+        enemy.SetBossPhaze(Boss1Phaze.PhazeChanging);
         enemy.Animator.SetTrigger("doPutRifle");
         _curTime = 0f;
     }
@@ -34,6 +35,7 @@ public class B1PhazeChangeState : State<Boss1>
 
     public override void Exit(Boss1 enemy)
     {
+        enemy.SetBossPhaze(Boss1Phaze.Phaze2);
         enemy.DamageHandler.ResetIsDamaged();
     }
 }

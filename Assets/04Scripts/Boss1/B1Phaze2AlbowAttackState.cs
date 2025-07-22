@@ -20,6 +20,7 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
     private float _curTime;
     private int _paringIndex;
     private bool _hasResetAvoid = false;
+    private bool _attacked = false;
 
     public B1Phaze2AlbowAttackState(
         float[] attackRots,
@@ -41,18 +42,15 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
 
-        enemy.JudgeAttackHandler.SetIsAttacking();
-
         _curTime = 0f;
         _paringIndex = 0;
         _hasResetAvoid = false;
+        _attacked = false;
         _step = Step.Wait;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
-
-        enemy.Animator.SetTrigger("doAlbowAttack");
     }
 
     public override void Execute(Boss1 enemy)
@@ -87,20 +85,23 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
 
     private void StepWait(Boss1 enemy)
     {
-        if (_parringTimes.Length > 0 && _curTime >= _parringTimes[0])
-        {
-            _step = Step.Attack;
-        }
+        _step = Step.Attack;
     }
 
     private void StepAttack(Boss1 enemy)
     {
+        if (!_attacked && _parringTimes.Length > 0 && _curTime >= 0.5f)
+        {
+            enemy.Animator.SetTrigger("doAlbowAttack");
+            _attacked = true;
+        }
+
         while (_paringIndex < _parringTimes.Length && _curTime >= _parringTimes[_paringIndex])
         {
             float rot = (_paringIndex < _attackRots.Length) ? _attackRots[_paringIndex] : 0f;
             Vector3 addPos = (_paringIndex < _attackAddPos.Length) ? _attackAddPos[_paringIndex] : Vector3.zero;
 
-            if (_paringIndex == 0 || _paringIndex == 6 || _paringIndex == 7)
+            if (_paringIndex == 0 || _paringIndex == 8 || _paringIndex == 9)
             {
                 ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
             }
