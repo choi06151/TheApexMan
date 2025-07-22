@@ -17,7 +17,7 @@ public class ControlCenter : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        
     }
     
     // Start is called before the first frame update

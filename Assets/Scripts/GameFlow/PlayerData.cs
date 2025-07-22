@@ -9,13 +9,14 @@ public class PlayerData : MonoBehaviour
     private Dictionary<GameManager.Difficulty, int> clearedStages 
         = new Dictionary<GameManager.Difficulty, int>();
 
-    private float _playTime; //지금까지 총 플레이시간 
+    private float _allPlayTime;
+    private float _currentPlayTime; //지금까지 총 플레이시간 
     private bool _isPlaying;
     private List<WeaponData> _colleteData=new List<WeaponData>(); // 지금까지 총 모은 무기 
     void Start()
     {
         if(_isPlaying)
-            _playTime += Time.deltaTime;
+            _currentPlayTime += Time.deltaTime;
     }
 
     // Update is called once per frame
@@ -67,5 +68,10 @@ public class PlayerData : MonoBehaviour
     public void GetNewWeapon(WeaponData weapon)
     {
         _colleteData.Add(weapon);
+    }
+
+    public float GetCurrentPlayTime()
+    {
+        return _currentPlayTime;
     }
 }

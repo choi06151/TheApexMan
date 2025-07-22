@@ -21,7 +21,7 @@ public class AssistAIController : MonoBehaviour
     private Vector3 _targetPosition;
 
     public GameObject roomClearer;
-    
+    public GameObject gameEndClearer;
     
     
     private void Awake()
@@ -32,7 +32,7 @@ public class AssistAIController : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        
     }
 
     private void Start()

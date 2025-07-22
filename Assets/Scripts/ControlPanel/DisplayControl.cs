@@ -41,7 +41,7 @@ public class DisplayControl : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        
     }
     // Update is called once per frame
     void Update()

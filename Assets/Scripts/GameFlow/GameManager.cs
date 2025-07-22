@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.Threading;
 using DG.Tweening;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -47,20 +50,40 @@ public class GameManager : MonoBehaviour
     }
 
     public static GameManager instance { get; private set; }
-
     public GameState CurrentState { get; private set; }
+    
+    [Header("GameEnd UISettings")]
+    [SerializeField]
+    private List<GameObject> endObjects = new List<GameObject>(); // 0 - 성공 1 -실패 
+    [SerializeField] 
+    private List<TextMeshProUGUI> difficultyText = new List<TextMeshProUGUI>();
+    [SerializeField] 
+    private List<TextMeshProUGUI> attackedDamageText = new List<TextMeshProUGUI>();
+    [SerializeField]
+    private List<TextMeshProUGUI> playTimeText = new List<TextMeshProUGUI>();
+    [SerializeField]
+    private List<TextMeshProUGUI> ConnectEndText = new List<TextMeshProUGUI>();
     
     [Header("Player UISettings")]
     public TextMeshProUGUI percentText;
     public GameObject percentBar;
     public GameObject hpUI;
+    public Image enemyHpBar;
+    
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
+    private Difficulty _currentDifficulty;
     public int currentStage = 1;
     public int maxStage = 8;
 
     [Header("Spawn Settings")]
-     
+    public Boss1Data boss1Data;
+    public Boss2Data boss2Data;
+    public Enemy1Data enemy1Data;
+    public Enemy2Data enemy2Data;
+    public Enemy3Data enemy3Data;
+    public Enemy4Data enemy4Data;
+    public Enemy6Data enemy6Data;
  
         
     private float stageTimer = 0f;
@@ -78,14 +101,14 @@ public class GameManager : MonoBehaviour
         }
 
         instance = this;
-        DontDestroyOnLoad(gameObject);
+        
     }
 
     private void Start()
     {
         playerData=GetComponent<PlayerData>();
-        HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        //SetState(GameState.WaitingToStart);
+        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
+        SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
@@ -158,6 +181,7 @@ public class GameManager : MonoBehaviour
         
         percentBar.SetActive(true);
         hpUI.SetActive(true);
+        
         yield return new WaitForSeconds(3f);
         SetState(GameState.Playing);
     }
@@ -255,6 +279,7 @@ public class GameManager : MonoBehaviour
 
     public void OnBossDefeated()
     {
+        enemyHpBar.enabled = false;
         bossDefeated = true;
     }
 
@@ -275,7 +300,7 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    int randomCount = Random.Range(2, 4); // 2 또는 3개
+                    int randomCount = Random.Range(2, 3); // 2 또는 3개
 
                     List<int> selectedValues = new List<int>();
                     for (int i = 0; i < randomCount; i++)
@@ -298,6 +323,8 @@ public class GameManager : MonoBehaviour
 
     private void SpawnBoss(StageInfo stage)
     {
+        percentBar.SetActive(false);
+        enemyHpBar.enabled = true;
         if (stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
         {
             int randomIndex = Random.Range(0, stage.enemyIdx.Count);
@@ -384,4 +411,101 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    public void EnemySettingByDifficulty(Difficulty difficulty)
+    {
+        _currentDifficulty=difficulty;
+    }
+
+    public void SetEndUI(bool isSuccess)
+    {
+        Instantiate(AssistAIController.Instance.gameEndClearer);//적들 다 클리어 
+        
+        if (isSuccess)//성공이라면
+        {
+            Transform cam = Camera.main.transform;
+            Transform obj = endObjects[0].transform;
+
+
+            obj.position = cam.position + cam.forward * 3f;
+
+            obj.LookAt(cam);
+            
+            endObjects[0].SetActive(true);
+            string difficult="";
+            switch (_currentDifficulty)
+            {
+                case Difficulty.Easy:
+                    difficult = "쉬움";
+                    break;
+                case Difficulty.Normal:
+                    difficult = "보통";
+                    break;
+                case Difficulty.Hard:
+                    difficult = "어려움";
+                    break;
+            }
+            difficultyText[0].text = "난이도:"+difficult;
+            
+            attackedDamageText[0].text ="입힌 피해량:"+PlayerStatus.instance.damageController.GetAttackedDamage().ToString();
+            
+            playTimeText[0].text = "플레이 시간:"+playerData.GetCurrentPlayTime();
+        }
+        else
+        {
+            Transform cam = Camera.main.transform;
+            Transform obj = endObjects[0].transform;
+
+
+            obj.position = cam.position + cam.forward * 3f;
+
+            obj.LookAt(cam);
+            
+            endObjects[1].SetActive(true);
+            string difficult="";
+            switch (_currentDifficulty)
+            {
+                case Difficulty.Easy:
+                    difficult = "쉬움";
+                    break;
+                case Difficulty.Normal:
+                    difficult = "보통";
+                    break;
+                case Difficulty.Hard:
+                    difficult = "어려움";
+                    break;
+            }
+            difficultyText[1].text = "난이도:"+difficult;
+            
+            attackedDamageText[1].text ="입힌 피해량:"+PlayerStatus.instance.damageController.GetAttackedDamage().ToString();
+            
+            playTimeText[1].text = "플레이 시간:"+playerData.GetCurrentPlayTime();
+        }
+
+        ReStartCountdown();
+    }
+   
+
+    private void ReStartCountdown()
+    {
+        int time = 30;
+
+        DOTween.To(() => time, x => {
+                time = x;
+                ConnectEndText[0].text = "접속 종료 : " + time;
+                ConnectEndText[1].text = "접속 종료 : " + time;
+            }, 0, 10f)
+            .SetEase(Ease.Linear)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                ConnectEndText[0].text = "접속 종료 : 0";
+                ConnectEndText[1].text = "접속 종료 : 0";
+                // 여기에 종료 처리 로직 넣어도 됨
+                
+                Scene currentScene = SceneManager.GetActiveScene();
+                SceneManager.LoadScene(currentScene.name);
+            });
+    }
+    
 }

@@ -101,4 +101,5 @@ public class Boss2Data : ScriptableObject
 
 
     public float StunTime => _stunTime;
+    
 }

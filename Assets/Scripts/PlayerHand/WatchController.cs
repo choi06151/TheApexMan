@@ -27,7 +27,7 @@ public class WatchController : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+
     }
 
     void Start()

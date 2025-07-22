@@ -26,7 +26,7 @@ public class AppereanceController : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+       
     }
     
     private void Start()

@@ -51,8 +51,7 @@ public class WeaponControl : MonoBehaviour
 
         _lastLeftPos = leftHand.transform.position;
         _lastRightPos = rightHand.transform.position;
-        
-        DontDestroyOnLoad(gameObject);
+   
     }
 
     // Start is called before the first frame update

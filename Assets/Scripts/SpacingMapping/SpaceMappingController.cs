@@ -39,7 +39,7 @@ public class SpaceMappingController : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+
     }
     private void Start()
     {

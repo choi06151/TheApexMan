@@ -110,4 +110,6 @@ public class Boss1Data : ScriptableObject
     public Vector3[] ComboAttackAddPos => _comboAttackAddPos;
     public float[] ComboAttackParringTimes => _comboAttackParringTimes;
     public float ComboAttackParringExistTime => _comboAttackParringExistTime;
+
+    
 }

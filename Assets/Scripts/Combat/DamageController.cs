@@ -10,6 +10,7 @@ public class DamageController : MonoBehaviour
     public GameObject damageIndicator;
     public GameObject CrackGlass;
     
+    private float _AttackedDamage=0; //해당 게임의 누적 데미지
     
     private float _LlastAttackTime = -10f; //단검 
     private int _LcomboCount = 0;
@@ -114,7 +115,7 @@ public class DamageController : MonoBehaviour
                 PlayerStatus.instance.getHp(-inputDamage*0.5f);
             }
             target.GetComponentInChildren<IDamageable>().GetDamaged(-inputDamage);
-
+            _AttackedDamage+=-inputDamage;
             return;
         }
    
@@ -219,6 +220,7 @@ public class DamageController : MonoBehaviour
         }
         target.GetComponentInChildren<IDamageable>().GetDamaged(result);
         //Destroy(target.gameObject);
+        _AttackedDamage+=result;
         
     }
     public void OnLongEnhancer( )
@@ -237,5 +239,10 @@ public class DamageController : MonoBehaviour
         {
             _RShortComboOn = true;
         }
+    }
+
+    public float GetAttackedDamage()
+    {
+        return _AttackedDamage;
     }
 }

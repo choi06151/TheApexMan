@@ -38,7 +38,7 @@ public class ControlConsole : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+  
     }
 
 

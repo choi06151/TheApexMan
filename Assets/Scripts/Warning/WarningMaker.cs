@@ -33,7 +33,7 @@ public class WarningMaker : MonoBehaviour
                     return;
                 }
                 Instance = this;
-                DontDestroyOnLoad(gameObject);  // 씬 전환에도 유지되게 할 경우
+           
             }
             
             void Update()

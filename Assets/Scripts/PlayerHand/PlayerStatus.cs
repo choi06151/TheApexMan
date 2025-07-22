@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering.UI;
 using UnityEngine.UI;
@@ -59,7 +60,7 @@ public class PlayerStatus : MonoBehaviour
 
         instance = this;
 
-        DontDestroyOnLoad(gameObject);
+        
     }
 
     private void Start()
@@ -290,14 +291,39 @@ public class PlayerStatus : MonoBehaviour
         hpIndicator.UpdateHp();
         if (_currentHp <= 0)
         {
-            Image crackImage = brokenGlass.GetComponent<Image>();
-
-            // 알파를 0.4로 설정
-            Color color = crackImage.color;
-            color.a = 0.4f;
-            crackImage.color = color;
+            PlayerDie();
             //죽음처리
         }
+    }
+
+    private void PlayerDie()
+    {
+        // 이미지 컴포넌트 가져오기
+        Image crackImage = brokenGlass.GetComponent<Image>();
+        Color initialColor = crackImage.color;
+        initialColor.a = 0f;
+        crackImage.color = initialColor; // 처음에는 완전 투명
+
+        // 알파값 0 → 0.4로 페이드
+        crackImage.DOFade(0.4f, 1f)
+            .SetEase(Ease.OutQuad)
+            .SetUpdate(true); // timeScale 영향 안 받게
+
+        // 시간 슬로우
+        DOTween.To(() => Time.timeScale, x => Time.timeScale = x, 0f, 1f)
+            .SetEase(Ease.OutQuad)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                crackImage.DOFade(0f, 0.5f)
+                    .SetEase(Ease.OutQuad);
+                    
+                
+                Time.timeScale = 1;
+                
+                GameManager.instance.SetEndUI(false);
+                //DialogueText.Instance.ShowDialogue(10);
+            });
     }
 
     public float GetCaledDamage(WatchController.WatchType location, WeaponType weaponType)

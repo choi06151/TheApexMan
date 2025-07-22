@@ -35,7 +35,7 @@ public class DialogueText : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);  // 씬 전환에도 유지되게 할 경우
+        
         warningAnimator = warningImage.AddComponent<Animator>();
     }
 

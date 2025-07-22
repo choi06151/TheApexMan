@@ -42,7 +42,7 @@ public class FindWallAndBroker : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+     
     }
 
     public void BreakWall()
@@ -142,6 +142,10 @@ public class FindWallAndBroker : MonoBehaviour
         enemySpawner.SpawnEnemy(spawnType);
     }
 
+    if (spawnInts.Count == 1)//보스 소환이라면
+    {
+        _spawnedObjects[0].AddComponent<BossIndicator>();
+    }
     if (platform != null)
     {
         Vector3 originalPos = platform.transform.position;

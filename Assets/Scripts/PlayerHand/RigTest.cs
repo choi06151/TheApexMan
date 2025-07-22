@@ -20,7 +20,7 @@ public class RigTest : MonoBehaviour
 
         instance = this;
         
-        DontDestroyOnLoad(gameObject);
+  
     }
 
 

@@ -24,7 +24,6 @@ public class ParingMaker : MonoBehaviour
 
         instance = this;
 
-        DontDestroyOnLoad(gameObject);
     }
 
     public void SpawnSwordParing(float paringTime, GameObject caller, float zAngle, Vector3 addPos)
