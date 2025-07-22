@@ -9,10 +9,10 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 0effd61ada6e0f54189ae814e4aff6a4, type: 2}
+    m_Motion: {fileID: 7400000, guid: 459b235ccf2650a43ae85b85917c6d37, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 1
+    m_TimeScale: 1.2
     m_CycleOffset: 0
     m_DirectBlendParameter: Blend
     m_Mirror: 0
@@ -499,7 +499,7 @@ BlendTree:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Blend Tree
+  m_Name: DamageTree
   m_Childs:
   - serializedVersion: 2
     m_Motion: {fileID: 7400000, guid: dc7f67e558b6a9842b5e7e84f71f4fca, type: 2}

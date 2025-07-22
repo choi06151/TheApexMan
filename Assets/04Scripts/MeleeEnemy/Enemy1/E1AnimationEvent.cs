@@ -6,11 +6,15 @@ public class E1AnimationEvent : MonoBehaviour
 {
     public Enemy1 Enemy;
     private E1DamageHandler _damageHandler;
+    private E1JudgeAttackHandler _judgeAttackHandler;
 
     private void Awake()
     {
         Enemy = GetComponent<Enemy1>();
-        _damageHandler = transform.GetChild(1).GetComponent<E1DamageHandler>();
+
+        Transform handlerTransform = transform.GetChild(1);
+        _damageHandler = handlerTransform.GetComponent<E1DamageHandler>();
+        _judgeAttackHandler = handlerTransform .GetComponent<E1JudgeAttackHandler>();
     }
 
     public void ChangeToAttackStance()
@@ -20,6 +24,9 @@ public class E1AnimationEvent : MonoBehaviour
             Enemy.ChangeState(Enemy1State.AttackStance);
         }
     }
+    public void SetIsAttacking() => _judgeAttackHandler.SetIsAttacking();
+    public void ResetIsAttacking() => _judgeAttackHandler.ResetIsAttacking();
+
     public void DoRunAndRoll()
     {
         Destroy(Enemy.GetComponent<Rigidbody>());
