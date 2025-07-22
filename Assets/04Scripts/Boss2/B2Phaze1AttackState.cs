@@ -46,10 +46,11 @@ public class B2Phaze1AttackState : State<Boss2>
         Debug.Log("B2Phaze1AttackState");
 
         enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.ResetPath();
+        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = false;
         enemy.NavMeshAgent.speed = 0;
-        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
         enemy.StunHandler.StopStun();
@@ -142,16 +143,22 @@ public class B2Phaze1AttackState : State<Boss2>
 
     private void SetupFrontMove(Boss2 enemy)
     {
-        Vector3 dir = (enemy.transform.position - enemy.Target.transform.position).normalized;
+        Vector3 dir = (enemy.Target.transform.position - enemy.transform.position);
         dir.y = 0f;
+        dir.Normalize();
 
         _startPos = enemy.transform.position;
-        _endPos = enemy.Target.transform.position + dir * _frontMoveDistance;
+
+        _endPos = enemy.Target.transform.position - dir * _frontMoveDistance;
         _endPos.y = _startPos.y;
 
+        Vector3 moveDir = _endPos - _startPos;
+        moveDir.y = 0f;
         _startRot = enemy.transform.rotation;
-        _endRot = Quaternion.LookRotation(-dir);
+        _endRot = Quaternion.LookRotation(moveDir);
     }
+
+
 
     private void SetupBackMove(Boss2 enemy)
     {
@@ -175,6 +182,7 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Exit(Boss2 enemy)
     {
         _step = PhaseStep.Done;
+        enemy.WeaponParticleHandler.PauseParticle();
 
         if (enemy.AvoidHandler.IsAvoid)
         {

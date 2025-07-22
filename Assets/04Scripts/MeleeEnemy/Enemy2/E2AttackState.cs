@@ -43,8 +43,6 @@ public class E2AttackState : State<Enemy2>
         enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
-        enemy.JudgeAttackHandler.SetIsAttacking();
-
         _curTime = 0f;
         _step = Step.WaitBeforeAttack;
 

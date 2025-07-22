@@ -10,8 +10,9 @@ public class B2DamagedState : State<Boss2>
 
         enemy.DamageHandler.ResetIsDamaged();
         enemy.NavMeshAgent.isStopped = true;
-        enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.ResetPath();
         enemy.NavMeshAgent.velocity = Vector3.zero;
+        enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
 
         int random = 0;

@@ -15,8 +15,9 @@ public class B2StunedState : State<Boss2>
     {
         Debug.Log("StunedState");
         enemy.NavMeshAgent.isStopped = true;
-        enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.ResetPath();
         enemy.NavMeshAgent.velocity = Vector3.zero;
+        enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.StunHandler.StartStun(_stunTime);
     }

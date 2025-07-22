@@ -40,10 +40,11 @@ public class B2Phaze2AttackState : State<Boss2>
         Debug.Log("B2Phaze2AttackState Enter");
 
         enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.ResetPath();
+        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = false;
         enemy.NavMeshAgent.speed = 0;
-        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
         enemy.StunHandler.StopStun();
@@ -82,7 +83,7 @@ public class B2Phaze2AttackState : State<Boss2>
                 _attackRot = Random.Range(-90, 90);
                 enemy.Animator.SetTrigger("doPhaze2Attack");
                 ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
-
+                enemy.WeaponParticleHandler.ResumeParticle();
                 _currentAttack++;
                 _curTime = 0f;
                 _phase = AttackPhase.WaitBeforeTeleport;
@@ -100,6 +101,7 @@ public class B2Phaze2AttackState : State<Boss2>
                 PerformTeleport(enemy);
                 _curTime = 0f;
                 _phase = AttackPhase.WaitAfterTeleport;
+                enemy.WeaponParticleHandler.PauseParticle();
                 break;
 
             case AttackPhase.WaitAfterTeleport:

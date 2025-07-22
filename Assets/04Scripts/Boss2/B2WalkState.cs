@@ -27,6 +27,8 @@ public class B2WalkState : State<Boss2>
         Debug.Log("WalkState");
 
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.ResetPath();
+        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _walkSpeed;

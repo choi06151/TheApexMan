@@ -30,6 +30,8 @@ public class B2AttackStanceState : State<Boss2>
         Debug.Log("AttackStanceState");
 
         enemy.NavMeshAgent.isStopped = false;
+        enemy.NavMeshAgent.ResetPath();
+        enemy.NavMeshAgent.velocity = Vector3.zero;
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
