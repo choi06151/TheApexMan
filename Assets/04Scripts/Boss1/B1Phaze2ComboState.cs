@@ -21,6 +21,7 @@ public class B1Phaze2ComboState : State<Boss1>
     private float _curTime;
     private int _attackIndex;
     private bool _hasResetAvoid = false;
+    private bool _attacked;
 
     public B1Phaze2ComboState(
         float[] attackRots,
@@ -42,31 +43,28 @@ public class B1Phaze2ComboState : State<Boss1>
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
 
-        enemy.JudgeAttackHandler.SetIsAttacking();
-
         _curTime = 0f;
         _attackIndex = 0;
+        _attacked = false;
         _hasResetAvoid = false;
         _step = Step.Wait;
 
         Vector3 direction = (enemy.Target.transform.position - enemy.transform.position).normalized;
         direction.y = 0f;
         enemy.transform.rotation = Quaternion.LookRotation(direction);
-
-        enemy.Animator.SetTrigger("doComboAttack");
     }
 
     public override void Execute(Boss1 enemy)
     {
         _curTime += Time.deltaTime;
 
-        if (!_hasResetAvoid && _curTime >= 2.06f)
+        if (!_hasResetAvoid && _curTime >= 2.06)
         {
             enemy.AvoidHandler.ResetIsAvoid();
             _hasResetAvoid = true;
         }
 
-        if (_curTime > 2.06f && _curTime < 4f && enemy.DamageHandler.IsDamaged)
+        if (_curTime > 2.06 && _curTime < 4.5f && enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Boss1State.Damaged);
             return;
@@ -75,7 +73,7 @@ public class B1Phaze2ComboState : State<Boss1>
         switch (_step)
         {
             case Step.Wait:
-                StepWait();
+                StepWait(enemy);
                 break;
 
             case Step.ComboAttack:
@@ -88,16 +86,19 @@ public class B1Phaze2ComboState : State<Boss1>
         }
     }
 
-    private void StepWait()
+    private void StepWait(Boss1 enemy)
     {
-        if (_attackTimes.Length > 0 && _curTime >= _attackTimes[0])
-        {
-            _step = Step.ComboAttack;
-        }
+        _step = Step.ComboAttack;
     }
 
     private void StepComboAttack(Boss1 enemy)
     {
+        if (!_attacked && _attackTimes.Length > 0 && _curTime >= 0.5f)
+        {
+            enemy.Animator.SetTrigger("doComboAttack");
+            _attacked = true;
+        }
+
         while (_attackIndex < _attackTimes.Length && _curTime >= _attackTimes[_attackIndex])
         {
             float rot = (_attackIndex < _attackRots.Length) ? _attackRots[_attackIndex] : 0f;
@@ -107,7 +108,7 @@ public class B1Phaze2ComboState : State<Boss1>
             _attackIndex++;
         }
 
-        if (_curTime >= 4f)
+        if (_curTime >= 4.5f)
         {
             _step = Step.Done;
         }

@@ -5,7 +5,7 @@ using UnityEngine.AI;
 using UnityEngine.Playables;
 public enum Boss1Phaze
 {
-    Phaze1, Phaze2
+    Phaze1, PhazeChanging, Phaze2
 }
 public enum Boss1State
 {

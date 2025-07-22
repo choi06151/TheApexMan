@@ -29,7 +29,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     private float _curTime;
 
     private float _vibrateTime = 0.35f;
-    private float _jumpDuration = 1f;
+    private float _jumpDuration = 0.8f;
 
     private Vector3 _startPos;
     private Vector3 _targetPos;
@@ -60,8 +60,6 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
         enemy.AvoidHandler.SetIsAvoidTrue();
-
-        enemy.JudgeAttackHandler.SetIsAttacking();
 
         _curTime = 0f;
         _step = Step.Vibrate;
@@ -154,7 +152,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
 
     private void DoWaitForThirdParing(Boss1 enemy)
     {
-        if (_curTime >= 2f)
+        if (_curTime >= 1.9f)
         {
             ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackThirdRot, _jumpAttackThirdAddPos);
             _curTime = 0f;
@@ -164,7 +162,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
 
     private void DoWaitForFourthParing(Boss1 enemy)
     {
-        if (_curTime >= 1f)
+        if (_curTime >= 0.95f)
         {
             ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFourthRot, _jumpAttackFourthAddPos);
             _curTime = 0f;
