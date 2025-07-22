@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class B2DamageHandler : MonoBehaviour, IDamageable
+public class B2DamageHandler : MonoBehaviour, IDamageable, IHealthable
 {
     private float _maxHealth;
     private float _curHealth;
@@ -12,6 +12,8 @@ public class B2DamageHandler : MonoBehaviour, IDamageable
     private Boss2 _boss;
 
     public bool IsDamaged => _isDamaged;
+    public bool IsDead => _isDead;
+    public float CurHealth => _curHealth;
 
     private void Awake()
     {

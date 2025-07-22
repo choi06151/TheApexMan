@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class E3DamageHandler : MonoBehaviour, IDamageable
+public class E3DamageHandler : MonoBehaviour, IDamageable, IHealthable
 {
     private float _maxHealth;
 
@@ -13,6 +13,7 @@ public class E3DamageHandler : MonoBehaviour, IDamageable
 
     public bool IsDamaged => _isDamaged;
     public bool IsDead => _isDead;
+    public float CurHealth => _curHealth;
 
     public void Initialize(Enemy3 enemy, float maxHealth)
     {
