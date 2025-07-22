@@ -14,9 +14,11 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
 
     private float _timer;
     private Vector3 _basePosition;
-    private Quaternion _baseRotation; // ✅ 회전 유지 핵심
+    private Quaternion _baseRotation;
     private Vector3 _moveDirection;
     private Vector3 _cumulativeMoveOffset;
+
+    private Vector3 _targetPosition; // 🔸 상태 진입 시의 Target 위치 저장용
 
     public E4VibrateBeforeAttackState(
         float duration = 2f, float maxPosAmplitude = 0.03f,
@@ -40,8 +42,10 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
         _cumulativeMoveOffset = Vector3.zero;
 
         _basePosition = enemy.transform.position;
-        _baseRotation = enemy.transform.rotation; // ✅ Quaternion 저장
+        _baseRotation = enemy.transform.rotation;
         _moveDirection = enemy.transform.forward.normalized;
+
+        _targetPosition = enemy.Target.transform.position; 
 
         enemy.NavMeshAgent.updatePosition = false;
         enemy.NavMeshAgent.updateRotation = false;
@@ -69,35 +73,31 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
         float posAmplitude = Mathf.Lerp(0f, _maxPosAmplitude, t);
         float rotAmplitude = Mathf.Lerp(0f, _maxRotAmplitude, t);
 
-        // 위치 진동
         Vector3 vibrateOffset = new Vector3(
             Mathf.Sin(Time.time * speedFactor * 1.3f),
             Mathf.Sin(Time.time * speedFactor * 1.7f),
             Mathf.Sin(Time.time * speedFactor * 2.1f)
         ) * posAmplitude;
 
-        // 회전 진동 (Quaternion 곱 연산)
         float pitchOffset = Mathf.Sin(Time.time * speedFactor * 1.5f) * rotAmplitude;
         float yawOffset = Mathf.Cos(Time.time * speedFactor * 2f) * rotAmplitude;
         Quaternion vibrateRotation = Quaternion.Euler(pitchOffset, yawOffset, 0f);
 
-        // ✅ 기존 회전에 진동 회전을 곱함
         enemy.transform.rotation = _baseRotation * vibrateRotation;
 
-        // 이동
         float moveSpeed = Mathf.Pow(t, _accelerationPower) * _maxSpeed;
         _cumulativeMoveOffset += _moveDirection * moveSpeed * Time.deltaTime;
 
         Vector3 finalPos = _basePosition + _cumulativeMoveOffset + vibrateOffset;
-        finalPos.y = Mathf.Lerp(_basePosition.y, _targetY, t * t);
+        finalPos.y = Mathf.Lerp(_basePosition.y, _targetY+0.3f, t * t);
         enemy.transform.position = finalPos;
 
-        // 바닥 도착
-        if (finalPos.y <= _targetY + 0.01f)
+        float reachThreshold = 0.4f;
+        if (Vector3.Distance(enemy.transform.position, _targetPosition) <= reachThreshold)
         {
             _step = Step.Done;
 
-            Vector3 landPos = finalPos;
+            Vector3 landPos = _targetPosition;
             landPos.y = _targetY;
             enemy.transform.position = landPos;
             enemy.transform.rotation = _baseRotation;
