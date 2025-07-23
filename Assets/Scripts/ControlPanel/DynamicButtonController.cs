@@ -235,17 +235,17 @@ public class DynamicButtonController : MonoBehaviour
                 }
                 else if (buttonIdx == 29 || buttonIdx == 38|| buttonIdx == 47)//easy선택
                 {
-                    GameManager.instance.EnemySettingByDifficulty(GameManager.Difficulty.Easy);
+                    GameManager.instance.EnemySettingByDifficulty(GameManager.GameDifficulty.Easy);
                     ControlCenter.Instance.SelectData(3);
                 }
                 else if (buttonIdx == 31 || buttonIdx == 40 || buttonIdx == 49)//normal선택
                 {
-                    GameManager.instance.EnemySettingByDifficulty(GameManager.Difficulty.Normal);
+                    GameManager.instance.EnemySettingByDifficulty(GameManager.GameDifficulty.Normal);
                     ControlCenter.Instance.SelectData(4);
                 }
                 else if (buttonIdx == 33 || buttonIdx == 42 || buttonIdx == 51)//hard선택
                 {
-                    GameManager.instance.EnemySettingByDifficulty(GameManager.Difficulty.Hard);
+                    GameManager.instance.EnemySettingByDifficulty(GameManager.GameDifficulty.Hard);
                     ControlCenter.Instance.SelectData(5);
                 }
                 else if (buttonIdx == 66 || buttonIdx == 67 || buttonIdx == 68)//start

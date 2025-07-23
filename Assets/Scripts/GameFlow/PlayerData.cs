@@ -6,8 +6,8 @@ public class PlayerData : MonoBehaviour
 {
     
     
-    private Dictionary<GameManager.Difficulty, int> clearedStages 
-        = new Dictionary<GameManager.Difficulty, int>();
+    private Dictionary<GameManager.GameDifficulty, int> clearedStages 
+        = new Dictionary<GameManager.GameDifficulty, int>();
 
     private float _allPlayTime;
     private float _currentPlayTime; //지금까지 총 플레이시간 
@@ -25,7 +25,7 @@ public class PlayerData : MonoBehaviour
         
     }
     
-    public void UpdateClearedStage(GameManager.Difficulty difficulty, int stage) // 지금까지의 스테이지 기록 
+    public void UpdateClearedStage(GameManager.GameDifficulty difficulty, int stage) // 지금까지의 스테이지 기록 
     {
         if (clearedStages.ContainsKey(difficulty))
         {
@@ -42,7 +42,7 @@ public class PlayerData : MonoBehaviour
         }
     }
     
-    public int GetClearedStage(GameManager.Difficulty difficulty) //현재 난이도의 최대 클리어 스테이지반환 
+    public int GetClearedStage(GameManager.GameDifficulty difficulty) //현재 난이도의 최대 클리어 스테이지반환 
     {
         if (clearedStages.ContainsKey(difficulty))
         {

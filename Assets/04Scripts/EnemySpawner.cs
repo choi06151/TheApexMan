@@ -302,4 +302,20 @@ public class EnemySpawner : MonoBehaviour
             SpawnEnemy4AtRandomSpawnPosition();
         }
     }
+
+    public void SetDfficulty(GameManager.GameDifficulty difficulty)
+    {
+        switch (difficulty)
+        {
+            case GameManager.GameDifficulty.Easy:
+                _difficultyController.SetDifficulty(Difficulty.Easy);
+                break;
+            case GameManager.GameDifficulty.Normal:
+                _difficultyController.SetDifficulty(Difficulty.Medium);
+                break;
+            case GameManager.GameDifficulty.Hard:
+                _difficultyController.SetDifficulty(Difficulty.Hard);
+                break;
+        }
+    }
 }

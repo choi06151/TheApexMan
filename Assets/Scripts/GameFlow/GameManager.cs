@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
         GameEnded
     }
 
-    public enum Difficulty
+    public enum GameDifficulty
     {
         Easy,
         Normal,
@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
     public RuntimeAnimatorController  boxController;
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
-    private Difficulty _currentDifficulty;
+    private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
     public int maxStage = 8;
 
@@ -472,9 +472,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void EnemySettingByDifficulty(Difficulty difficulty)
+    public void EnemySettingByDifficulty(GameDifficulty difficulty)
     {
         _currentDifficulty=difficulty;
+        FindWallAndBroker.Instance.enemySpawner.SetDfficulty(_currentDifficulty);
     }
 
     public void SetEndUI(bool isSuccess)
@@ -495,13 +496,13 @@ public class GameManager : MonoBehaviour
             string difficult="";
             switch (_currentDifficulty)
             {
-                case Difficulty.Easy:
+                case GameDifficulty.Easy:
                     difficult = "쉬움";
                     break;
-                case Difficulty.Normal:
+                case GameDifficulty.Normal:
                     difficult = "보통";
                     break;
-                case Difficulty.Hard:
+                case GameDifficulty.Hard:
                     difficult = "어려움";
                     break;
             }
@@ -525,13 +526,13 @@ public class GameManager : MonoBehaviour
             string difficult="";
             switch (_currentDifficulty)
             {
-                case Difficulty.Easy:
+                case GameDifficulty.Easy:
                     difficult = "쉬움";
                     break;
-                case Difficulty.Normal:
+                case GameDifficulty.Normal:
                     difficult = "보통";
                     break;
-                case Difficulty.Hard:
+                case GameDifficulty.Hard:
                     difficult = "어려움";
                     break;
             }
