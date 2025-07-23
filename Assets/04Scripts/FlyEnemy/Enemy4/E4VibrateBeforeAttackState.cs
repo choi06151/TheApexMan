@@ -92,7 +92,7 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
         finalPos.y = Mathf.Lerp(_basePosition.y, _targetY+0.3f, t * t);
         enemy.transform.position = finalPos;
 
-        float reachThreshold = 0.4f;
+        float reachThreshold = 1f;
         if (Vector3.Distance(enemy.transform.position, _targetPosition) <= reachThreshold)
         {
             _step = Step.Done;
