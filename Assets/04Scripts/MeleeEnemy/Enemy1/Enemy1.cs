@@ -49,22 +49,23 @@ public class Enemy1 : BaseObject
         _damageHandler = _handlerTransform.GetComponent<E1DamageHandler>();
         _explosionHandler = _handlerTransform.GetComponent<E1ExplosionHandler>();
         _judgeAttackHandler = _handlerTransform.GetComponent<E1JudgeAttackHandler>();
+    }
 
+    private void Start()
+    {
         _stunHandler.Initialize(this);
         _attackTimeHandler.Initialize(_data.MinWaitTime, _data.MaxWaitTime);
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount, _data.MinAttackAvoidCount, _data.MaxAttackAvoidCount);
         _damageHandler.Initialize(this, _data.MaxHealth);
         _explosionHandler.Initialize(_data.ExplosionPrefab);
-    }
 
-    private void Start()
-    {
         SetUp();
     }
 
-    public void Initialize(GameObject target)
+    public void Initialize(GameObject target, Enemy1Data data)
     {
         this._target = target;
+        this._data = data;
     }
 
     public override void SetUp()
