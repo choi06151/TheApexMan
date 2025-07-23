@@ -19,6 +19,8 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private Transform[] _spawnPositions;
 
+    [SerializeField] private DifficultyController _difficultyController;
+
     private void Update()
     {
         if(Input.GetKeyDown(KeyCode.Keypad1))
@@ -51,7 +53,7 @@ public class EnemySpawner : MonoBehaviour
             e1Clone.transform.position = _spawnPositions[posNum].position;
             
             Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
-            enemy1.Initialize(_player);
+            enemy1.Initialize(_player, _difficultyController.GetEnemy1Data());
         }
         else
         {
@@ -59,13 +61,10 @@ public class EnemySpawner : MonoBehaviour
         
             NavMeshAgent agent = e1Clone.GetComponent<NavMeshAgent>();
             agent.enabled = false;
-
-     
+   
             Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
-            enemy1.Initialize(_player); // AI 본격 시작
-        }
-        
-        
+            enemy1.Initialize(_player, _difficultyController.GetEnemy1Data()); // AI 본격 시작
+        }     
     }
 
     private void SpawnEnemy2AtRandomSpawnPosition(bool isTester = true)
@@ -89,7 +88,6 @@ public class EnemySpawner : MonoBehaviour
             NavMeshAgent agent = e2Clone.GetComponent<NavMeshAgent>();
             agent.enabled = false;
 
-     
             Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
             enemy2.Initialize(_player);
         }
@@ -121,13 +119,6 @@ public class EnemySpawner : MonoBehaviour
             Enemy3 enemy3 = e3Clone.GetComponent<Enemy3>();
             enemy3.Initialize(_player);
         }
-        
-        
-        
-        
-       
-
-        
     }
 
     private void SpawnEnemy4AtRandomSpawnPosition(bool isTester = true)
@@ -168,7 +159,7 @@ public class EnemySpawner : MonoBehaviour
             e5Clone.transform.position = _spawnPositions[posNum].position ;
             
             Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
-            enemy5.Initialize(_player);
+            enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
         }
         else
         {
@@ -179,7 +170,7 @@ public class EnemySpawner : MonoBehaviour
 
      
             Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
-            enemy5.Initialize(_player);
+            enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
         }
         
 

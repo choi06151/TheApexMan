@@ -377,6 +377,95 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 1
+--- !u!1 &555027122
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 555027123}
+  - component: {fileID: 555027124}
+  - component: {fileID: 555027125}
+  m_Layer: 0
+  m_Name: DifficultyController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &555027123
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555027122}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &555027124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555027122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b0d91531d6d20b41b6292844e2c8ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &555027125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555027122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6ffd534fe624f946b2602338205f74d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemy1Datas:
+  - {fileID: 11400000, guid: 9f24d9d43d6d4f6489fe0f5b00d688fb, type: 2}
+  - {fileID: 11400000, guid: 201dfa4351ca35747b8c05140344c3ee, type: 2}
+  - {fileID: 11400000, guid: e0fd621124124a7498e877edf056176f, type: 2}
+  _enemy2Datas:
+  - {fileID: 11400000, guid: b8cfb28e3cd221340a700115cd359971, type: 2}
+  - {fileID: 11400000, guid: a19d50cdd3b889645b72aac6ab63bb5b, type: 2}
+  - {fileID: 11400000, guid: e3040c3b1e443ee478cba0bc13f58872, type: 2}
+  _enemy3Datas:
+  - {fileID: 11400000, guid: 0b61245f9525a2a47b8c883875ac364e, type: 2}
+  - {fileID: 11400000, guid: d303e3ff76602f8469e6213df7f35cc5, type: 2}
+  - {fileID: 11400000, guid: 39717be86c7b62645931af7fd4cb25f5, type: 2}
+  _enemy4Datas:
+  - {fileID: 11400000, guid: e46a43e94c75f104abee5df275fb5fb4, type: 2}
+  - {fileID: 11400000, guid: c51d4cd3a1ad95548b4cced9102a418f, type: 2}
+  - {fileID: 11400000, guid: 3c6577d5d7a700f4db3e4f1861fb314e, type: 2}
+  _enemy5Datas:
+  - {fileID: 11400000, guid: 010a66a1daed79648897f091cb2424f7, type: 2}
+  - {fileID: 11400000, guid: f1eabab790ff4014fba6cb1beaa46caa, type: 2}
+  - {fileID: 11400000, guid: a5d17345e2f1cb34f85b2539a34537cd, type: 2}
+  _enemy6Datas:
+  - {fileID: 11400000, guid: 6f7a7c1eeeff2cd41b8c6d54dda8b4aa, type: 2}
+  - {fileID: 11400000, guid: 431fb81a754af5445817858f89db5d71, type: 2}
+  - {fileID: 11400000, guid: 4b6e8b6a37f836d40b882f910ccbf79b, type: 2}
+  _boss1Datas:
+  - {fileID: 11400000, guid: 53292babbabcb31449c91b32856b6aed, type: 2}
+  - {fileID: 11400000, guid: 9026c38c418f9e941b8d91d7d59cebac, type: 2}
+  - {fileID: 11400000, guid: 5fd73b2e3bac4ff4e8beead53e08b688, type: 2}
+  _boss2Datas:
+  - {fileID: 11400000, guid: 9501dfe6a26953a418f38529caade8c9, type: 2}
+  - {fileID: 11400000, guid: 88646c5214f7a6f429d0a4cb99424560, type: 2}
+  - {fileID: 11400000, guid: 705f674c37ff6a143b5a284da869be1b, type: 2}
 --- !u!1 &676398571
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,6 +533,7 @@ MonoBehaviour:
   - {fileID: 1844356479}
   - {fileID: 1019750159}
   - {fileID: 752443131}
+  _difficultyController: {fileID: 555027124}
 --- !u!1 &752443130
 GameObject:
   m_ObjectHideFlags: 0
@@ -1058,5 +1148,6 @@ SceneRoots:
   - {fileID: 1998815094}
   - {fileID: 2011230706}
   - {fileID: 676398572}
+  - {fileID: 555027123}
   - {fileID: 887340399}
   - {fileID: 1481371794}
