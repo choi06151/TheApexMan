@@ -9,7 +9,7 @@ public class BossIndicator : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Ihealthable=gameObject.GetComponent<IHealthable>();
+        Ihealthable=gameObject.GetComponentInChildren<IHealthable>();
     }
 
     // Update is called once per frame
@@ -20,13 +20,17 @@ public class BossIndicator : MonoBehaviour
 
     public void UpdateHP()
     {
+        
         if(Ihealthable!=null)
-            GameManager.instance.enemyHpBar.fillAmount = Ihealthable.CurHealth;
-
+            GameManager.instance.enemyHpBar.fillAmount = Ihealthable.CurHealth/500;
+        if (Ihealthable.CurHealth <= 0)
+        {
+            GameManager.instance.OnBossDefeated();
+        }
     }
     
     void OnDestroy()
     {
-        GameManager.instance.OnBossDefeated();
+        
     }
 }

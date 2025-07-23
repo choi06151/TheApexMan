@@ -299,4 +299,16 @@ public class EnemySpawner : MonoBehaviour
                 break;
         }
     }
+
+    public void SpawnAirEnemy(bool isShoter)
+    {
+        if (isShoter)
+        {
+            SpawnEnemy3AtRandomSpawnPosition();
+        }
+        else
+        {
+            SpawnEnemy4AtRandomSpawnPosition();
+        }
+    }
 }

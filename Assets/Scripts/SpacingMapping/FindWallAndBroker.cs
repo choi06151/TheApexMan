@@ -121,6 +121,7 @@ public class FindWallAndBroker : MonoBehaviour
 
     public void MovePlatformTowardsCircle(List<int> spawnInts)
 {
+    
     Vector3 playerPos = Camera.main.transform.position;
     float radius = 10f;
 
@@ -146,6 +147,7 @@ public class FindWallAndBroker : MonoBehaviour
     {
         _spawnedObjects[0].AddComponent<BossIndicator>();
     }
+    
     if (platform != null)
     {
         Vector3 originalPos = platform.transform.position;

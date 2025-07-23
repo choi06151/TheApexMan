@@ -55,7 +55,7 @@ public class HandUIWeapon : MonoBehaviour
         rectTransform.localPosition = inputData.displayPosOffset;
         rectTransform.localRotation = inputData.displayRotOffset;
         rectTransform.localScale = inputData.displayScale;
-        Debug.Log("Tag: ");
+      
     }
 
 }

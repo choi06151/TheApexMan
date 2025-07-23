@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -7,6 +8,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
+using ThreadPriority = System.Threading.ThreadPriority;
 
 public class GameManager : MonoBehaviour
 {
@@ -69,7 +72,10 @@ public class GameManager : MonoBehaviour
     public GameObject percentBar;
     public GameObject hpUI;
     public Image enemyHpBar;
-    
+    public GameObject enemyHpBarObject;
+    public GameObject pauseUiObject;
+    public RuntimeAnimatorController  reverseController;
+    public RuntimeAnimatorController  boxController;
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
     private Difficulty _currentDifficulty;
@@ -84,14 +90,21 @@ public class GameManager : MonoBehaviour
     public Enemy3Data enemy3Data;
     public Enemy4Data enemy4Data;
     public Enemy6Data enemy6Data;
+
+
  
-        
+    
     private float stageTimer = 0f;
+    private bool _isPaused = false;
+    public bool isPaused => _isPaused;
     private bool bossDefeated = false;
     private bool _isFirstConneted;
     private List<SceneMeshCutterApplier.SceneCubeReplica>destroyedCubes = new List<SceneMeshCutterApplier.SceneCubeReplica>(); 
     public PlayerData playerData;
     public ChipCreator chipCreator;
+    
+    
+   
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -108,7 +121,7 @@ public class GameManager : MonoBehaviour
     {
         playerData=GetComponent<PlayerData>();
         //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        SetState(GameState.WaitingToStart);
+        SetState(GameState.Playing);
     }
 
     public void SetState(GameState newState)
@@ -279,8 +292,10 @@ public class GameManager : MonoBehaviour
 
     public void OnBossDefeated()
     {
-        enemyHpBar.enabled = false;
+       
+        enemyHpBarObject.SetActive(false);
         bossDefeated = true;
+        
     }
 
     private IEnumerator RandomWaveRoutine(StageInfo stage)
@@ -295,7 +310,19 @@ public class GameManager : MonoBehaviour
                 {
                     int randomIndex = Random.Range(0, stage.enemyIdx.Count);
                     int randomValue = stage.enemyIdx[randomIndex]; //소환가능 한 적들중랜덤한 적 소환
-                    FindWallAndBroker.Instance.MoveHoverTowardsCircle(randomValue);
+                    if (randomValue == 3 )//비행형 적이라면
+                    {
+                        FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(true);
+                    }
+                    else if ( randomValue == 4)
+                    {
+                        FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(false);
+                    }
+                    else
+                    {
+                        FindWallAndBroker.Instance.MoveHoverTowardsCircle(randomValue);
+                    }
+                    
                    
                 }
                 else
@@ -306,9 +333,36 @@ public class GameManager : MonoBehaviour
                     for (int i = 0; i < randomCount; i++)
                     {
                         int randIdx = Random.Range(0, stage.enemyIdx.Count);
-                        selectedValues.Add(stage.enemyIdx[randIdx]);
+                        
+                        if (stage.enemyIdx[randIdx]==3)
+                        {
+                            FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(true);
+                        }
+                        else if(stage.enemyIdx[randIdx]==3)
+                        {
+                            FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(false);
+                        }
+                        else
+                        {
+                            selectedValues.Add(stage.enemyIdx[randIdx]);
+                        }
+                        
                     }
-                    FindWallAndBroker.Instance.MovePlatformTowardsCircle(selectedValues);
+
+                    if (selectedValues.Count == 1)//지상형적이 한개라면  안되니까 한개추가
+                    {
+                        selectedValues.Add(selectedValues[0]);
+                        FindWallAndBroker.Instance.MovePlatformTowardsCircle(selectedValues);
+                    }
+                    else if (selectedValues.Count == 0) //전부다 공중형적
+                    {
+                        
+                    }
+                    else // 이미 잘 채워졌다면 그대로 소환 
+                    {
+                        FindWallAndBroker.Instance.MovePlatformTowardsCircle(selectedValues);
+                    }
+                    
                   
                 }
                 
@@ -323,15 +377,20 @@ public class GameManager : MonoBehaviour
 
     private void SpawnBoss(StageInfo stage)
     {
+        enemyHpBarObject.SetActive(true);
+        percentText.text = "남은 체력";
+        percentText.GetComponent<UITextMeshTypeWriter>().startText();
         percentBar.SetActive(false);
-        enemyHpBar.enabled = true;
+       
+        
         if (stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
         {
-            int randomIndex = Random.Range(0, stage.enemyIdx.Count);
-            int randomValue = stage.enemyIdx[randomIndex];
+           
+            
+            
             
             List<int> selectedValues = new List<int>();
-            selectedValues.Add(stage.enemyIdx[randomValue]);
+            selectedValues.Add(stage.enemyIdx[0]);
             FindWallAndBroker.Instance.MovePlatformTowardsCircle(selectedValues);
         }
     }
@@ -373,6 +432,7 @@ public class GameManager : MonoBehaviour
     {
         WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
+        SetEndUI(true);
         // 최종 게임 종료 처리
     }
 
@@ -507,5 +567,70 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene(currentScene.name);
             });
     }
-    
+
+    public void SetPause(bool isPause)
+    {
+        _isPaused=isPause;
+        Animator animator=pauseUiObject.GetComponent<Animator>();
+        animator.speed = 3f;
+        
+        
+        
+        if (_isPaused) // 정지라면
+        {
+            
+            // 플레이어 카메라 기준 전방 배치
+            Transform cam = Camera.main.transform;
+            pauseUiObject.transform.position = cam.position + cam.forward; // 2미터 앞
+          
+
+
+            Quaternion baseRotation = Quaternion.LookRotation(pauseUiObject.transform.position - cam.position);
+            Vector3 euler = baseRotation.eulerAngles;
+            euler.y += 180f;
+            euler.z += 180f;
+
+            pauseUiObject.transform.rotation = Quaternion.Euler(euler);
+
+            
+            animator.runtimeAnimatorController = boxController;
+            animator.Play("BOXAnimation");
+            
+            
+            pauseUiObject.SetActive(true);
+            
+            DOVirtual.DelayedCall(1f, () =>
+            {
+                pauseUiObject.transform.localScale=Vector3.one;
+                Time.timeScale = 0f;
+                
+            }).SetUpdate(true); 
+            
+        }
+        else // 재게 라면 
+        {
+            Time.timeScale = 1f;
+            
+            animator.runtimeAnimatorController = reverseController;
+            animator.Play("BOXAnimation");
+            
+            
+            DOVirtual.DelayedCall(1f, () =>
+            {
+                
+                pauseUiObject.SetActive(false);
+                
+            }).SetUpdate(true); 
+            
+            
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("PlayerFinger")&&!isPaused)
+        {
+            SetPause(true);
+        }
+    }
 }
