@@ -104,6 +104,7 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
 
             enemy.NavMeshAgent.isStopped = true;
             enemy.ExplosionHandler.ExecuteExplosion();
+            PlayerStatus.instance.damageController.CalculateGetDamage(40);
             enemy.gameObject.SetActive(false);
         }
     }
