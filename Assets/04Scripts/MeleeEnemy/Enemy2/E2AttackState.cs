@@ -60,6 +60,10 @@ public class E2AttackState : State<Enemy2>
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.AvoidHandler.GetDamagedWhileAttackState();
+            if (enemy.AvoidHandler.IsAvoid)
+                return;
+            else
+                enemy.ChangeState(Enemy2State.Damaged);
             return;
         }
 
