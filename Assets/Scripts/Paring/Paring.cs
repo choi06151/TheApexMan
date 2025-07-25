@@ -12,7 +12,9 @@ public class Paring : MonoBehaviour
         {
             StopCoroutine(_scalingCoroutine);
         }
+       
         _caller=caller;
+        
         _scalingCoroutine = StartCoroutine(ShrinkCoroutine(duration));
     }
 

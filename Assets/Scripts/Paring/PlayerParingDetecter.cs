@@ -46,13 +46,16 @@ public class PlayerParingDetecter : MonoBehaviour
             Destroy(vfx, 2.0f);
 
             // 패링 성공 처리
-            Istunable.ParingSuccessed();
-            DOVirtual.DelayedCall(0.3f, () =>
-            {
-                Idamageable.GetDamaged(10);
-                PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
-                    WatchController.WatchType.LeftWatch, gameObject);
-            });
+            Idamageable.GetDamaged(10);
+            PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
+                WatchController.WatchType.LeftWatch, gameObject);
+            // Istunable.ParingSuccessed();
+            // DOVirtual.DelayedCall(0.3f, () =>
+            // {
+            //     Idamageable.GetDamaged(10);
+            //     PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
+            //         WatchController.WatchType.LeftWatch, gameObject);
+            // });
             
         }
         else if (other.CompareTag("MainCamera")&&iJudgeAttackable.IsAttacking)

@@ -47,16 +47,17 @@ public class KnifeController : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
+            HandStatusDetectScript hand=HandStatusDetectScript.instance;
             if (knifeLocation == WatchController.WatchType.LeftWatch)
             {
-                if (HandStatusDetectScript.instance.leftVelocity <= 0.2) // 속도가 너무 느리면 반환
+                if (hand.leftVelocity <= 0.2) // 속도가 너무 느리면 반환
                 {
                     return;
                 }
             }
             else
             {
-                if (HandStatusDetectScript.instance.rightVelocity <= 0.2) // 속도가 너무 느리면 반환
+                if (hand.rightVelocity <= 0.2) // 속도가 너무 느리면 반환
                 {
                     return;
                 }
@@ -74,13 +75,22 @@ public class KnifeController : MonoBehaviour
                  
                     hit.transform.localScale = Vector3.zero;
                     
-                    hit.transform.DOScale(new Vector3(0.1f, 0.1f, 0.1f), 0.2f) // 1.2
-                        .OnComplete(() =>
-                        {
-                            Destroy(hit);
-                        });
-
+                    float speedScale;
                     
+                    if (knifeLocation == WatchController.WatchType.LeftWatch)
+                    {
+                       speedScale = hand.leftVelocity*0.03f;
+                    }
+                    else
+                    {
+                        speedScale = hand.rightVelocity*0.03f;
+                    }
+
+
+                    hit.transform.DOScale(Vector3.one * speedScale, 0.2f); // 1.2
+
+
+
                 });
 
 

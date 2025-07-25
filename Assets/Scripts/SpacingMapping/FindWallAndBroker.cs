@@ -180,7 +180,7 @@ public class FindWallAndBroker : MonoBehaviour
 
          
         }
-
+        WarningMaker.Instance.NotifyWarning(platform);
         seq.AppendInterval(0.5f);
         seq.Append(platform.transform.DOMove(targetPos, 2f).SetEase(Ease.OutCubic));
         seq.Join(platform.transform.DOLookAt(playerPos, 2f, AxisConstraint.Y).SetEase(Ease.OutCubic));
@@ -280,7 +280,7 @@ public class FindWallAndBroker : MonoBehaviour
 
             
         }
-
+        WarningMaker.Instance.NotifyWarning(hover);
         // 잠깐 대기 후 이동 시작
         seq.AppendInterval(0.5f);
 

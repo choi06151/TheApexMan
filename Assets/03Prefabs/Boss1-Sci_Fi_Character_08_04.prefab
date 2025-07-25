@@ -4326,7 +4326,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 0.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2784620667024561536}
@@ -4471,7 +4471,6 @@ MonoBehaviour:
   RifleObject: {fileID: 7199135936222254081}
   RifleRot: {x: 40, y: -85, z: 140}
   RiflePos: {x: 0.37, y: 0.37, z: 0.05}
-  _damageHandler: {fileID: 8144031244325413733}
 --- !u!1 &8384946229296114098
 GameObject:
   m_ObjectHideFlags: 0
