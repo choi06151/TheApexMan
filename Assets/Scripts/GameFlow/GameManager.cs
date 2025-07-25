@@ -120,8 +120,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         playerData=GetComponent<PlayerData>();
-        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        SetState(GameState.Playing);
+        HandStatusDetectScript.instance.SwitchIsMakeAble(true);
+        //SetState(GameState.Playing);
     }
 
     public void SetState(GameState newState)
@@ -582,14 +582,13 @@ public class GameManager : MonoBehaviour
             
             // 플레이어 카메라 기준 전방 배치
             Transform cam = Camera.main.transform;
-            pauseUiObject.transform.position = cam.position + cam.forward; // 2미터 앞
+            pauseUiObject.transform.position = cam.position + cam.forward*0.4f; // 2미터 앞
           
 
 
             Quaternion baseRotation = Quaternion.LookRotation(pauseUiObject.transform.position - cam.position);
             Vector3 euler = baseRotation.eulerAngles;
-            euler.y += 180f;
-            euler.z += 180f;
+           
 
             pauseUiObject.transform.rotation = Quaternion.Euler(euler);
 
@@ -629,7 +628,7 @@ public class GameManager : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("PlayerFinger")&&!isPaused)
+        if (other.CompareTag("PlayerFinger")&&!isPaused&&CurrentState==GameState.Playing)
         {
             SetPause(true);
         }

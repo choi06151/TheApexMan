@@ -182,12 +182,14 @@ public class WeaponControl : MonoBehaviour
             else
             {
                 _leftSpawnedWeapon.transform.SetParent(leftHand.transform); 
+                _leftSpawnedWeapon.GetComponent<KnifeController>().knifeLocation = WatchController.WatchType.LeftWatch;
                 PlayerStatus.instance._leftWeapon = PlayerStatus.WeaponType.ShortSword;
             }
             
             _leftSpawnedWeapon.transform.localPosition = data.leftPosOffset;
             _leftSpawnedWeapon.transform.localRotation = data.leftRotOffset;
             _leftSpawnedWeapon.transform.localScale = data.leftScale;
+            
             
             _leftSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.LeftWatch,data.type);
             _leftSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
@@ -217,6 +219,7 @@ public class WeaponControl : MonoBehaviour
             else
             {
                 _rightSpawnedWeapon.transform.SetParent(rightHand.transform);
+                _rightSpawnedWeapon.GetComponent<KnifeController>().knifeLocation= WatchController.WatchType.RightWatch;
                 PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.ShortSword;
             }
             
@@ -227,7 +230,7 @@ public class WeaponControl : MonoBehaviour
             _rightSpawnedWeapon.transform.localScale = data.rightScale;
 
             
-
+            
             _rightSpawnedWeapon.AddComponent<WeaponDamageTag>().InitSetting(data.damage,WatchController.WatchType.RightWatch,data.type);
             _rightSpawnedWeapon.AddComponent<DissolveController>().OnEffect(0.3f);
             

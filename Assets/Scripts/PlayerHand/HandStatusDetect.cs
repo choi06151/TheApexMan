@@ -47,7 +47,14 @@ public class HandStatusDetectScript : MonoBehaviour
     private const float _gestureHoldThreshold = 0.2f;
     private const float _longSwordThreshold = 1f;
 
-
+    private Vector3 _rightPrevPos;
+    private float _rightVelocity;
+    private Vector3 _leftPrevPos;
+    private float _leftVelocity;
+    
+    public float rightVelocity => _rightVelocity;
+    public float leftVelocity => _leftVelocity;
+    
     private bool _isMakeAble;
 
     private void Awake()
@@ -71,86 +78,108 @@ public class HandStatusDetectScript : MonoBehaviour
     void Update()
     {
 
-        //if (!_isMakeAble) //제작 불가상태 
-            //return;
+        if (!_isMakeAble) //제작 불가상태 
+            return;
+
+    
+        
+       
+            Vector3 currentRightPos = rightHandWrist.position;
+            _rightVelocity = (currentRightPos - _rightPrevPos).magnitude / Time.deltaTime;
+            _rightPrevPos = currentRightPos;
+            
+            
+            Vector3 currentLeftPos = leftHandWrist.position;
+            _leftVelocity = (currentLeftPos - _leftPrevPos).magnitude / Time.deltaTime;
+            _leftPrevPos = currentLeftPos;
+
+          
+            if (_leftVelocity < 0.1&&_leftVelocity!=0)
+            {
+            
+                if (0.5 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Index) &&
+                    IsIndexFingerTracked(leftHandSkeleton)) //접어진다면
+                {
+                    _leftIndex = true;
+                }
+                else
+                {
+                    _leftIndex = false;
+                }
+
+                if (0.3 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) &&
+                    IsMiddleFingerTracked(leftHandSkeleton)) //접어진다면
+                {
+                    _leftMiddle = true;
+                }
+                else
+                {
+                    _leftMiddle = false;
+                }
+
+                if (0.0001 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring) &&
+                    IsRingFingerTracked(leftHandSkeleton)) //접어진다면
+                {
+                    _leftRing = true;
+                }
+                else
+                {
+                    _leftRing = false;
+                }
+
+                if (_leftIndex && _leftMiddle && _leftRing) //전부 접었을때
+                {
+                    _leftDetectedGesture = HandGesture.Open;
+                }
+                else if (_leftIndex && _leftMiddle && !_leftRing) //가위 
+                {
+                    _leftDetectedGesture = HandGesture.Scissors;
+                }
+                else if (!_leftIndex && !_leftMiddle && !_leftRing) //보 
+                {
+                    _leftDetectedGesture = HandGesture.Fist;
+                }
+               
+            }
 
 
-        if (0.5 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Index) &&
-            IsIndexFingerTracked(leftHandSkeleton)) //접어진다면
-        {
-            _leftIndex = true;
-        }
-        else
-        {
-            _leftIndex = false;
-        }
-
-        if (0.3 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) &&
-            IsMiddleFingerTracked(leftHandSkeleton)) //접어진다면
-        {
-            _leftMiddle = true;
-        }
-        else
-        {
-            _leftMiddle = false;
-        }
-
-        if (0.0001 > leftHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring) &&
-            IsRingFingerTracked(leftHandSkeleton)) //접어진다면
-        {
-            _leftRing = true;
-        }
-        else
-        {
-            _leftRing = false;
-        }
-
-        if (_leftIndex && _leftMiddle && _leftRing) //전부 접었을때
-        {
-            _leftDetectedGesture = HandGesture.Open;
-        }
-        else if (_leftIndex && _leftMiddle && !_leftRing) //가위 
-        {
-            _leftDetectedGesture = HandGesture.Scissors;
-        }
-        else if (!_leftIndex && !_leftMiddle && !_leftRing) //보 
-        {
-            _leftDetectedGesture = HandGesture.Fist;
-        }
 
 
+        if (_rightVelocity < 0.1&&_rightVelocity!=0)
+        {
+       
+            if (0.5 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index) &&
+                IsIndexFingerTracked(rightHandSkeleton)) //접어진다면
+            {
+                _rightIndex = true;
+            }
+            else
+            {
+                _rightIndex = false;
+            }
 
+            if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) &&
+                IsMiddleFingerTracked(rightHandSkeleton)) //접어진다면
+            {
+                _rightMiddle = true;
+            }
+            else
+            {
+                _rightMiddle = false;
+            }
 
-
-        if (0.5 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index) &&
-            IsIndexFingerTracked(rightHandSkeleton)) //접어진다면
-        {
-            _rightIndex = true;
+            if (0.0001 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring) &&
+                IsRingFingerTracked(rightHandSkeleton)) //접어진다면
+            {
+                _rightRing = true;
+            }
+            else
+            {
+                _rightRing = false;
+            }
+            
         }
-        else
-        {
-            _rightIndex = false;
-        }
-
-        if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) &&
-            IsMiddleFingerTracked(rightHandSkeleton)) //접어진다면
-        {
-            _rightMiddle = true;
-        }
-        else
-        {
-            _rightMiddle = false;
-        }
-
-        if (0.0001 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring) &&
-            IsRingFingerTracked(rightHandSkeleton)) //접어진다면
-        {
-            _rightRing = true;
-        }
-        else
-        {
-            _rightRing = false;
-        }
+       
 
 
         if (_rightIndex && _rightMiddle && _rightRing) //보
@@ -211,7 +240,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             if (_leftGestureTimer >= _gestureHoldThreshold) //임계값까지 gesture 인식타임을 증가시키고 일정치를 넘긴다면
             {
-                if (_leftDetectedGesture != _leftCurrentGesture) //현재 인식값이 이전과 다른지 확인후 
+                if (_leftDetectedGesture != _leftCurrentGesture&& _rightVelocity <= 1f) //현재 인식값이 이전과 다른지 확인후 
                 {
                     _leftCurrentGesture = _leftDetectedGesture; //다르다면 인식값을 초신화하고 
 
@@ -239,7 +268,7 @@ public class HandStatusDetectScript : MonoBehaviour
         {
             if (_rightGestureTimer >= _gestureHoldThreshold) //임계값까지 gesture 인식타임을 증가시키고 일정치를 넘긴다면
             {
-                if (_rightDetectedGesture != _rightCurrentGesture) //현재 인식값이 이전과 다른지 확인후 
+                if (_rightDetectedGesture != _rightCurrentGesture&& _rightVelocity <= 1f) //현재 인식값이 이전과 다른지 확인후 
                 {
                     _rightCurrentGesture = _rightDetectedGesture; //다르다면 인식값을 초신화하고 
 
@@ -255,12 +284,7 @@ public class HandStatusDetectScript : MonoBehaviour
 
 
 
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            Debug.Log(_leftCurrentGesture);
-
-
-        }
+   
 
     }
 

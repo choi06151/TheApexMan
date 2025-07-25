@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class DamageController : MonoBehaviour
 {
+    public Image whiteScreen;
     public GameObject center;
     public GameObject damageIndicator;
     public GameObject CrackGlass;
@@ -101,7 +102,17 @@ public class DamageController : MonoBehaviour
 
             indicatorr.GetComponent<DamageIndicator>().InitSet(Mathf.FloorToInt(-inputDamage));
         
-            center.transform.DOScale(new Vector3(1.2f, 1.2f, 1.2f), 0.1f) // 1.2
+            
+            
+
+
+            whiteScreen.DOFade(20f / 255f, 0.1f)
+                .OnComplete(() =>
+                {
+                    whiteScreen.DOFade(0f, 0.1f);
+                });
+            
+            center.transform.DOScale(new Vector3(2.5f, 2.5f, 2.5f), 0.1f) // 1.2
                 .OnComplete(() =>
                 {
                     center.transform.DOScale(Vector3.one, 0.1f);
@@ -205,7 +216,13 @@ public class DamageController : MonoBehaviour
 
         indicator.GetComponent<DamageIndicator>().InitSet(Mathf.FloorToInt(result));
         
-        center.transform.DOScale(new Vector3(1.2f, 1.2f, 1.2f), 0.1f) // 1.2
+        whiteScreen.DOFade(20f / 255f, 0.1f)
+            .OnComplete(() =>
+            {
+                whiteScreen.DOFade(0f, 0.1f);
+            });
+        
+        center.transform.DOScale(new Vector3(2.5f, 2.5f, 2.5f), 0.1f) // 1.2
             .OnComplete(() =>
             {
                 center.transform.DOScale(Vector3.one, 0.1f);

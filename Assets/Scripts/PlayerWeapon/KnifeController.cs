@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 
 public class KnifeController : MonoBehaviour
@@ -17,6 +19,8 @@ public class KnifeController : MonoBehaviour
     private float _lastSparkTime = 0f;
     private float _sparkCooldown = 0.05f;
 
+
+    public WatchController.WatchType knifeLocation;
     
     private void Start()
     {
@@ -32,87 +36,138 @@ public class KnifeController : MonoBehaviour
 
     private void Update()
     {
-        Vector3 delta = transform.position - _lastPosition;
-        currentSpeed = delta.magnitude / Time.deltaTime;
-        _lastPosition = transform.position;
+        
+        // _lastPosition = transform.position;
+        
+        DialogueText.Instance.PrintDebug(currentSpeed.ToString());
+
     }
-    
-    private void OnCollisionEnter(Collision collision)
+
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy"))
         {
-            if (currentSpeed >= 1.0f) // ✅ 이 조건 추가! 1.0은 예시, 무기별로 조정 가능
+            if (knifeLocation == WatchController.WatchType.LeftWatch)
             {
-                _rb.isKinematic = true;
-
-                ContactPoint contact = collision.contacts[0];
-                GameObject HitEffect = Instantiate(hitEffect, contact.point, Quaternion.identity);
-                Destroy(HitEffect, 0.2f);
-                GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject,currentSpeed);
+                if (HandStatusDetectScript.instance.leftVelocity <= 0.2) // 속도가 너무 느리면 반환
+                {
+                    return;
+                }
             }
+            else
+            {
+                if (HandStatusDetectScript.instance.rightVelocity <= 0.2) // 속도가 너무 느리면 반환
+                {
+                    return;
+                }
+            }
+            
+            
+            
+
+                Quaternion hitRotation = transform.rotation;
+
+
+                DOVirtual.DelayedCall(0.05f, () =>
+                {
+                    GameObject hit = Instantiate(hitEffect, gameObject.transform.position, hitRotation);
+                 
+                    hit.transform.localScale = Vector3.zero;
+                    
+                    hit.transform.DOScale(new Vector3(0.1f, 0.1f, 0.1f), 0.2f) // 1.2
+                        .OnComplete(() =>
+                        {
+                            Destroy(hit);
+                        });
+
+                    
+                });
+
+
+
+
+                GetComponent<WeaponDamageTag>().StartDamageCal(other.gameObject, currentSpeed);
+            
         }
     }
 
-    private void OnCollisionStay(Collision collision)
-    {
-        if (Time.time - _lastSparkTime < _sparkCooldown) return;
 
-        KnifeController otherKnife = collision.gameObject.GetComponent<KnifeController>();
-        if (otherKnife == null) return;
+    // private void OnCollisionEnter(Collision collision)
+    // {
+    //     if (collision.gameObject.CompareTag("Enemy"))
+    //     {
+    //         if (currentSpeed >= 1.0f) // ✅ 이 조건 추가! 1.0은 예시, 무기별로 조정 가능
+    //         {
+    //             //_rb.isKinematic = true;
+    //
+    //             ContactPoint contact = collision.contacts[0];
+    //             GameObject HitEffect = Instantiate(hitEffect, contact.point, Quaternion.identity);
+    //             Destroy(HitEffect, 0.2f);
+    //             GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject,currentSpeed);
+    //         }
+    //     }
+    // }
 
-        if (this.currentSpeed > otherKnife.currentSpeed)
-        {
-            _lastSparkTime = Time.time;
-
-            ContactPoint contact = collision.contacts[0];
-            Vector3 between = (transform.position - collision.transform.position).normalized;
-
-            Quaternion rotation = Quaternion.LookRotation(between, Vector3.up);
-            GameObject spark = Instantiate(sparkEffect, contact.point, rotation);
-
-            Destroy(spark, 0.05f);
-        }
-    }
+    // private void OnCollisionStay(Collision collision)
+    // {
+    //     if (Time.time - _lastSparkTime < _sparkCooldown) return;
+    //
+    //     KnifeController otherKnife = collision.gameObject.GetComponent<KnifeController>();
+    //     if (otherKnife == null) return;
+    //
+    //     if (this.currentSpeed > otherKnife.currentSpeed)
+    //     {
+    //         _lastSparkTime = Time.time;
+    //
+    //         ContactPoint contact = collision.contacts[0];
+    //         Vector3 between = (transform.position - collision.transform.position).normalized;
+    //
+    //         Quaternion rotation = Quaternion.LookRotation(between, Vector3.up);
+    //         GameObject spark = Instantiate(sparkEffect, contact.point, rotation);
+    //
+    //         Destroy(spark, 0.05f);
+    //     }
+    // }
     
-    private void OnCollisionExit(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("PlayerWeapon") && collision.gameObject != this.gameObject)
-        {
-            // 복귀 루틴 시작
-            StartCoroutine(RestoreToInitialTransform());
-        }
-        else
-        {
-            StartCoroutine(RestoreToInitialTransform());
-           
-        }
-    }
-
-    private IEnumerator RestoreToInitialTransform()
-    {
-        _rb.isKinematic = true;
-
-        float duration = 0.3f;
-        float elapsed = 0f;
-
-        Vector3 startLocalPos = transform.localPosition;
-        Quaternion startLocalRot = transform.localRotation;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-
-            transform.localPosition = Vector3.Lerp(startLocalPos, _initialLocalPosition, t);
-            transform.localRotation = Quaternion.Slerp(startLocalRot, _initialLocalRotation, t);
-
-            yield return null;
-        }
-
-        transform.localPosition = _initialLocalPosition;
-        transform.localRotation = _initialLocalRotation;
-
-        _rb.isKinematic = false;
-    }
+    // private void OnCollisionExit(Collision collision)
+    // {
+    //     if (collision.gameObject.CompareTag("PlayerWeapon") && collision.gameObject != this.gameObject)
+    //     {
+    //         // 복귀 루틴 시작
+    //         StartCoroutine(RestoreToInitialTransform());
+    //     }
+    //     else
+    //     {
+    //         StartCoroutine(RestoreToInitialTransform());
+    //        
+    //     }
+    // }
+    //
+    // private IEnumerator RestoreToInitialTransform()
+    // {
+    //     _rb.isKinematic = true;
+    //
+    //     float duration = 0.3f;
+    //     float elapsed = 0f;
+    //
+    //     Vector3 startLocalPos = transform.localPosition;
+    //     Quaternion startLocalRot = transform.localRotation;
+    //
+    //     while (elapsed < duration)
+    //     {
+    //         elapsed += Time.deltaTime;
+    //         float t = elapsed / duration;
+    //
+    //         transform.localPosition = Vector3.Lerp(startLocalPos, _initialLocalPosition, t);
+    //         transform.localRotation = Quaternion.Slerp(startLocalRot, _initialLocalRotation, t);
+    //
+    //         yield return null;
+    //     }
+    //
+    //     transform.localPosition = _initialLocalPosition;
+    //     transform.localRotation = _initialLocalRotation;
+    //
+    //     _rb.isKinematic = false;
+    // }
 
 }

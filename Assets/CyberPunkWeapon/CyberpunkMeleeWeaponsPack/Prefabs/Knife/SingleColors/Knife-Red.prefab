@@ -98,12 +98,12 @@ MeshCollider:
   m_Material: {fileID: 13400000, guid: 87f973bbd5cc76f4e956d71f1c358c20, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 192
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -124,7 +124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sparkEffect: {fileID: 3958596659431381315, guid: c50f9e2c685970e4c8ebcd5fc8c7b3e4,
     type: 3}
-  hitEffect: {fileID: 4503612902121041701, guid: 5a936c83b1746f14f9100db745e94f04,
+  hitEffect: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889,
     type: 3}
 --- !u!54 &8195095716538619859
 Rigidbody:
@@ -142,7 +142,7 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 192
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
