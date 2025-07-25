@@ -92,7 +92,7 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
         finalPos.y = Mathf.Lerp(_basePosition.y, _targetY+0.3f, t * t);
         enemy.transform.position = finalPos;
 
-        float reachThreshold = 1f;
+        float reachThreshold = 1.5f;
         if (Vector3.Distance(enemy.transform.position, _targetPosition) <= reachThreshold)
         {
             _step = Step.Done;
@@ -104,6 +104,7 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
 
             enemy.NavMeshAgent.isStopped = true;
             enemy.ExplosionHandler.ExecuteExplosion();
+            PlayerStatus.instance.damageController.CalculateGetDamage(40);
             enemy.gameObject.SetActive(false);
         }
     }

@@ -24,6 +24,12 @@ public class E6DamagedState : State<Enemy6>
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.AvoidHandler.GetDamagedWhileDamagedState();
+            if (enemy.AvoidHandler.IsAvoid)
+                return;
+            else
+            {
+                enemy.Animator.Play("DamageTree", 0, 0);
+            }
         }
     }
 

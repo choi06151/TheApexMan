@@ -16,7 +16,8 @@ public class E1DamagedState : State<Enemy1>
 
         int random = 0;
         enemy.Animator.SetFloat("damageIndex", random);
-        enemy.Animator.Play("DamageTree",0,0);
+        enemy.Animator.SetTrigger("doDamage");
+        //enemy.Animator.Play("DamageTree",0,0);
     }
 
     public override void Execute(Enemy1 enemy)
@@ -24,6 +25,12 @@ public class E1DamagedState : State<Enemy1>
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.AvoidHandler.GetDamagedWhileDamagedState();
+            if (enemy.AvoidHandler.IsAvoid)
+                return;
+            else
+            {
+                enemy.Animator.Play("DamageTree", 0, 0);
+            }
         }
     }
 

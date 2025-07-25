@@ -7,6 +7,7 @@ public class E2DamagedState : State<Enemy2>
     public override void Enter(Enemy2 enemy)
     {
         Debug.Log("DamagedState");
+
         enemy.DamageHandler.ResetIsDamaged();
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
@@ -23,6 +24,12 @@ public class E2DamagedState : State<Enemy2>
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.AvoidHandler.GetDamagedWhileDamagedState();
+            if (enemy.AvoidHandler.IsAvoid)
+                return;
+            else
+            {
+                enemy.Animator.Play("DamageTree", 0, 0);
+            }
         }
     }
 

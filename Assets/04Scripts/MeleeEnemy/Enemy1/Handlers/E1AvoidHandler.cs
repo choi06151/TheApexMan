@@ -50,7 +50,7 @@ public class E1AvoidHandler : MonoBehaviour
     {
         if (_curDamagedAvoidCount < _damagedAvoidCount)
         {
-            _enemy.ChangeState(Enemy1State.Damaged);
+            //_enemy.ChangeState(Enemy1State.Damaged);
             _curDamagedAvoidCount++;
         }
         else
@@ -63,7 +63,7 @@ public class E1AvoidHandler : MonoBehaviour
     {
         if (_curAttackAvoidCount < _attackAvoidCount)
         {
-            _enemy.ChangeState(Enemy1State.Damaged);
+            //_enemy.ChangeState(Enemy1State.Damaged);
             _curAttackAvoidCount++;
         }
         else
