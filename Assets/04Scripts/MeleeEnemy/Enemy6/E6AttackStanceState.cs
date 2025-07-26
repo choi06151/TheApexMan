@@ -27,7 +27,6 @@ public class E6AttackStanceState : State<Enemy6>
     public override void Execute(Enemy6 enemy)
     {
         if (enemy.Target == null) return;
-
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Enemy6State.Damaged);
@@ -38,32 +37,43 @@ public class E6AttackStanceState : State<Enemy6>
 
         if (distance <= _attackDistance)
         {
-            if (enemy.AttackTimeHandler.CanAttack)
-            {
-                enemy.ChangeState(Enemy6State.Attack);
-                enemy.AttackTimeHandler.ResetAttackFlag();
-                return;
-            }
-            else
-            {
-                enemy.NavMeshAgent.isStopped = true;
-                enemy.NavMeshAgent.speed = 0;
-                enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
-                return;
-            }
+            HandleWithinAttackRange(enemy);
         }
         else if (distance >= _attackStanceToWalkDistance)
         {
             enemy.ChangeState(Enemy6State.Walk);
-            return;
+        }
+        else
+        {
+            HandleChase(enemy);
         }
 
+        UpdateAnimation(enemy);
+    }
+    private void HandleWithinAttackRange(Enemy6 enemy)
+    {
+        enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0f;
+
+        if (enemy.AttackTimeHandler.CanAttack)
+        {
+            enemy.ChangeState(Enemy6State.Attack);
+            enemy.AttackTimeHandler.ResetAttackFlag();
+        }
+    }
+
+    private void HandleChase(Enemy6 enemy)
+    {
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
-        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
     }
 
+    private void UpdateAnimation(Enemy6 enemy)
+    {
+        float velocity = enemy.NavMeshAgent.velocity.magnitude;
+        enemy.Animator.SetFloat("moveSpeed", velocity);
+    }
     public override void FixedExecute(Enemy6 enemy)
     {
     }
