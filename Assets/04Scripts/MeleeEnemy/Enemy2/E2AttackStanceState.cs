@@ -38,7 +38,6 @@ public class E2AttackStanceState : State<Enemy2>
         if (distance <= _attackDistance)
         {
             HandleWithinAttackRange(enemy);
-            return;
         }
         else if (distance >= _attackStanceToWalkDistance)
         {

@@ -13,6 +13,7 @@ public class E1AttackState : State<Enemy1>
 
     private float _curTime;
     private int _randomAttackIndex;
+    private float _animMoveSpeed = 0f;
 
     private enum Step { WaitBeforeAttack, Attack, Done }
     private Step _step = Step.WaitBeforeAttack;
@@ -43,7 +44,8 @@ public class E1AttackState : State<Enemy1>
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;
-        enemy.Animator.SetFloat("moveSpeed", 0f);
+
+        _animMoveSpeed = enemy.Animator.GetFloat("moveSpeed");
 
         _randomAttackIndex = Random.Range(0, 2);
         enemy.Animator.SetFloat("attackIndex", _randomAttackIndex);
@@ -121,11 +123,16 @@ public class E1AttackState : State<Enemy1>
 
     private void HandleWaitBeforeAttack(Enemy1 enemy)
     {
+        _animMoveSpeed = Mathf.Lerp(_animMoveSpeed, 0f, Time.deltaTime * 8f);
+        enemy.Animator.SetFloat("moveSpeed", _animMoveSpeed);
+
         if (_curTime > _maxTime)
         {
             _step = Step.Attack;
             _curTime = 0f;
-            enemy.Animator.SetTrigger("doAttack");
+
+            enemy.Animator.SetFloat("moveSpeed", 0f);
+            enemy.Animator.SetTrigger("doAttack");         
         }
     }
 

@@ -1330,12 +1330,12 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.061028212
-  m_Height: 0.7431003
+  m_Height: 0.9007703
   m_Direction: 1
-  m_Center: {x: 0.000000263079, y: 0.13158, z: 0.00036965328}
+  m_Center: {x: -0.0000003710296, y: 0.052744936, z: 0.0003696428}
 --- !u!114 &5994798721238148306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1343,7 +1343,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2877445006376800927}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
   m_Name: 
@@ -2380,9 +2380,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.061028212
-  m_Height: 0.7431005
+  m_Height: 0.9006726
   m_Direction: 1
-  m_Center: {x: 0.00000077915206, y: 0.13157992, z: 0.00036965328}
+  m_Center: {x: 0.0000012415526, y: 0.052793838, z: 0.00036964603}
 --- !u!114 &7180489259194697787
 MonoBehaviour:
   m_ObjectHideFlags: 0
