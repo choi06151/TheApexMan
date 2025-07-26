@@ -12,6 +12,7 @@ public class E2AttackState : State<Enemy2>
     private Vector3 _attack1AddPos;
 
     private float _curTime;
+    private float _animMoveSpeed = 0f;
 
     private enum Step { StartParing, WaitBeforeAttack, Attack, Done }
     private Step _step = Step.StartParing;
@@ -39,9 +40,10 @@ public class E2AttackState : State<Enemy2>
         enemy.StunHandler.StopStun();
 
         enemy.NavMeshAgent.isStopped = true;
-        enemy.NavMeshAgent.speed = 0;
+        enemy.NavMeshAgent.speed = 0f;
         enemy.NavMeshAgent.velocity = Vector3.zero;
-        enemy.Animator.SetFloat("moveSpeed", 0f);
+
+        _animMoveSpeed = enemy.Animator.GetFloat("moveSpeed");
 
         _curTime = 0f;
         _step = Step.WaitBeforeAttack;
@@ -114,16 +116,20 @@ public class E2AttackState : State<Enemy2>
 
     private void HandleWaitBeforeAttack(Enemy2 enemy)
     {
+        _animMoveSpeed = Mathf.Lerp(_animMoveSpeed, 0f, Time.deltaTime * 8f); 
+        enemy.Animator.SetFloat("moveSpeed", _animMoveSpeed);
+
         if (_curTime > _maxTime)
         {
             _step = Step.Attack;
             _curTime = 0f;
 
+            enemy.Animator.SetFloat("moveSpeed", 0f); 
             enemy.Animator.SetTrigger("doAttack");
+
             ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack1Rot, _attack1AddPos);
         }
     }
-
     private void HandleAttack(Enemy2 enemy)
     {
         _step = Step.Done;

@@ -27,7 +27,6 @@ public class E2AttackStanceState : State<Enemy2>
     public override void Execute(Enemy2 enemy)
     {
         if (enemy.Target == null) return;
-
         if (enemy.DamageHandler.IsDamaged)
         {
             enemy.ChangeState(Enemy2State.Damaged);
@@ -38,37 +37,48 @@ public class E2AttackStanceState : State<Enemy2>
 
         if (distance <= _attackDistance)
         {
-            if(enemy.AttackTimeHandler.CanAttack)
-            {
-                enemy.ChangeState(Enemy2State.Attack);
-                enemy.AttackTimeHandler.ResetAttackFlag();
-            }
-            else
-            {
-                enemy.NavMeshAgent.isStopped = true;
-                enemy.NavMeshAgent.speed = 0;
-                enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
-            }
-
+            HandleWithinAttackRange(enemy);
             return;
         }
         else if (distance >= _attackStanceToWalkDistance)
         {
             enemy.ChangeState(Enemy2State.Walk);
-            return;
+        }
+        else
+        {
+            HandleChase(enemy);
         }
 
+        UpdateAnimation(enemy);
+    }
+
+    private void HandleWithinAttackRange(Enemy2 enemy)
+    {
+        enemy.NavMeshAgent.isStopped = true;
+        enemy.NavMeshAgent.speed = 0f;
+
+        if (enemy.AttackTimeHandler.CanAttack)
+        {
+            enemy.ChangeState(Enemy2State.Attack);
+            enemy.AttackTimeHandler.ResetAttackFlag();
+        }
+    }
+
+    private void HandleChase(Enemy2 enemy)
+    {
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
-        enemy.Animator.SetFloat("moveSpeed", enemy.NavMeshAgent.velocity.magnitude);
     }
 
-    public override void FixedExecute(Enemy2 enemy)
+    private void UpdateAnimation(Enemy2 enemy)
     {
+        float velocity = enemy.NavMeshAgent.velocity.magnitude;
+        enemy.Animator.SetFloat("moveSpeed", velocity);
     }
 
-    public override void Exit(Enemy2 enemy)
-    {
-    }
+    public override void FixedExecute(Enemy2 enemy) { }
+
+    public override void Exit(Enemy2 enemy) { }
 }
+
