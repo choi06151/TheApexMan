@@ -54,7 +54,7 @@ public class EnemySpawner : MonoBehaviour
             
             Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
             enemy1.Initialize(_player, _difficultyController.GetEnemy1Data());
-            WarningMaker.Instance.NotifyWarning(e1Clone);
+            //WarningMaker.Instance.NotifyWarning(e1Clone);
         }
         else
         {
@@ -81,7 +81,7 @@ public class EnemySpawner : MonoBehaviour
             
             Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
             enemy2.Initialize(_player);
-            WarningMaker.Instance.NotifyWarning(e2Clone);
+            //WarningMaker.Instance.NotifyWarning(e2Clone);
         }
         else
         {
@@ -102,7 +102,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e3Clone = Instantiate(_enemy3Prefab);
-        WarningMaker.Instance.NotifyWarning(e3Clone);
+        //WarningMaker.Instance.NotifyWarning(e3Clone);
         if (isTester)
         {
             e3Clone.transform.position = _spawnPositions[posNum].position ;
@@ -128,7 +128,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e4Clone = Instantiate(_enemy4Prefab);
-        WarningMaker.Instance.NotifyWarning(e4Clone);
+        //WarningMaker.Instance.NotifyWarning(e4Clone);
         if (isTester)
         {
             e4Clone.transform.position = _spawnPositions[posNum].position ;
@@ -164,7 +164,7 @@ public class EnemySpawner : MonoBehaviour
             
             Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
             enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
-            WarningMaker.Instance.NotifyWarning(e5Clone);
+            //WarningMaker.Instance.NotifyWarning(e5Clone);
         }
         else
         {
@@ -192,7 +192,7 @@ public class EnemySpawner : MonoBehaviour
             
             Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
             enemy6.Initialize(_player);
-            WarningMaker.Instance.NotifyWarning(e6Clone);
+            //WarningMaker.Instance.NotifyWarning(e6Clone);
         }
         else
         {
@@ -221,7 +221,7 @@ public class EnemySpawner : MonoBehaviour
             
             Boss1 boss1 = b1Clone.GetComponent<Boss1>();
             boss1.Initialize(_player);
-            WarningMaker.Instance.NotifyWarning(b1Clone);
+            //WarningMaker.Instance.NotifyWarning(b1Clone);
         }
         else
         {
@@ -249,7 +249,7 @@ public class EnemySpawner : MonoBehaviour
             
             Boss2 boss2 = b2Clone.GetComponent<Boss2>();
             boss2.Initialize(_player);
-            WarningMaker.Instance.NotifyWarning(b2Clone);
+            //WarningMaker.Instance.NotifyWarning(b2Clone);
         }
         else
         {

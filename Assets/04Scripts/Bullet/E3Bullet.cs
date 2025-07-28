@@ -32,5 +32,6 @@ public class E3Bullet : MonoBehaviour
         }
 
         this.transform.localScale = targetScale;
+        Destroy(this.gameObject);
     }
 }
