@@ -101,9 +101,9 @@ public class DamageController : MonoBehaviour
             GameObject indicatorr = Instantiate(damageIndicator, spawnPoss, Quaternion.identity);
 
             indicatorr.GetComponent<DamageIndicator>().InitSet(Mathf.FloorToInt(-inputDamage));
-        
-            
-            
+
+
+
 
 
             whiteScreen.DOFade(20f / 255f, 0.1f)
@@ -112,6 +112,16 @@ public class DamageController : MonoBehaviour
                     whiteScreen.DOFade(0f, 0.1f);
                 });
             
+            Time.timeScale = 0.1f;
+            Time.fixedDeltaTime = 0.02f * Time.timeScale; 
+
+
+            DOVirtual.DelayedCall(0.2f, () =>
+            {
+                Time.timeScale = 1f;
+                Time.fixedDeltaTime = 0.02f;
+            });
+
             center.transform.DOScale(new Vector3(2.5f, 2.5f, 2.5f), 0.1f) // 1.2
                 .OnComplete(() =>
                 {

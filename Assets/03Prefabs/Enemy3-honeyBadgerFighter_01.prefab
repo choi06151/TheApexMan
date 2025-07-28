@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4125809463102395632}
   - component: {fileID: 7913722720114671455}
   - component: {fileID: 847472615548416716}
+  - component: {fileID: 7931539866623455700}
   m_Layer: 7
   m_Name: Enemy3-honeyBadgerFighter_01
   m_TagString: Enemy
@@ -144,6 +145,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 450, y: 200, z: 853.1593}
   m_Center: {x: 0, y: 7.821953, z: -94.3203}
+--- !u!114 &7931539866623455700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972889150328940713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.8119756, b: 0.11792451, a: 1}
+  outlineWidth: 0.82
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &2929506332661022157
 GameObject:
   m_ObjectHideFlags: 0

@@ -3610,7 +3610,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.02784804, y: 0.116833284, z: 1.0791942}
+  m_Size: {x: 0.02784804, y: 0.116833284, z: 1.8}
   m_Center: {x: -0.010663282, y: -0.012290684, z: 0.5173541}
 --- !u!114 &3198148235130872034
 MonoBehaviour:
@@ -3624,7 +3624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+  successVfx: {fileID: 3630950076977652491, guid: d0ee11761a4137645a9a1b0bd1ea7e53,
     type: 3}
   handler: {fileID: 5717678488634386109}
 --- !u!1 &8404781403783866257
@@ -3805,7 +3805,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.027814092, y: 0.11682356, z: 1.0792686}
+  m_Size: {x: 0.027814092, y: 0.11682356, z: 1.8}
   m_Center: {x: -0.00000033170772, y: -0.00883659, z: 0.50869364}
 --- !u!114 &7124568308163657843
 MonoBehaviour:
@@ -3819,7 +3819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+  successVfx: {fileID: 3630950076977652491, guid: d0ee11761a4137645a9a1b0bd1ea7e53,
     type: 3}
   handler: {fileID: 5717678488634386109}
 --- !u!1 &8708638725065798224

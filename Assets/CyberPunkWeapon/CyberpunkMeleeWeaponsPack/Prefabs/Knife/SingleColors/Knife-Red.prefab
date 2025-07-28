@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7096477593134668522}
   - component: {fileID: 8195095716538619859}
   - component: {fileID: 4761390723823270742}
+  - component: {fileID: 2852390905293825505}
   m_Layer: 0
   m_Name: Knife-Red
   m_TagString: PlayerWeapon
@@ -105,7 +106,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
@@ -126,6 +127,7 @@ MonoBehaviour:
     type: 3}
   hitEffect: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889,
     type: 3}
+  knifeLocation: 0
 --- !u!54 &8195095716538619859
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -173,6 +175,27 @@ MonoBehaviour:
   - {fileID: 1705991925003026020}
   - {fileID: 1705991923590429911}
   - {fileID: 1705991924126316555}
+--- !u!65 &2852390905293825505
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8983123658765035477}
+  m_Material: {fileID: 13400000, guid: 87f973bbd5cc76f4e956d71f1c358c20, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.01833785, y: 0.42034566, z: 0.073118426}
+  m_Center: {x: 0, y: 0.12951675, z: -0.00044812262}
 --- !u!1001 &7714184644453720170
 PrefabInstance:
   m_ObjectHideFlags: 0
