@@ -61,7 +61,7 @@ public class DamageIndicator : MonoBehaviour
         // 제거
         Destroy(this.gameObject, 3.3f);
     }
-
+    
 
 
 }

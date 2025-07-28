@@ -31,13 +31,13 @@ public class ParingMaker : MonoBehaviour
         if (caller == null) return;
 
         Transform enemy = caller.transform;
-
+        Vector3 localOffset = enemy.TransformDirection(addPos);
         // ✅ caller 기준 앞 방향으로 0.5m, 위로 1m, 추가 위치 보정
         Vector3 forward = enemy.forward;
         Vector3 up = enemy.up;
         float forwardDistance = 0.35f;
 
-        Vector3 spawnPos = enemy.position + forward * forwardDistance + up * 1.0f + addPos;
+        Vector3 spawnPos = enemy.position + forward * forwardDistance + up * 1.0f + localOffset;
 
         // 🔹 plane 생성
         GameObject plane = Instantiate(paringPrefab);

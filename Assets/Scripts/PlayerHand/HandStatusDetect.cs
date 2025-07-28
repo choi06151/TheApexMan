@@ -44,7 +44,7 @@ public class HandStatusDetectScript : MonoBehaviour
     private float _leftGestureTimer = 0f;
     private float _rightGestureTimer = 0f;
     private float _distanceTimer = 0f;
-    private const float _gestureHoldThreshold = 0.2f;
+    private const float _gestureHoldThreshold = 0.4f;
     private const float _longSwordThreshold = 1f;
 
     private Vector3 _rightPrevPos;
@@ -157,7 +157,8 @@ public class HandStatusDetectScript : MonoBehaviour
             {
                 _rightIndex = false;
             }
-
+            Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle));
+            
             if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) &&
                 IsMiddleFingerTracked(rightHandSkeleton)) //접어진다면
             {
@@ -178,24 +179,24 @@ public class HandStatusDetectScript : MonoBehaviour
                 _rightRing = false;
             }
             
-        }
+      
        
 
 
-        if (_rightIndex && _rightMiddle && _rightRing) //보
-        {
-            _rightDetectedGesture = HandGesture.Open;
-        }
-        else if (_rightIndex && _rightMiddle && !_rightRing) //가위 
-        {
-            _rightDetectedGesture = HandGesture.Scissors;
-        }
-        else if (!_rightIndex && !_rightMiddle && !_rightRing) //주먹
-        {
-            _rightDetectedGesture = HandGesture.Fist;
-        }
+            if (_rightIndex && _rightMiddle && _rightRing) //보
+            {
+                _rightDetectedGesture = HandGesture.Open;
+            }
+            else if (_rightIndex && _rightMiddle && !_rightRing) //가위 
+            {
+                _rightDetectedGesture = HandGesture.Scissors;
+            }
+            else if (!_rightIndex && !_rightMiddle && !_rightRing) //주먹
+            {
+                _rightDetectedGesture = HandGesture.Fist;
+            }
 
-
+        }
 
 
 

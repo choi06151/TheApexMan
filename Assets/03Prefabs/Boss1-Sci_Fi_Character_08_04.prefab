@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+  successVfx: {fileID: 3630950076977652491, guid: d0ee11761a4137645a9a1b0bd1ea7e53,
     type: 3}
   handler: {fileID: 4860548651089506142}
 --- !u!1 &1033641109185959258
@@ -2920,7 +2920,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 711aa1918332c9942876b6a9dd016706, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  successVfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
+  successVfx: {fileID: 3630950076977652491, guid: d0ee11761a4137645a9a1b0bd1ea7e53,
     type: 3}
   handler: {fileID: 4860548651089506142}
 --- !u!135 &4535204995018345777
