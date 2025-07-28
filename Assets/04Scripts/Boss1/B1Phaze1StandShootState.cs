@@ -9,6 +9,8 @@ public class B1Phaze1StandShootState : State<Boss1>
     private float _aimStart = 0.1f;
     private float _aimEnd = 0.433f;
     private Vector3 _targetOffset;
+    private float _minAddTargetOffset;
+    private float _maxAddTargetOffset;
 
     private int _curShootCount;
     private float _curTime;
@@ -28,13 +30,16 @@ public class B1Phaze1StandShootState : State<Boss1>
 
     private PhaseStep _step;
 
-    public B1Phaze1StandShootState(float parringExistTime, float standShootWaitTime, int shootCount, float shootDelay, Vector3 targetOffset)
+    public B1Phaze1StandShootState(float parringExistTime, float standShootWaitTime, int shootCount, float shootDelay, Vector3 targetOffset,
+     float minAddTargetOffset, float maxAddTargetOffset)
     {
         _parringExistTime = parringExistTime;
         _waitBeforeShoot = standShootWaitTime;
         _shootCount = shootCount;
         _shootDelay = shootDelay;
         _targetOffset = targetOffset;
+        _minAddTargetOffset = minAddTargetOffset;
+        _maxAddTargetOffset = maxAddTargetOffset;
     }
 
     public override void Enter(Boss1 enemy)
@@ -123,7 +128,7 @@ public class B1Phaze1StandShootState : State<Boss1>
             LookAtTarget(enemy);
 
             Vector3 from = enemy.RifleShootPos.position;
-            Vector3 to = enemy.Target.transform.position + _targetOffset;
+            Vector3 to = enemy.Target.transform.position + _targetOffset +new Vector3(Random.Range(_minAddTargetOffset, _maxAddTargetOffset), Random.Range(_minAddTargetOffset, _maxAddTargetOffset), Random.Range(_minAddTargetOffset, _maxAddTargetOffset));
             to.y -= 0.1f;
 
             _midPoint = Vector3.Lerp(from, to, 0.5f);
