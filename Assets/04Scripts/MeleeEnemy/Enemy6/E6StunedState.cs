@@ -5,6 +5,7 @@ using UnityEngine;
 public class E6StunedState : State<Enemy6>
 {
     private float _stunTime;
+    private int _curStunIndex;
 
     public E6StunedState(float stunTime)
     {
@@ -27,13 +28,14 @@ public class E6StunedState : State<Enemy6>
         {
             enemy.ChangeState(Enemy6State.AttackStance);
             enemy.Animator.Play("Movement", 0, 0f);
+            enemy.DamageHandler.ResetIsDamaged();
             return;
         }
 
         if (enemy.DamageHandler.IsDamaged)
         {
-            int random = Random.Range(0, 3);
-            enemy.Animator.Play($"Stun{random}", 0, 1f);
+            _curStunIndex = (_curStunIndex + 1) % 3;
+            enemy.Animator.Play($"Stun{_curStunIndex}", 0, 1f);
             enemy.DamageHandler.ResetIsDamaged();
             return;
         }

@@ -72,8 +72,8 @@ public class Boss1 : BaseObject
         _states[(int)Boss1State.Phaze1Idle] = new B1Phaze1IdleState();
         _states[(int)Boss1State.Phaze1Walk] = new B1Phaze1WalkState(_data.Phase1WalkSpeed, _data.Phase1MoveToAttackStanceDistance);
         _states[(int)Boss1State.Phaze1AttackStance] = new B1Phaze1AttackStanceState(_data.Phase1AttackStanceSpeed, _data.Phase1ShootDistance, _data.Phase1AttackStanceToWalkDistance);
-        _states[(int)Boss1State.Phaze1StandShoot] = new B1Phaze1StandShootState(_data.ShootParringExistTime, _data.StandShootDelay, _data.StandShootCount, _data.ShootDelay, _data.StandShootTargetOffset);
-        _states[(int)Boss1State.Phaze1KneelShoot] = new B1Phaze1KneelShootState(_data.ShootParringExistTime, _data.KneelShootDelay, _data.KneelShootCount, _data.ShootDelay, _data.KneelShootTargetOffset);
+        _states[(int)Boss1State.Phaze1StandShoot] = new B1Phaze1StandShootState(_data.ShootParringExistTime, _data.StandShootDelay, _data.StandShootCount, _data.ShootDelay, _data.StandShootTargetOffset, _data.MinAddTargetOffset, _data.MaxAddTargetOffset);
+        _states[(int)Boss1State.Phaze1KneelShoot] = new B1Phaze1KneelShootState(_data.ShootParringExistTime, _data.KneelShootDelay, _data.KneelShootCount, _data.ShootDelay, _data.KneelShootTargetOffset, _data.MinAddTargetOffset, _data.MaxAddTargetOffset);
         _states[(int)Boss1State.Phaze1Roll] = new B1Phaze1RollState();
         _states[(int)Boss1State.Damaged] = new B1DamagedState();
         _states[(int)Boss1State.PhazeChange] = new B1PhazeChangeState();

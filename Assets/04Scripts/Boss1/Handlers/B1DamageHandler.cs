@@ -48,6 +48,7 @@ public class B1DamageHandler : MonoBehaviour, IDamageable, IHealthable
     {
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
+        Debug.Log(_curHealth);
 
         if (!_phaze2Entered && _curHealth <= _maxHealth * 0.5f)
         {

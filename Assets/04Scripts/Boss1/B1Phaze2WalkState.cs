@@ -15,7 +15,7 @@ public class B1Phaze2WalkState : State<Boss1>
 
     public override void Enter(Boss1 enemy)
     {
-        Debug.Log("WalkState");
+        Debug.Log("WalkState2");
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.speed = _walkSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);
@@ -35,7 +35,7 @@ public class B1Phaze2WalkState : State<Boss1>
 
         if (distance <= _moveToAttackStanceDistance)
         {
-            enemy.ChangeState(Boss1State.Phaze1AttackStance);
+            enemy.ChangeState(Boss1State.Phaze2AttackStance);
             return;
         }
 

@@ -17,7 +17,7 @@ public class B1Phaze2AttackStanceState : State<Boss1>
 
     public override void Enter(Boss1 enemy)
     {
-        Debug.Log("AttackStanceState");
+        Debug.Log("AttackStanceState2");
         enemy.Animator.Play("Phaze2Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
