@@ -9,6 +9,7 @@ public class B2Phaze2AttackState : State<Boss2>
     private int _attackRepeatCount = 3;
     private float _waitBeforeTeleport = 0.7f;
     private float _waitAfterTeleport = 1.45f;
+    private float _stunDistance = 1f;
 
     private int _currentAttack = 0;
     private float _curTime = 0f;
@@ -24,7 +25,7 @@ public class B2Phaze2AttackState : State<Boss2>
 
     private bool _isInitialized = false;
 
-    public B2Phaze2AttackState(float parringExistTime,Vector3 attackAddPos,float rotateSpeed,int attackRepeatCount,float waitBeforeTeleport,float waitAfterTeleport)
+    public B2Phaze2AttackState(float parringExistTime,Vector3 attackAddPos,float rotateSpeed,int attackRepeatCount,float waitBeforeTeleport,float waitAfterTeleport, float stunDistance)
     {
         _parringExistTime = parringExistTime;
         _attackAddPos = attackAddPos;
@@ -32,6 +33,7 @@ public class B2Phaze2AttackState : State<Boss2>
         _attackRepeatCount = attackRepeatCount;
         _waitBeforeTeleport = waitBeforeTeleport;
         _waitAfterTeleport = waitAfterTeleport;
+        _stunDistance = stunDistance;
     }
 
 
@@ -64,7 +66,7 @@ public class B2Phaze2AttackState : State<Boss2>
 
         if (enemy.StunHandler.IsStunned)
         {
-            MoveInFrontOfPlayer(enemy, 3f);
+            MoveInFrontOfPlayer(enemy, _stunDistance);
             enemy.ChangeState(Boss2State.Stuned);
             return;
         }

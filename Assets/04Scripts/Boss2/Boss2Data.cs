@@ -58,6 +58,7 @@ public class Boss2Data : ScriptableObject
 
     [Header("StunStateData")]
     [SerializeField] private float _stunTime = 1f;                      //스턴 지속 시간
+    [SerializeField] private float _stunDistance = 1f; //스턴 당할 시 설정할 플레이어 앞 거리
 
     public float MinAttackCoolTime => _minAttackCoolTime;
     public float MaxAttackCoolTime => _maxAttackCoolTime;
@@ -101,5 +102,6 @@ public class Boss2Data : ScriptableObject
 
 
     public float StunTime => _stunTime;
+    public float StunDistance => _stunDistance;
     
 }

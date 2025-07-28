@@ -86,8 +86,7 @@ public class Boss2 : BaseObject
             _data.MoveFrontTime,_data.MoveBackTime,_data.WaitAttackTime,_data.WaitAfterAttackTime,_data.WaitAfterAttackRotateSpeed,_data.MinBackMoveAngle,
                 _data.MaxBackMoveAngle,_data.FrontMoveDistance,_data.BackMoveDistance);
         _states[(int)Boss2State.PhazeChange] = new B2PhazeChangeState(_data.ChangeDelay);
-        _states[(int)Boss2State.Phaze2Attack] = new B2Phaze2AttackState(_data.Phaze2AttackParringExistTime,_data.Phaze2AttackAddPos,_data.RotateSpeed, _data.AttackRepeatCount,_data.WaitBeforeTeleport,_data.WaitAfterTeleport
-       );
+        _states[(int)Boss2State.Phaze2Attack] = new B2Phaze2AttackState(_data.Phaze2AttackParringExistTime,_data.Phaze2AttackAddPos,_data.RotateSpeed, _data.AttackRepeatCount,_data.WaitBeforeTeleport,_data.WaitAfterTeleport, _data.StunDistance);
 
         _states[(int)Boss2State.Damaged] = new B2DamagedState();
         _states[(int)Boss2State.Stuned] = new B2StunedState(_data.StunTime);
