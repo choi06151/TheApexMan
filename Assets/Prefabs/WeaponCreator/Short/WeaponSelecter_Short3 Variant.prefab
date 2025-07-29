@@ -107,7 +107,7 @@ PrefabInstance:
     - target: {fileID: 2393821024159947453, guid: 426ed7d23192c924eaa5ec8f07a82312,
         type: 3}
       propertyPath: m_text
-      value: "\uACF5\uACA9\uB825:5"
+      value: "\uACF5\uACA9\uB825:50"
       objectReference: {fileID: 0}
     - target: {fileID: 9163157256545917172, guid: 426ed7d23192c924eaa5ec8f07a82312,
         type: 3}

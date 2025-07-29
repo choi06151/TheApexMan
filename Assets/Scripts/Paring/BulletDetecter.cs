@@ -1,15 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class BulletDetecter : MonoBehaviour
 {
-    
+    public GameObject destroyer;
     public GameObject successVfx;
     public Transform detectLocation;
     public float radius = 0.3f;
     public float distance = 1.0f;
 
+    
     void Start() { }
 
     void Update() { }
@@ -22,10 +24,18 @@ public class BulletDetecter : MonoBehaviour
         Collider[] hits = Physics.OverlapCapsule(point1, point2, radius);
         foreach (var hit in hits)
         {
+            if (hit.CompareTag("SceneCube"))
+            {
+                DestroyWall(hit.gameObject);
+
+
+            }
+            
+            
             if (hit.CompareTag("PlayerWeapon"))
             {
-                GameObject vfx = Instantiate(successVfx, hit.transform.position, Quaternion.identity);
-
+                GameObject vfx = Instantiate(successVfx, hit.transform.position, Quaternion.identity);  
+                Destroy(vfx, 0.7f);
                 return;
                 
             }
@@ -57,6 +67,14 @@ public class BulletDetecter : MonoBehaviour
         Gizmos.DrawLine(point1 - right, point2 - right);
         Gizmos.DrawLine(point1 + forward, point2 + forward);
         Gizmos.DrawLine(point1 - forward, point2 - forward);
+    }
+
+
+
+    private void DestroyWall(GameObject other)
+    {
+        Instantiate(destroyer, other.transform.position,Quaternion.identity);
+        
     }
 
 

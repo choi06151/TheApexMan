@@ -300,7 +300,7 @@ PrefabInstance:
     - target: {fileID: 8447650374034803355, guid: 40cb1f9001d60a844a337f85354c28a1,
         type: 3}
       propertyPath: m_text
-      value: "\uACF5\uACA9\uB825:2"
+      value: "\uACF5\uACA9\uB825:20"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

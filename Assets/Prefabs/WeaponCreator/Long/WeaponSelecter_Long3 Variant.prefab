@@ -200,7 +200,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825:8"
+  m_text: "\uACF5\uACA9\uB825:80"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bdef6b4beb4c1b49b1684f4154201e0, type: 2}
   m_sharedMaterial: {fileID: -3912242401253149990, guid: 7bdef6b4beb4c1b49b1684f4154201e0,

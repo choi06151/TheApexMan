@@ -10,7 +10,12 @@ public class DamageController : MonoBehaviour
     public GameObject center;
     public GameObject damageIndicator;
     public GameObject CrackGlass;
+    public GameObject paringFailFeedBack;
+    public GameObject paringSheild;
     
+    private bool _isParingFeedBackEnable;
+    private bool _isParingDefenseEnable;
+    private bool _isParingShieldOn;
     private float _AttackedDamage=0; //해당 게임의 누적 데미지
     
     private float _LlastAttackTime = -10f; //단검 
@@ -69,9 +74,24 @@ public class DamageController : MonoBehaviour
 
     public void CalculateGetDamage(float input)  //플레이어 데미지 받았을대 - 패링실패시
     {
+
+        if (_isParingShieldOn)
+        {
+            return;
+        }
         PlayerStatus.instance.SetHpState(input);
         Image crackImage = CrackGlass.GetComponent<Image>();
 
+
+        if (_isParingFeedBackEnable)
+        {
+            Instantiate(paringFailFeedBack,Camera.main.transform.position,Quaternion.identity);
+        }
+
+        if (_isParingDefenseEnable)
+        {
+            OnParingShield();
+        }
         // 알파를 0.4로 설정
         Color color = crackImage.color;
         color.a = 0.4f;
@@ -271,5 +291,26 @@ public class DamageController : MonoBehaviour
     public float GetAttackedDamage()
     {
         return _AttackedDamage;
+    }
+
+    public void OnParingFeedBack()
+    {
+        _isParingFeedBackEnable=true;
+    }
+    public void OnParingDefense()
+    {
+        _isParingDefenseEnable=true;
+    }
+
+    public void OnParingShield()
+    {
+        _isParingShieldOn = true;
+        paringSheild.SetActive(true);
+        DOVirtual.DelayedCall(10f, () =>
+        {
+            paringSheild.SetActive(false);
+            _isParingShieldOn = false;
+        });
+        
     }
 }

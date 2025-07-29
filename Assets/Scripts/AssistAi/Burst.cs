@@ -14,7 +14,7 @@ public class Burst : MonoBehaviour
     {
         float duration = 1f;
         float elapsed = 0f;
-        Vector3 targetScale = Vector3.one * 50f;
+        Vector3 targetScale = Vector3.one * 100f;
 
         while (elapsed < duration)
         {

@@ -286,7 +286,7 @@ PrefabInstance:
     - target: {fileID: 1795027458968183102, guid: 4692e4a74020b6f47bf8a175b5b0fb3f,
         type: 3}
       propertyPath: m_text
-      value: "\uACF5\uACA9\uB825:6"
+      value: "\uACF5\uACA9\uB825:60"
       objectReference: {fileID: 0}
     - target: {fileID: 1927679459422990665, guid: 4692e4a74020b6f47bf8a175b5b0fb3f,
         type: 3}

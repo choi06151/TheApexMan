@@ -186,7 +186,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5bf6dd30e07c8842bb370cd0527ead4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  successVfx: {fileID: 3630950076977652491, guid: d0ee11761a4137645a9a1b0bd1ea7e53,
+  destroyer: {fileID: 7685191679585889688, guid: 9ff0935e141d83e4ea10cfa65c9cd7ae,
+    type: 3}
+  successVfx: {fileID: 8293869836834216953, guid: 8293690d7899953419fb457436cdb93e,
     type: 3}
   detectLocation: {fileID: 2253644538776085820}
   radius: 0.1

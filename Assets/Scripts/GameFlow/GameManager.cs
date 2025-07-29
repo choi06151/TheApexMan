@@ -80,7 +80,7 @@ public class GameManager : MonoBehaviour
     public List<StageInfo> stages = new List<StageInfo>();
     private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
-    public int maxStage = 8;
+    public int maxStage = 9;
 
     [Header("Spawn Settings")]
     public Boss1Data boss1Data;
@@ -121,7 +121,7 @@ public class GameManager : MonoBehaviour
     {
         playerData=GetComponent<PlayerData>();
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        //SetState(GameState.Playing);
+        //SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
@@ -159,7 +159,7 @@ public class GameManager : MonoBehaviour
     private void HandleWaitingToStart()
     {
         WatchController.Instance.SetCanOnHandStatusAll(false);
-        HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성 불가능 
+        HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 생성 불가능 
         if (_isFirstConneted)
         {
             
