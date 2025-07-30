@@ -18,6 +18,8 @@ public class B2DieState : State<Boss2>
         int random = Random.Range(0,3);
         enemy.Animator.SetFloat("dieIndex", random);
         enemy.Animator.SetTrigger("doDie");
+
+        enemy.GetComponent<CapsuleCollider>().enabled = false;
     }
 
     public override void Execute(Boss2 enemy)

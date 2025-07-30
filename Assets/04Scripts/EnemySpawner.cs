@@ -236,9 +236,6 @@ public class EnemySpawner : MonoBehaviour
             Boss1 boss1 = b1Clone.GetComponent<Boss1>();
             boss1.Initialize(_player);
         }
-        
-
-        
     }
     private void SpawnBoss2AtRandomSpawnPosition(bool isTester = true)
     {
