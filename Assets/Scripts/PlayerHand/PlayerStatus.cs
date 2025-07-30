@@ -48,6 +48,9 @@ public class PlayerStatus : MonoBehaviour
 
     public GameObject brokenGlass;
     
+    [SerializeField]private Outline _rightHandOutline;
+    [SerializeField]private Outline _leftHandOutline;
+    
     private void Awake()
     {
 
@@ -493,6 +496,32 @@ public class PlayerStatus : MonoBehaviour
             weaponUI.UpdateRenderer();
         }
     }
- 
-    
+
+
+    public void SwitchHandOutline(WatchController.WatchType Location, bool isOn)
+    {
+        if (Location == WatchController.WatchType.LeftWatch)
+        {
+            if (isOn)
+            {
+             
+                _leftHandOutline.enabled = true;
+            }
+            else
+            {
+                _leftHandOutline.enabled = false;
+            }
+        }
+        else
+        {
+            if (isOn)
+            {
+                _rightHandOutline.enabled = true;
+            }
+            else
+            {
+                _rightHandOutline.enabled = false;
+            }
+        }
+    }
 }

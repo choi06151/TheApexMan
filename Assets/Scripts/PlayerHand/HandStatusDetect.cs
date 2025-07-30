@@ -57,6 +57,9 @@ public class HandStatusDetectScript : MonoBehaviour
     
     private bool _isMakeAble;
 
+
+
+    public GameObject test;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -78,6 +81,12 @@ public class HandStatusDetectScript : MonoBehaviour
     void Update()
     {
 
+        
+        
+        
+        
+        
+        
         if (!_isMakeAble) //제작 불가상태 
             return;
 
@@ -157,7 +166,7 @@ public class HandStatusDetectScript : MonoBehaviour
             {
                 _rightIndex = false;
             }
-            Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle));
+        
             
             if (0.3 > rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) &&
                 IsMiddleFingerTracked(rightHandSkeleton)) //접어진다면
@@ -199,7 +208,7 @@ public class HandStatusDetectScript : MonoBehaviour
         }
 
 
-
+    
 
 
         float distance = Vector3.Distance(leftHandWrist.position, rightHandWrist.position);
@@ -335,7 +344,12 @@ public class HandStatusDetectScript : MonoBehaviour
                 case HandGesture.Fist:
                 {
 
-                    WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.ShortSword);
+               
+
+                    
+                    //WeaponControl.instance.CreateWeapon(false, PlayerStatus.WeaponType.ShortSword);
+                    test.GetComponent<WeaponCaller>().CallWeapon(WatchController.WatchType.RightWatch);
+                    test.GetComponent<WeaponDamageTag>().InitSetting(20,WatchController.WatchType.RightWatch,PlayerStatus.WeaponType.ShortSword);
                     break;
                 }
                 case HandGesture.Scissors:

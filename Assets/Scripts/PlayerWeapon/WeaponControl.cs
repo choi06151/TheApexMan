@@ -218,6 +218,7 @@ public class WeaponControl : MonoBehaviour
             }
             else
             {
+                
                 _rightSpawnedWeapon.transform.SetParent(rightHand.transform);
                 _rightSpawnedWeapon.GetComponent<KnifeController>().knifeLocation= WatchController.WatchType.RightWatch;
                 PlayerStatus.instance._rightWeapon = PlayerStatus.WeaponType.ShortSword;
