@@ -129,8 +129,8 @@ public class B1Phaze2JumpAttackState : State<Boss1>
             _step = Step.Jump;
             _startPos = enemy.transform.position;
 
-            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
-            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.Target, _jumpAttackFirstRot, _jumpAttackFirstAddPos);
+            ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.Target, _jumpAttackSecondRot, _jumpAttackSecondAddPos);
         }
     }
 
