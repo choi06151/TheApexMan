@@ -5,7 +5,16 @@ using UnityEngine;
 public class DynamicButtonController : MonoBehaviour
 {
     public static DynamicButtonController Instance { get; private set; }
-
+    public enum PadType
+    {
+        Nothing,
+        DataSelect,
+        SelectConfirm,
+        DefaultUI,
+        LevelSelect,
+        Armory,
+    }
+    
     [SerializeField]
     private List<ConsoleButton> _allButtons = new List<ConsoleButton>();
 
@@ -15,7 +24,7 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.Nothing, new List<int>() },
         { PadType.DataSelect, new List<int> { 0, 29, 31, 33, 38, 40, 42,47,49,51 ,75,77} },
         { PadType.SelectConfirm, new List<int> { 46, 47,51,52,55,56,60,61 } },
-        { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 } },
+        { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 ,35,44,53} },
         { PadType.LevelSelect, new List<int> { 0, 29, 31, 33, 38, 40, 42,47,49,51,66,67,68 } },
         { PadType.Armory, new List<int> { 57,58,59,66,67,68 } }
     };
@@ -26,7 +35,7 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.Nothing, new List<int>() },
         { PadType.DataSelect, new List<int> { 0,75,77} }, 
         { PadType.SelectConfirm, new List<int> { 46, 47,51,52,55,56,60,61 } },
-        { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 } },
+        { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69,35,44,53 } },
         { PadType.LevelSelect, new List<int> { 0,66,67,68 } },
         { PadType.Armory, new List<int> { 57,58,59,66,67,68 } }
     };
@@ -62,7 +71,8 @@ public class DynamicButtonController : MonoBehaviour
                 new List<int> { 11, 12, 13,14,15 },
                 new List<int> { 29,30,31,32,33 },
                 new List<int> { 47,48,49,50,51 },
-                new List<int> { 65,66,67,68,69 }
+                new List<int> { 65,66,67,68,69 },
+                new List<int> { 35,44,53  }
             }
         },
         {
@@ -87,15 +97,7 @@ public class DynamicButtonController : MonoBehaviour
     };
 
     
-    public enum PadType
-    {
-        Nothing,
-        DataSelect,
-        SelectConfirm,
-        DefaultUI,
-        LevelSelect,
-        Armory,
-    }
+    
     private PadType _currentPadType = PadType.Nothing;
     
     private void Awake()
@@ -152,7 +154,7 @@ public class DynamicButtonController : MonoBehaviour
     }
 
     
-    public void PressedButton(int buttonIdx)
+    public void PressedButton(int buttonIdx)//실제 버튼에 따른 상호작용
     {
         
         switch (_currentPadType)
@@ -188,7 +190,7 @@ public class DynamicButtonController : MonoBehaviour
                 else if (buttonIdx == 77)//삭제
                 {
                    OffAllButtons();
-                    DisplayControl.Instance.DeleteData();
+                   ControlCenter.Instance.DeleteData();
                 }
                 break;
             }
@@ -196,12 +198,19 @@ public class DynamicButtonController : MonoBehaviour
             {
                 
                 if (buttonIdx == 57 || buttonIdx == 58 || buttonIdx == 59 || buttonIdx == 66 || buttonIdx == 67 ||
-                    buttonIdx == 68) //수락
+                    buttonIdx == 68) 
                 {
+                    if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.Armory)//아머리 상태에서라면
+                    {
+                        //ArmoryScript.instance.CloseArmory();
                     
-					ArmoryScript.instance.CloseArmory();
-                    
-                    ControlCenter.Instance.DefualtUIOn();
+                        ControlCenter.Instance.DefualtUIOn();
+                    }
+                    else if(DisplayControl.Instance.CurrentPanelType==DisplayControl.PanelType.Tutorial)
+                    {
+                        ControlCenter.Instance.DefualtUIOn();
+                    }
+					
                 }
 
                 break;
@@ -222,7 +231,11 @@ public class DynamicButtonController : MonoBehaviour
                 }
                 else if (buttonIdx == 65 || buttonIdx == 66 || buttonIdx == 67|| buttonIdx == 68 || buttonIdx == 69)//로그아웃 
                 {
-                    ControlCenter.Instance.SelectLogout();
+                    //ControlCenter.Instance.SelectLogout();
+                }
+                else if (buttonIdx == 35 || buttonIdx == 44 || buttonIdx == 53) //튜토리얼 
+                {
+                    ControlCenter.Instance.TutorialSelect();
                 }
                 
                 break;
@@ -261,12 +274,30 @@ public class DynamicButtonController : MonoBehaviour
                
                 if (buttonIdx == 46 || buttonIdx == 47 || buttonIdx == 55|| buttonIdx == 56)//수락
                 {
-                    OffAllButtons();
-                    ControlCenter.Instance.MappingStart();
+                    if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataSelectConfirm) //데이터 선택 수락 
+                    {
+                        OffAllButtons();
+                        ControlCenter.Instance.MappingStart();
+                    }
+                    else if(DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataDeleteConfirm) //데이터 삭제 수락 
+                    {
+                        //데이터 삭제해야함
+                    }
+                   
                 } else if (buttonIdx == 50 || buttonIdx == 51|| buttonIdx == 60|| buttonIdx == 61)//거절
                 {
-                    OffAllButtons();
-                    ControlCenter.Instance.SelectDataStart();
+                    if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataSelectConfirm)//데이터 선택 거절
+                    {
+                        OffAllButtons();
+                        ControlCenter.Instance.SelectDataStart();
+                    }
+                    else if(DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataDeleteConfirm) // 데이터 삭제 거절
+                    {
+                        OffAllButtons();
+                        
+                        ControlCenter.Instance.SelectDataStart();
+                    }
+                    
                 }
                 
                 break;
@@ -299,6 +330,15 @@ public class DynamicButtonController : MonoBehaviour
     public ConsoleButton GetButtonByIdx(int buttonIdx)
     {
         return _allButtons.Find(b => b.buttonIdx == buttonIdx);
+    }
+
+
+    public void AllButtonsOnCoolTime()
+    {
+        foreach (var button in _allButtons)
+        {
+            button.MakeCoolTime();
+        }
     }
 
 }

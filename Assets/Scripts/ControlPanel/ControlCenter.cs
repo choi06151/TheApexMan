@@ -41,7 +41,7 @@ public class ControlCenter : MonoBehaviour
 
     
     
-    public void  FixData() // 각 버튼에 따라 아웃라인 만들어야함 
+    public void FixData() // 각 버튼에 따라 아웃라인 만들어야함 
     {
         if (_selectedIdx == -1) //만약 아무 선택을 안한 상태라면
         {
@@ -54,7 +54,19 @@ public class ControlCenter : MonoBehaviour
         DataConfirm();
         
     }
-    
+    public void DeleteData() // 각 버튼에 따라 아웃라인 만들어야함 
+    {
+        if (_selectedIdx == -1) //만약 아무 선택을 안한 상태라면
+        {
+            DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DataSelect);
+            DialogueText.Instance.PrintDebug("there is no selected data");
+            return;
+        }
+
+        _selectedIdx = -1;
+        DeleteDataConfirm();
+        
+    }
     
     public void SelectData(int idx) // 각 버튼에 따라 아웃라인 만들어야함 
     {
@@ -75,7 +87,12 @@ public class ControlCenter : MonoBehaviour
     
     
     
-    
+    public void DeleteDataConfirm() //데이터 선택 확인 
+    {
+        
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.DataDeleteConfirm);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.SelectConfirm);
+    }
     
     
     public void DataConfirm() //데이터 선택 확인 
@@ -108,8 +125,8 @@ public class ControlCenter : MonoBehaviour
 
     public void OpenArmory() //무기고 열람
     {
-		ArmoryScript.instance.MakeArmory();
-        GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
+		//ArmoryScript.instance.MakeArmory();
+        //GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Armory);
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
     }
@@ -120,6 +137,12 @@ public class ControlCenter : MonoBehaviour
         //DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Option);
     }
 
+    public void TutorialSelect()
+    {
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Tutorial);
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Armory);
+    }
+    
     public void SelectLogout() // 로그아웃선택
     {
         SpaceMappingController.Instance.RemoveMRRoom();

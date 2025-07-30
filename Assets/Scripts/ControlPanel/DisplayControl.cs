@@ -21,13 +21,17 @@ public class DisplayControl : MonoBehaviour
     {
         Nothing,
         DataSelect,
+        DataDeleteConfirm,
         DataSelectConfirm,
         MappingLoading,
         DefaultUI,
+        Tutorial,
         SelectLevel,
         Armory
     }
     private PanelType _currentPanelType;
+    
+    public PanelType CurrentPanelType => _currentPanelType;
     // Start is called before the first frame update
     void Start()
     {
@@ -61,17 +65,21 @@ public class DisplayControl : MonoBehaviour
 
     private IEnumerator ChangeDisplayRoutine(PanelType panelType)
     {
-        if(panelType!=PanelType.DataSelect)
-            SwitchAnimator(false);
-
-        // 1.5초 기다리기
-        yield return new WaitForSeconds(0.5f);
-
-
-        if (panelType != PanelType.DataSelect)
+        if (panelType != PanelType.Nothing && panelType != PanelType.DataSelectConfirm &&
+            panelType != PanelType.DataDeleteConfirm&&panelType != PanelType.DataSelect)
         {
-            SwitchAnimator(true);
+            SwitchAnimator(false); //닫히고 
+            yield return new WaitForSeconds(0.5f);
+        }
+       
+        
+
+
+        if (panelType != PanelType.Nothing&&panelType != PanelType.DataSelectConfirm && panelType != PanelType.DataDeleteConfirm&&panelType != PanelType.DataSelect)
+        {
+            SwitchAnimator(true); //열리기
             OffAllPanels();
+            
         }
 
         switch (panelType)
@@ -80,22 +88,29 @@ public class DisplayControl : MonoBehaviour
                 break;
             case PanelType.DataSelect:
                 displayPanel[0].SetActive(true);
+                displayPanel[1].SetActive(false);
+                displayPanel[2].SetActive(false);
                 break;
             case PanelType.DataSelectConfirm:
-                displayPanel[0].SetActive(true);
                 displayPanel[1].SetActive(true);
                 break;
-            case PanelType.MappingLoading:
+            case PanelType.DataDeleteConfirm:
                 displayPanel[2].SetActive(true);
                 break;
-            case PanelType.DefaultUI:
+            case PanelType.MappingLoading:
                 displayPanel[3].SetActive(true);
                 break;
-            case PanelType.SelectLevel:
+            case PanelType.DefaultUI:
                 displayPanel[4].SetActive(true);
                 break;
-            case PanelType.Armory:
+            case PanelType.Tutorial:
                 displayPanel[5].SetActive(true);
+                break;
+            case PanelType.SelectLevel:
+                displayPanel[6].SetActive(true);
+                break;
+            case PanelType.Armory:
+                displayPanel[7].SetActive(true);
                 break;
         }
     }
@@ -103,21 +118,9 @@ public class DisplayControl : MonoBehaviour
    
    
 
-    public void DeleteData()
-    {
-        
-    }
-
    
 
-    public void OpenDefaultUI()
-    {
-        ChangeDisplay(PanelType.DefaultUI);
-        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
-    }
-
-
-    private void SwitchAnimator(bool isOn)
+    private void SwitchAnimator(bool isOn)//true는 열리고 false는 닫힘
     {
         if (isOn)
         {
@@ -140,6 +143,7 @@ public class DisplayControl : MonoBehaviour
 
     private void OffAllPanels()
     {
+        
         foreach (GameObject panel in displayPanel)
         {
             panel.SetActive(false);

@@ -169,11 +169,11 @@ public class AssistAIController : MonoBehaviour
         }
 
         transform.localScale = endScale;
-        if (shrink)
+        if (shrink) //true 즉 사이즈가 다 줄어들었다면 
         {
             ControlConsole.Instance.MakeControlConsole();
         }
-        else
+        else // false 사이즈가 5,5,5로 늘어났다면
         {
             
             _isMovingToFront=!_isMovingToFront;
