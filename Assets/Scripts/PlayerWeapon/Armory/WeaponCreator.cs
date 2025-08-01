@@ -68,7 +68,7 @@ public class WeaponCreator : MonoBehaviour
 
     public void InitSetting()
     {
-        if (GameManager.instance.playerData.CheckIsCollected(myData))//현재 플레이어가 소유한 무기라면
+        if (GameManager.instance.currentplayerData.CheckIsCollected(myData.name))//현재 플레이어가 소유한 무기라면
         {
             ableVFX.SetActive(true);
             disableVFX.SetActive(false);
@@ -89,7 +89,104 @@ public class WeaponCreator : MonoBehaviour
     {
         
         PlayerStatus.instance.EquipNewWeapon(isLeft,myData.type,myData); //해당 무기를 현재 장착 슬롯에 갈아 끼우고
-        WeaponControl.instance.CreateWeapon(isLeft, myData.type);
+
+        
+        //현재 플레이어 데이터에 업데이트 
+        if (isLeft)//왼손이라면
+        {
+            switch (myData.type)
+            {
+                case PlayerStatus.WeaponType.LongSword:
+                {
+                    if (myData.name == "Long1")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 0;
+                    }
+                    else if (myData.name == "Long2")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 1;
+                    }
+                    else if (myData.name == "Long3")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 2;
+                    }
+                    else if (myData.name == "Long4")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 3;
+                    }
+                    break;
+                }
+                case PlayerStatus.WeaponType.ShortSword:
+                {
+                    if (myData.name == "Short1")
+                    {
+                        GameManager.instance.currentplayerData.SeletedShortL = 0;
+                    }
+                    else if (myData.name == "Short2")
+                    {
+                        GameManager.instance.currentplayerData.SeletedShortL = 1;
+                    }
+                    else if (myData.name == "Short3")
+                    {
+                        GameManager.instance.currentplayerData.SeletedShortL = 2;
+                    }
+                    break;
+                }
+                case PlayerStatus.WeaponType.ThrowObject:
+                    GameManager.instance.currentplayerData.SeletedThrowL = 0;
+                    break;
+            }
+        }
+        else//오른손이라면
+        {
+            switch (myData.type)
+            {
+                case PlayerStatus.WeaponType.LongSword:
+                {
+                    if (myData.name == "Long1")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 0;
+                    }
+                    else if (myData.name == "Long2")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 1;
+                    }
+                    else if (myData.name == "Long3")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 2;
+                    }
+                    else if (myData.name == "Long4")
+                    {
+                        GameManager.instance.currentplayerData.SeletedLong = 3;
+                    }
+                    break;
+                }
+                case PlayerStatus.WeaponType.ShortSword:
+                {
+                    if (myData.name == "Short1")
+                    {
+                        GameManager.instance.currentplayerData.SeletedShortR = 0;
+                    }
+                    else if (myData.name == "Short2")
+                    {
+                        GameManager.instance.currentplayerData.SeletedShortR = 1;
+                    }
+                    else if (myData.name == "Short3")
+                    {
+                        GameManager.instance.currentplayerData.SeletedShortR = 2;
+                    }
+                    break;
+                }
+                case PlayerStatus.WeaponType.ThrowObject:
+                    GameManager.instance.currentplayerData.SeletedThrowR = 0;
+                    break;
+            }
+        }
+        
+            
+            
+            
+        WeaponControl.instance.CreateWeapon(isLeft, myData.type); //현재 손에 칼을 만든다
       
     }
     

@@ -109,6 +109,11 @@ PrefabInstance:
       propertyPath: m_text
       value: "\uACF5\uACA9\uB825:50"
       objectReference: {fileID: 0}
+    - target: {fileID: 4451884105163614271, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_text
+      value: "\uD68D\uB4DD \uBC29\uBC95 : \uC5B4\uB824\uC6C0\n"
+      objectReference: {fileID: 0}
     - target: {fileID: 9163157256545917172, guid: 426ed7d23192c924eaa5ec8f07a82312,
         type: 3}
       propertyPath: m_text

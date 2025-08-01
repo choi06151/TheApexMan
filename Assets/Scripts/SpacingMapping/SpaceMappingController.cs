@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using Meta.XR.MRUtilityKit;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class SpaceMappingController : MonoBehaviour
 {
@@ -23,13 +24,16 @@ public class SpaceMappingController : MonoBehaviour
     [Header("Generation Settings")]
     public bool generateOnStart = true;
 
+    public Image GenerateBar;
+    
+    
+    
     private Vector2 roomGridSize;
     private Vector3 roomGridCenter;
     
     private List<GameObject> allCubes = new List<GameObject>(); // 생성된 모든 큐브 저장
     public GameObject loadingContext;
     public GameObject loadingCompleteContext;
-    public Animator loadingAnimator;
     public Animator loadingCircleAnimator;
     private void Awake()
     {
@@ -248,11 +252,15 @@ public class SpaceMappingController : MonoBehaviour
         List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
       
         float elapsed = 0f;
-        float totalDuration = 10f;
+        float totalDuration = 5f;
 
         int index = 0;
         bool endDialogueShown = false;  // 추가: 한번만 실행되도록
         bool isStartContextShown = false;
+        
+        if (GenerateBar!= null)
+            GenerateBar.fillAmount = 0f;
+        
         while (index < shuffledCubes.Count && elapsed < totalDuration)
         {
             GameObject cube = shuffledCubes[index];
@@ -270,7 +278,11 @@ public class SpaceMappingController : MonoBehaviour
             yield return new WaitForSeconds(delay);
             elapsed += delay;
             index++;
-
+            if (GenerateBar != null)
+            {
+                float progress = Mathf.Clamp01(elapsed / totalDuration);
+                GenerateBar.fillAmount = progress;
+            }
             
             if (elapsed >= 1f && !isStartContextShown)
             {
@@ -280,18 +292,20 @@ public class SpaceMappingController : MonoBehaviour
             }
             
             // 8초 넘으면 아직 실행 안했으면 실행
-            if (elapsed >= 8f && !endDialogueShown)
+            if (elapsed >= 9f && !endDialogueShown)
             {
                 endDialogueShown = true;
 
                 DialogueText.Instance.ShowDialogue(4);
                 loadingContext.SetActive(false);
                 loadingCompleteContext.SetActive(true);
-                loadingAnimator.speed = 0;
                 loadingCircleAnimator.speed = 0f;
             }
+            
+           
         }
-
+        if (GenerateBar != null)
+            GenerateBar.fillAmount = 1f;
         // 10초가 지나도 아직 비활성화된 큐브가 있다면 모두 활성화
         for (int i = index; i < shuffledCubes.Count; i++)
         {

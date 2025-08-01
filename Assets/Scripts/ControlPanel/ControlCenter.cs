@@ -50,7 +50,7 @@ public class ControlCenter : MonoBehaviour
             return;
         }
 
-        _selectedIdx = -1;
+       
         DataConfirm();
         
     }
@@ -102,6 +102,15 @@ public class ControlCenter : MonoBehaviour
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.SelectConfirm);
     }
 
+    public void DataLoad()
+    {
+        
+        GameManager.instance.SetCurrentPlayData(SaveManager.Instance.GetPlayerData(_selectedIdx)); // 우선 플레이어 데이터를 가져오고 
+        
+        
+        _selectedIdx = -1;
+    }
+    
     public void MappingStart() //매핑시작
     {
         DialogueText.Instance.ShowDialogue(3);
@@ -112,9 +121,7 @@ public class ControlCenter : MonoBehaviour
 
     public void DefualtUIOn() //기본 UIOn
     {
-        GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.DefaultUI);
-        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
     }
 
     public void SelectLevel() //난이도 선택 
@@ -125,22 +132,29 @@ public class ControlCenter : MonoBehaviour
 
     public void OpenArmory() //무기고 열람
     {
-		//ArmoryScript.instance.MakeArmory();
-        //GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
+		ArmoryScript.instance.MakeArmory();
+        GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Armory);
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
     }
 
     public void OpenOption() // 옵션 선택
     {
-        //DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Option);
-        //DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Option);
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Option);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Option);
     }
 
     public void TutorialSelect()
     {
+        GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Tutorial);
-        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Armory);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
+    }
+
+    public void LogoutConfirm()
+    {
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.LogoutConfirm);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.SelectConfirm);
     }
     
     public void SelectLogout() // 로그아웃선택

@@ -4423,7 +4423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e77f44923b05424888c2dba4175bdd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _data: {fileID: 11400000, guid: 53292babbabcb31449c91b32856b6aed, type: 2}
+  _data: {fileID: 11400000, guid: 00d4c3ebcf3c46848985fb040e3ec111, type: 2}
   _handlerTransform: {fileID: 4860548651089506142}
   _rifleShootPos: {fileID: 4313508042595980284}
 --- !u!114 &995295436962371541

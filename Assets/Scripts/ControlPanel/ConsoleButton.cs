@@ -142,7 +142,7 @@ public class ConsoleButton : MonoBehaviour
     {
         GetComponent<Collider>().enabled = false;
         
-        DOVirtual.DelayedCall(1f, () =>
+        DOVirtual.DelayedCall(0.5f, () =>
         {
             GetComponent<Collider>().enabled = true;
         });

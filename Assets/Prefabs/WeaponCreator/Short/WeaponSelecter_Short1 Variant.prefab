@@ -252,10 +252,30 @@ PrefabInstance:
       propertyPath: m_text
       value: "\uACF5\uACA9\uB825:30"
       objectReference: {fileID: 0}
+    - target: {fileID: 4098371080586401369, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4098371080586401369, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.105
+      objectReference: {fileID: 0}
+    - target: {fileID: 4451884105163614271, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_text
+      value: "\uD68D\uB4DD \uBC29\uBC95 \n"
+      objectReference: {fileID: 0}
     - target: {fileID: 5067890953784173177, guid: 426ed7d23192c924eaa5ec8f07a82312,
         type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0.164
+      objectReference: {fileID: 0}
+    - target: {fileID: 8190243697166462566, guid: 426ed7d23192c924eaa5ec8f07a82312,
+        type: 3}
+      propertyPath: m_text
+      value: "\uCD5C\uCD08 \uC790\uB3D9 \uC2A5\uB4ED "
       objectReference: {fileID: 0}
     - target: {fileID: 9163157256545917172, guid: 426ed7d23192c924eaa5ec8f07a82312,
         type: 3}

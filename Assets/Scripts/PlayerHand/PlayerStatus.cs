@@ -68,7 +68,7 @@ public class PlayerStatus : MonoBehaviour
         damageController = GetComponent<DamageController>();
       
         
-       ArmoryScript.instance.StartWeapon();
+       //ArmoryScript.instance.StartWeapon();
     }
 
     public WeaponData GetWeaponData(bool isLeftHand, WeaponType type)

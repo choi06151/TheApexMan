@@ -13,6 +13,7 @@ public class DynamicButtonController : MonoBehaviour
         DefaultUI,
         LevelSelect,
         Armory,
+        Option,
     }
     
     [SerializeField]
@@ -26,7 +27,8 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.SelectConfirm, new List<int> { 46, 47,51,52,55,56,60,61 } },
         { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 ,35,44,53} },
         { PadType.LevelSelect, new List<int> { 0, 29, 31, 33, 38, 40, 42,47,49,51,66,67,68 } },
-        { PadType.Armory, new List<int> { 57,58,59,66,67,68 } }
+        { PadType.Armory, new List<int> { 57,58,59,66,67,68 } },
+        { PadType.Option, new List<int> { 57,58,59,66,67,68 } }
     };
     
     //각 챕터로 넘어가는 역할을 하는 버튼들 
@@ -37,7 +39,8 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.SelectConfirm, new List<int> { 46, 47,51,52,55,56,60,61 } },
         { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69,35,44,53 } },
         { PadType.LevelSelect, new List<int> { 0,66,67,68 } },
-        { PadType.Armory, new List<int> { 57,58,59,66,67,68 } }
+        { PadType.Armory, new List<int> { 57,58,59,66,67,68 } },
+        { PadType.Option, new List<int> { 57,58,59,66,67,68 } }
     };
     
     // 각 PadType마다 묶어서 눌려야 하는 버튼 그룹들
@@ -68,11 +71,11 @@ public class DynamicButtonController : MonoBehaviour
             new List<List<int>>
             {
                     
-                new List<int> { 11, 12, 13,14,15 },
-                new List<int> { 29,30,31,32,33 },
-                new List<int> { 47,48,49,50,51 },
-                new List<int> { 65,66,67,68,69 },
-                new List<int> { 35,44,53  }
+                new List<int> { 11, 12, 13,14,15 }, //실행
+                new List<int> { 29,30,31,32,33 }, //무기고 
+                new List<int> { 47,48,49,50,51 }, // 옵션
+                new List<int> { 65,66,67,68,69 }, //접속종료
+                new List<int> { 35,44,53 }//튜토리얼 버튼
             }
         },
         {
@@ -87,6 +90,14 @@ public class DynamicButtonController : MonoBehaviour
         },
         {
             PadType.Armory,
+            new List<List<int>>
+            {
+                
+                new List<int> { 57,58,59,66,67,68}
+            }
+        },
+        {
+            PadType.Option,
             new List<List<int>>
             {
                 
@@ -203,14 +214,14 @@ public class DynamicButtonController : MonoBehaviour
                     if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.Armory)//아머리 상태에서라면
                     {
                         //ArmoryScript.instance.CloseArmory();
-                    
-                        ControlCenter.Instance.DefualtUIOn();
+                        
                     }
                     else if(DisplayControl.Instance.CurrentPanelType==DisplayControl.PanelType.Tutorial)
                     {
-                        ControlCenter.Instance.DefualtUIOn();
+                        //closetutorial
                     }
-					
+                    GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
+                    ControlCenter.Instance.DefualtUIOn();
                 }
 
                 break;
@@ -231,10 +242,12 @@ public class DynamicButtonController : MonoBehaviour
                 }
                 else if (buttonIdx == 65 || buttonIdx == 66 || buttonIdx == 67|| buttonIdx == 68 || buttonIdx == 69)//로그아웃 
                 {
-                    //ControlCenter.Instance.SelectLogout();
+                    ControlCenter.Instance.LogoutConfirm();
+                    
                 }
                 else if (buttonIdx == 35 || buttonIdx == 44 || buttonIdx == 53) //튜토리얼 
                 {
+                    
                     ControlCenter.Instance.TutorialSelect();
                 }
                 
@@ -277,11 +290,16 @@ public class DynamicButtonController : MonoBehaviour
                     if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataSelectConfirm) //데이터 선택 수락 
                     {
                         OffAllButtons();
+                        ControlCenter.Instance.DataLoad();
                         ControlCenter.Instance.MappingStart();
                     }
                     else if(DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataDeleteConfirm) //데이터 삭제 수락 
                     {
                         //데이터 삭제해야함
+                    }
+                    else if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.LogoutConfirm)//로그아웃 수락
+                    {
+                        ControlCenter.Instance.SelectLogout();
                     }
                    
                 } else if (buttonIdx == 50 || buttonIdx == 51|| buttonIdx == 60|| buttonIdx == 61)//거절
@@ -297,12 +315,28 @@ public class DynamicButtonController : MonoBehaviour
                         
                         ControlCenter.Instance.SelectDataStart();
                     }
+                    else if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.LogoutConfirm)//로그아웃 거절
+                    {
+                        OffAllButtons();
+                        ControlCenter.Instance.DefualtUIOn();
+                    }
                     
                 }
                 
                 break;
             }
-            
+            case PadType.Option:
+            {
+
+                if (buttonIdx == 57 || buttonIdx == 58 || buttonIdx == 59 || buttonIdx == 66 || buttonIdx == 67 ||
+                    buttonIdx == 68)
+                {
+                    ControlCenter.Instance.DefualtUIOn();
+                }
+                
+
+                break;
+            }
         }
     }
 

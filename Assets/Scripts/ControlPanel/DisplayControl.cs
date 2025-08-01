@@ -15,6 +15,7 @@ public class DisplayControl : MonoBehaviour
     private List<Animator> animators=new List<Animator>();
     public AnimatorController boxControllerInverse;
     public AnimatorController boxController;
+    public DataSelectInteracter dataSelectInteracter;
     
     private int _selectedIdx=-1;
     public enum PanelType
@@ -27,7 +28,9 @@ public class DisplayControl : MonoBehaviour
         DefaultUI,
         Tutorial,
         SelectLevel,
-        Armory
+        Armory,
+        Option,
+        LogoutConfirm
     }
     private PanelType _currentPanelType;
     
@@ -71,8 +74,11 @@ public class DisplayControl : MonoBehaviour
             SwitchAnimator(false); //닫히고 
             yield return new WaitForSeconds(0.5f);
         }
-       
-        
+
+        if (panelType == PanelType.DefaultUI)
+        {
+            DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
+        }
 
 
         if (panelType != PanelType.Nothing&&panelType != PanelType.DataSelectConfirm && panelType != PanelType.DataDeleteConfirm&&panelType != PanelType.DataSelect)
@@ -87,6 +93,7 @@ public class DisplayControl : MonoBehaviour
             case PanelType.Nothing:
                 break;
             case PanelType.DataSelect:
+                dataSelectInteracter.UpdateUI();
                 displayPanel[0].SetActive(true);
                 displayPanel[1].SetActive(false);
                 displayPanel[2].SetActive(false);
@@ -111,6 +118,13 @@ public class DisplayControl : MonoBehaviour
                 break;
             case PanelType.Armory:
                 displayPanel[7].SetActive(true);
+                break;
+            case PanelType.Option:
+                displayPanel[8].SetActive(true);
+                break;
+            case PanelType.LogoutConfirm:
+                displayPanel[4].SetActive(true);
+                displayPanel[9].SetActive(true);
                 break;
         }
     }
