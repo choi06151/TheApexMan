@@ -23,6 +23,7 @@ public class Enemy3 : BaseObject
     private E3ShootHandler _shootHandler;
     private E3DamageHandler _damageHandler;
     private E3JudgeAttackHandler _judgeAttackHandler;
+    private E3SoundHandler _soundHandler;
 
     public Transform HandlerTransform => _handlerTransform;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
@@ -31,6 +32,7 @@ public class Enemy3 : BaseObject
     public E3ExplosionHandler ExplosionHandler => _explosionHandler;
     public E3DamageHandler DamageHandler => _damageHandler;
     public E3JudgeAttackHandler JudgeAttackHandler => _judgeAttackHandler;
+    public E3SoundHandler SoundHandler => _soundHandler;
 
     protected override void Awake()
     {
@@ -40,6 +42,7 @@ public class Enemy3 : BaseObject
         _explosionHandler = _handlerTransform.GetComponent<E3ExplosionHandler>();
         _damageHandler = _handlerTransform.GetComponent<E3DamageHandler>();
         _judgeAttackHandler = _handlerTransform.GetComponent<E3JudgeAttackHandler>();
+        _soundHandler = _handlerTransform.gameObject.GetComponent<E3SoundHandler>();
 
         _explosionHandler.Initialize(_data.ExplosionPrefab);
         _damageHandler.Initialize(this, _data.MaxHealth);

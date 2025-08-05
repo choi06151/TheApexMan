@@ -72,6 +72,7 @@ public class E3DieState : State<Enemy3>
                 if (_timer >= _vibrateDuration)
                 {
                     _step = Step.Fall;
+                    enemy.SoundHandler.PlayDeathSound();
                     _timer = 0f;
                 }
                 break;
@@ -81,8 +82,7 @@ public class E3DieState : State<Enemy3>
                 break;
 
             case Step.Done:
-                enemy.ExplosionHandler.ExecuteExplosion();
-                enemy.gameObject.SetActive(false);
+                enemy.ExplosionHandler.ExecuteExplosion();               
                 break;
         }
     }

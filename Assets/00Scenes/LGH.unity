@@ -533,6 +533,7 @@ MonoBehaviour:
   - {fileID: 1844356479}
   - {fileID: 1019750159}
   - {fileID: 752443131}
+  _tutorialSpawnPositon: {fileID: 0}
   _difficultyController: {fileID: 555027124}
 --- !u!1 &752443130
 GameObject:
@@ -862,6 +863,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   paringPrefab: {fileID: 6811060780871579468, guid: 68876c0092315274e90e5acaaa5340dc,
     type: 3}
+  bulletParingPrefab: {fileID: 0}
   circleParingPrefab: {fileID: 7239689419182825223, guid: 1936ed9a29033d749ba44668120c8e8a,
     type: 3}
 --- !u!1 &1844356478

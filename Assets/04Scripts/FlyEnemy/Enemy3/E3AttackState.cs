@@ -93,6 +93,7 @@ public class E3AttackState : State<Enemy3>
     private void HandleShoot(Enemy3 enemy)
     {
         enemy.ShootHandler.SpawnBullet(0.1f, _midPoint, _distance, _direction);
+        enemy.SoundHandler.PlayAttackSound();
 
         enemy.StartCoroutine(KnockbackThenDelay(enemy, -_direction, _knockbackDistance, _knockbackDuration, _afterDelay, () =>
         {
