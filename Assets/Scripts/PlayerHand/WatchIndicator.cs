@@ -11,6 +11,8 @@ public class WatchIndicator : MonoBehaviour
     public LeftWatch leftWatch;
     public RightWatch rightWatch;
     private List<ChipCreator.ChipType> _collectedChips = new List<ChipCreator.ChipType>();
+
+    public AudioClip getTraitChipSfx;
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +33,8 @@ public class WatchIndicator : MonoBehaviour
 
     public void GetChip(ChipCreator.ChipType InputChip) // 해당 특성 획득
     {
+        SoundManager.Instance.PlaySound(getTraitChipSfx);//특성칩 획득 소리
+        
         _collectedChips.Add((InputChip));
         if (InputChip == ChipCreator.ChipType.LongSwordEnhancer)
         {

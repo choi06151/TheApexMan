@@ -20,7 +20,7 @@ public class RightWatch : MonoBehaviour
 
     void Update()
     {
-        bool currentState = IsObjectFacingCamera() && isCanOn;
+        bool currentState = IsObjectFacingCamera() && isCanOn&&IsHandNotFast();
 
         if (currentState != prevState)
         {
@@ -46,6 +46,10 @@ public class RightWatch : MonoBehaviour
         return dot > dotThreshold;
     }
 
+    private bool IsHandNotFast()
+    {
+        return HandStatusDetectScript.instance.rightVelocity <0.2f;
+    }
     private void OnBecameTrue()
     {
        

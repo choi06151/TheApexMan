@@ -33,8 +33,9 @@ public class PlayerParingDetecter : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("PlayerWeapon")&&iJudgeAttackable.IsAttacking)
+        if (other.CompareTag("PlayerWeapon") && iJudgeAttackable.IsAttacking)
         {
+            SoundManager.Instance.PlaySound(GameManager.instance.paringSuccessSfx);
             // 트리거 충돌 위치 유사값 계산
             Vector3 hitPoint = other.ClosestPoint(transform.position);
 
@@ -45,11 +46,22 @@ public class PlayerParingDetecter : MonoBehaviour
             // 일정 시간 후 제거
             Destroy(vfx, 2.0f);
 
+            
+            if (GameManager.instance.CurrentState == GameManager.GameState.WeaponSelect)//튜토리얼중이라면 
+            {
+                GameManager.instance.isParingSuccess = true;
+                Idamageable.GetDamaged(999999);
+                return;
+            }
+            
             // 패링 성공 처리
             Idamageable.GetDamaged(10);
             PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
                 WatchController.WatchType.LeftWatch, gameObject);
-            // Istunable.ParingSuccessed();
+
+            
+
+        // Istunable.ParingSuccessed();
             // DOVirtual.DelayedCall(0.3f, () =>
             // {
             //     Idamageable.GetDamaged(10);

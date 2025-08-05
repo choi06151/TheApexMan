@@ -54,7 +54,25 @@ public class GameManager : MonoBehaviour
 
     public static GameManager instance { get; private set; }
     public GameState CurrentState { get; private set; }
-    
+    [Header("SFXForOnes")] 
+    public AudioClip armoryWeaponDisappearSfx;
+    public AudioClip armoryWeaponSetSfx;
+    public AudioClip throwStartSfx; //표창 던지기 시작소리 
+    public AudioClip throwHitSfx; //표창 피격소리 
+    public AudioClip knifeSlashSfx; //칼 피격소리 
+    public AudioClip paringSuccessSfx;
+    [Header("SFX")]
+    public AudioClip pauseSfx;
+    public AudioClip pauseCancelSfx;
+    public AudioClip stageClearSfx;
+    public AudioClip bossRoundBackGroundSfx;
+    public AudioClip inGameBackGroundSfx;
+    public AudioClip tutorialBackGroundSfx;
+    public AudioClip armoryBackGroundSfx;
+    public AudioClip robbyBackGroundSfx;
+    public AudioClip vrRoomBackGroundSfx;
+        
+        
     [Header("GameEnd UISettings")]
     [SerializeField]
     private List<GameObject> endObjects = new List<GameObject>(); // 0 - 성공 1 -실패 
@@ -76,11 +94,12 @@ public class GameManager : MonoBehaviour
     public GameObject pauseUiObject;
     public RuntimeAnimatorController  reverseController;
     public RuntimeAnimatorController  boxController;
+    public RewardUI rewardUI;
     [Header("Stage Settings")]
     public List<StageInfo> stages = new List<StageInfo>();
     private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
-    public int maxStage = 8;
+    private int maxStage = 9;
 
     [Header("Spawn Settings")]
     public Boss1Data boss1Data;
@@ -91,8 +110,12 @@ public class GameManager : MonoBehaviour
     public Enemy4Data enemy4Data;
     public Enemy6Data enemy6Data;
 
-
- 
+    [Header("Tutorial")]
+    public bool isParingSuccess=false;
+    public bool isTraitUiQuestOn=false;
+    public bool isTraitUiOn=false;
+    
+    
     
     private float stageTimer = 0f;
     private bool _isPaused = false;
@@ -100,10 +123,11 @@ public class GameManager : MonoBehaviour
     private bool bossDefeated = false;
     private bool _isFirstConneted;
     private List<SceneMeshCutterApplier.SceneCubeReplica>destroyedCubes = new List<SceneMeshCutterApplier.SceneCubeReplica>(); 
-    public PlayerData playerData;
+    public PlayerData currentplayerData;
     public ChipCreator chipCreator;
     
-    
+    private bool _isDataSelected = false;
+    private float _dataPlaytime = 0;
    
     private void Awake()
     {
@@ -117,11 +141,17 @@ public class GameManager : MonoBehaviour
         
     }
 
+    private void Update()
+    {
+        if(_isDataSelected)
+            _dataPlaytime+=Time.deltaTime;
+    }
+
     private void Start()
     {
-        playerData=GetComponent<PlayerData>();
-        HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        //SetState(GameState.Playing);
+       
+        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
+        SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
@@ -159,7 +189,8 @@ public class GameManager : MonoBehaviour
     private void HandleWaitingToStart()
     {
         WatchController.Instance.SetCanOnHandStatusAll(false);
-        HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성 불가능 
+        HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 생성 불가능 
+        SoundManager.Instance.PlayBackGroundSound(vrRoomBackGroundSfx);
         if (_isFirstConneted)
         {
             
@@ -176,6 +207,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleWeaponSelect()
     {
+        SoundManager.Instance.PlayBackGroundSound(armoryBackGroundSfx);
         // 플레이어 무기고에서 
         WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
@@ -186,6 +218,7 @@ public class GameManager : MonoBehaviour
     {
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
         WatchController.Instance.SetCanOnHandStatusAll(true);
+       
         // 시작 연출
         OffBarrier();
         
@@ -206,6 +239,16 @@ public class GameManager : MonoBehaviour
         bossDefeated = false;
         SetStageDetail();
 
+        if (stage.enemySpawnType ==EnemySpawnType.RandomWave)  //라운드에 따라 소리내기
+        {
+            SoundManager.Instance.PlayBackGroundSound(inGameBackGroundSfx);
+        }
+        else if(stage.enemySpawnType == EnemySpawnType.BossOnly)
+        {
+            SoundManager.Instance.PlayBackGroundSound(bossRoundBackGroundSfx);
+        }
+        
+        
         // 적 스폰 방식 처리
         DOVirtual.DelayedCall(4f, () =>
         {
@@ -304,17 +347,19 @@ public class GameManager : MonoBehaviour
         {
             if (stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
             {
-                int random = Random.Range(0, 2);
-
+                //int random = Random.Range(0, 2); //몇명 소환할지 결정 
+                int random = 0;
                 if (random == 0)//한명소환 or 여러명 소환 
                 {
-                    int randomIndex = Random.Range(0, stage.enemyIdx.Count);
+                    int randomIndex = Random.Range(0, stage.enemyIdx.Count); //몇개의 리스트 후보가 있는지 
                     int randomValue = stage.enemyIdx[randomIndex]; //소환가능 한 적들중랜덤한 적 소환
-                    if (randomValue == 3 )//비행형 적이라면
+                    Debug.Log(randomValue+"소환된 적 idx");
+                    if (randomValue == 2 )//비행형 적이라면
                     {
                         FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(true);
+                        Debug.Log("자폭형 적 소환");
                     }
-                    else if ( randomValue == 4)
+                    else if ( randomValue == 3)
                     {
                         FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(false);
                     }
@@ -327,14 +372,14 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    int randomCount = Random.Range(2, 3); // 2 또는 3개
+                    int randomCount = Random.Range(2, 3); // 몇명을 소환할지 ,2명으로 고정시킨상태
 
                     List<int> selectedValues = new List<int>();
                     for (int i = 0; i < randomCount; i++)
                     {
-                        int randIdx = Random.Range(0, stage.enemyIdx.Count);
+                        int randIdx = Random.Range(0, stage.enemyIdx.Count); //리스트에 가능한 애들중하나고르기
                         
-                        if (stage.enemyIdx[randIdx]==3)
+                        if (stage.enemyIdx[randIdx]==2)
                         {
                             FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(true);
                         }
@@ -397,11 +442,19 @@ public class GameManager : MonoBehaviour
 
     private void EndStage()
     {
+        SoundManager.Instance.PlaySound(stageClearSfx); // 스테이지 클리어
         percentBar.SetActive(false);
         percentText.text = "특성칩을 선택하세요";
         
         percentText.GetComponent<UITextMeshTypeWriter>().startText();
         OnBarrier();
+        
+        //각 스테이지가 끝날대마다 저장 
+        GetStageEndReward();
+         
+        
+        
+        
         if (currentStage < maxStage)
         {
             SetState(GameState.ChoosingTraits);
@@ -412,6 +465,50 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void GetStageEndReward()
+    {
+        if (currentStage == 5) // 무기 획득 
+        {
+            switch (_currentDifficulty)
+            {
+                case GameDifficulty.Easy:
+                    
+                    break;
+                case GameDifficulty.Normal:
+                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Short2"));
+                    currentplayerData.GetNewWeapon("Short2");
+                    break;
+                case GameDifficulty.Hard:
+                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Short3"));
+                    currentplayerData.GetNewWeapon("Short3");
+                    break;
+            }
+        }
+        else if (currentStage == 7)
+        {
+            switch (_currentDifficulty)
+            {
+                case GameDifficulty.Easy:
+                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long2"));
+                    currentplayerData.GetNewWeapon("Long2");
+                    break;
+                case GameDifficulty.Normal:
+                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long3"));
+                    currentplayerData.GetNewWeapon("Long3");
+                    break;
+                case GameDifficulty.Hard:
+                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long4"));
+                    currentplayerData.GetNewWeapon("Long4");
+                    break;
+            }
+        }
+        
+        
+        
+        
+        currentplayerData.UpdateClearedStage(_currentDifficulty,currentStage-1);
+        DataUseEnd();
+    }
     private void HandleChoosingTraits()
     {
         WatchController.Instance.SetCanOnHandStatusAll(true);
@@ -420,7 +517,7 @@ public class GameManager : MonoBehaviour
         // 특성 선택 UI 활성화
         // 완료 시 OnTraitsSelected() 호출
     }
-
+ 
     public void OnTraitsSelected()
     {
        
@@ -510,7 +607,7 @@ public class GameManager : MonoBehaviour
             
             attackedDamageText[0].text ="입힌 피해량:"+PlayerStatus.instance.damageController.GetAttackedDamage().ToString();
             
-            playTimeText[0].text = "플레이 시간:"+playerData.GetCurrentPlayTime();
+            playTimeText[0].text = "플레이 시간:"+currentplayerData.GetAllPlayTime();
         }
         else
         {
@@ -540,9 +637,10 @@ public class GameManager : MonoBehaviour
             
             attackedDamageText[1].text ="입힌 피해량:"+PlayerStatus.instance.damageController.GetAttackedDamage().ToString();
             
-            playTimeText[1].text = "플레이 시간:"+playerData.GetCurrentPlayTime();
+            playTimeText[1].text = "플레이 시간:"+currentplayerData.GetAllPlayTime();
         }
 
+        DataUseEnd();
         ReStartCountdown();
     }
    
@@ -571,6 +669,7 @@ public class GameManager : MonoBehaviour
 
     public void SetPause(bool isPause)
     {
+        
         _isPaused=isPause;
         Animator animator=pauseUiObject.GetComponent<Animator>();
         animator.speed = 3f;
@@ -595,7 +694,7 @@ public class GameManager : MonoBehaviour
             
             animator.runtimeAnimatorController = boxController;
             animator.Play("BOXAnimation");
-            
+            SoundManager.Instance.PlaySound(pauseSfx);//일시 정지 소리 
             
             pauseUiObject.SetActive(true);
             
@@ -613,7 +712,7 @@ public class GameManager : MonoBehaviour
             
             animator.runtimeAnimatorController = reverseController;
             animator.Play("BOXAnimation");
-            
+            SoundManager.Instance.PlaySound(pauseCancelSfx);//일시 정지 해제  소리 
             
             DOVirtual.DelayedCall(1f, () =>
             {
@@ -632,5 +731,30 @@ public class GameManager : MonoBehaviour
         {
             SetPause(true);
         }
+    }
+
+    public void SetCurrentPlayData(PlayerData targetData) //현재 플레이할때 사용될 데이터
+    {
+        _isDataSelected = true;
+        
+        currentplayerData = targetData;
+        if (currentplayerData.allPlayTime == 0)//최초 데이터 접속임
+        {
+            currentplayerData.GetNewWeapon("Short1");
+            currentplayerData.GetNewWeapon("Long1");
+            currentplayerData.GetNewWeapon("ThrowObject1");
+            
+        }
+        
+        
+        ArmoryScript.instance.ArmoryUpdateAsSave(currentplayerData);
+    }
+
+    public void DataUseEnd()
+    {
+        _isDataSelected = false;
+        currentplayerData.allPlayTime += _dataPlaytime;
+        
+        SaveManager.Instance.SavePlayerData(currentplayerData);
     }
 }

@@ -26,7 +26,7 @@ public class DisPlayWeaponInteract : MonoBehaviour
         _CanInteract = isInteract;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) 
     {
         
         
@@ -34,11 +34,13 @@ public class DisPlayWeaponInteract : MonoBehaviour
         {
             if (other.CompareTag("LeftHand")&&HandStatusDetectScript.instance.IsGrabHand(true))
             {
+                SoundManager.Instance.PlaySound(GameManager.instance.armoryWeaponDisappearSfx);//무기고 장착 해제 소리 
                 _dissolve.OffEffect(1.5f);
                 weaponCreator.RecognizedHand(true);
             }
             else if (other.CompareTag("RightHand")&&HandStatusDetectScript.instance.IsGrabHand(false))
             {
+                SoundManager.Instance.PlaySound(GameManager.instance.armoryWeaponDisappearSfx);//무기고 장착 해제 소리 
                 _dissolve.OffEffect(1.5f);
                 weaponCreator.RecognizedHand(false);
             }
@@ -53,11 +55,13 @@ public class DisPlayWeaponInteract : MonoBehaviour
         {
             if (other.CompareTag("LeftHand")&&HandStatusDetectScript.instance.IsGrabHand(true))
             {
+                SoundManager.Instance.PlaySound(GameManager.instance.armoryWeaponSetSfx);//무기고 장착소리 
                 _dissolve.OnEffect(1.5f);
               
             }
             else if (other.CompareTag("RightHand")&&HandStatusDetectScript.instance.IsGrabHand(false))
             {
+                SoundManager.Instance.PlaySound(GameManager.instance.armoryWeaponSetSfx);//무기고 장착소리 
                 _dissolve.OnEffect(1.5f);
                 
             }

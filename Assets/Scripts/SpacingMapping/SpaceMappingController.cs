@@ -1,14 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 using Meta.XR.MRUtilityKit;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class SpaceMappingController : MonoBehaviour
 {
     public static SpaceMappingController Instance { get; private set; }
 
+    public AudioClip generateRoomSfx;
+    public AudioClip deGenerateRoomSfx;
+    public AudioClip generateTutorialroomSfx;
+    
     public GameObject afterConnectBackGround;
     public GameObject beforeConnectBackGround;
     
@@ -23,13 +29,16 @@ public class SpaceMappingController : MonoBehaviour
     [Header("Generation Settings")]
     public bool generateOnStart = true;
 
+    public Image GenerateBar;
+    
+    
+    
     private Vector2 roomGridSize;
     private Vector3 roomGridCenter;
     
     private List<GameObject> allCubes = new List<GameObject>(); // 생성된 모든 큐브 저장
     public GameObject loadingContext;
     public GameObject loadingCompleteContext;
-    public Animator loadingAnimator;
     public Animator loadingCircleAnimator;
     private void Awake()
     {
@@ -217,14 +226,27 @@ public class SpaceMappingController : MonoBehaviour
     }
 
     
-    public void DisableAllCubes()
+    public void SwitchAllCubes(bool isOn)
     {
-        foreach (var cube in allCubes)
+        // 기존에 진행중인 시퀀스가 있으면 정리
+        DOTween.Kill("SwitchCubesSequence");
+
+        Sequence seq = DOTween.Sequence();
+        seq.SetId("SwitchCubesSequence");
+
+        for (int i = 0; i < allCubes.Count; i++)
         {
-            if (cube != null) cube.SetActive(false);
+            int index = i; // 클로저 문제 방지
+            seq.AppendCallback(() =>
+            {
+                if (allCubes[index] != null)
+                {
+                    allCubes[index].SetActive(isOn);
+                }
+            });
+            seq.AppendInterval(0.001f); // 각 큐브마다 0.1초 간격
         }
     }
-
     public void DestroyAllCubes()
     {
         foreach (var cube in allCubes)
@@ -244,15 +266,19 @@ public class SpaceMappingController : MonoBehaviour
     {
         if (allCubes == null || allCubes.Count == 0)
             yield break;
-
+        SoundManager.Instance.PlaySound(generateRoomSfx);
         List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
       
         float elapsed = 0f;
-        float totalDuration = 10f;
+        float totalDuration = 5f;
 
         int index = 0;
         bool endDialogueShown = false;  // 추가: 한번만 실행되도록
         bool isStartContextShown = false;
+        
+        if (GenerateBar!= null)
+            GenerateBar.fillAmount = 0f;
+        
         while (index < shuffledCubes.Count && elapsed < totalDuration)
         {
             GameObject cube = shuffledCubes[index];
@@ -270,7 +296,11 @@ public class SpaceMappingController : MonoBehaviour
             yield return new WaitForSeconds(delay);
             elapsed += delay;
             index++;
-
+            if (GenerateBar != null)
+            {
+                float progress = Mathf.Clamp01(elapsed / totalDuration);
+                GenerateBar.fillAmount = progress;
+            }
             
             if (elapsed >= 1f && !isStartContextShown)
             {
@@ -280,25 +310,27 @@ public class SpaceMappingController : MonoBehaviour
             }
             
             // 8초 넘으면 아직 실행 안했으면 실행
-            if (elapsed >= 8f && !endDialogueShown)
+            if (elapsed >= 9f && !endDialogueShown)
             {
                 endDialogueShown = true;
-
+               
                 DialogueText.Instance.ShowDialogue(4);
                 loadingContext.SetActive(false);
                 loadingCompleteContext.SetActive(true);
-                loadingAnimator.speed = 0;
                 loadingCircleAnimator.speed = 0f;
             }
+            
+           
         }
-
+        if (GenerateBar != null)
+            GenerateBar.fillAmount = 1f;
         // 10초가 지나도 아직 비활성화된 큐브가 있다면 모두 활성화
         for (int i = index; i < shuffledCubes.Count; i++)
         {
             if (shuffledCubes[i] != null)
                 shuffledCubes[i].SetActive(true);
         }
-
+        SoundManager.Instance.StopSound();
         // 코루틴이 끝난 뒤 추가로 처리할게 있으면 여기 작성
         ControlCenter.Instance.DefualtUIOn(); // 컨트롤 패널 디폴트 UI로 변경
         SwitchBackGround(true);               // 인게임 배경으로 체인지
@@ -309,6 +341,7 @@ public class SpaceMappingController : MonoBehaviour
     {
         SwitchBackGround(false);//다시 최초 배경으로 돌아옴
         DialogueText.Instance.ShowDialogue(5); // 데이터 접속을 종료합니다
+        SoundManager.Instance.PlaySound(deGenerateRoomSfx);
         StartCoroutine(DestroyCubesWithTiming());
     }
 
@@ -355,7 +388,7 @@ public class SpaceMappingController : MonoBehaviour
 
         allCubes.Clear();
 
-        
+        SoundManager.Instance.StopSound(); 
         ControlCenter.Instance.SelectDataStart();
         
         

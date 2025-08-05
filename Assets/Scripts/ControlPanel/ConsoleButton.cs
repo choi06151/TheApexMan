@@ -1,116 +1,120 @@
-using System.Collections;
 using UnityEngine;
+using DG.Tweening; // DOTween 추가
 
 public class ConsoleButton : MonoBehaviour
 {
- 
-    
     public int buttonIdx;
     private Vector3 _originalPosition;
     private Vector3 _pressedPosition;
-    private bool _isMoving = false;
+
     private bool _isPressed = false;
     private bool _isJustButtonMode;
     private BoxCollider _buttonCollider;
+
     public float pressDistance = 0.01f;
     public float pressDuration = 0.6f;
-    
-    private Coroutine _moveCoroutine;
-    private Coroutine _colorCoroutine;
 
     [Header("Material Settings")]
-    public Renderer buttonRenderer; // 버튼의 Renderer (MeshRenderer)
+    public Renderer buttonRenderer;
     public Color defaultColor = Color.white;
     public Color pressedColor = Color.red;
 
+    private Tween _moveTween;
+    private Tween _colorTween;
+
+    
+    
     void Start()
     {
         _originalPosition = transform.localPosition;
         _pressedPosition = _originalPosition - new Vector3(0, pressDistance, 0);
 
         _buttonCollider = GetComponent<BoxCollider>();
-        buttonRenderer=GetComponent<Renderer>();
+        buttonRenderer = GetComponent<Renderer>();
+
         if (buttonRenderer != null)
-        {
             buttonRenderer.material.SetColor("_BaseColor", defaultColor);
-        }
 
         OnOffButton(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!_isPressed && other.CompareTag("PlayerFinger"))
+        if (_isPressed || !other.CompareTag("PlayerFinger"))
+            return;
+        SoundManager.Instance.PlaySound(DynamicButtonController.Instance.pushButtonSfx);
+        DynamicButtonController.Instance.AllButtonsOnCoolTime();
+        
+        
+        var group = DynamicButtonController.Instance.GetLinkedGroup(buttonIdx);
+        if (group != null)
         {
-            
-
-            var group = DynamicButtonController.Instance.GetLinkedGroup(buttonIdx);
-            if (group != null)
+            foreach (int idx in group)
             {
-                foreach (int idx in group)
+                var partner = DynamicButtonController.Instance.GetButtonByIdx(idx);
+                if (partner != null && !partner._isPressed)
                 {
-                    var partner = DynamicButtonController.Instance.GetButtonByIdx(idx);
-                    if (partner != null && !partner._isPressed)
-                    {
-                        DynamicButtonController.Instance.PressedButton(idx); // 필요시 호출
-                        if (partner._isJustButtonMode)
-                            partner.StartCoroutine(partner.QuickPressEffect());
-                        else
-                            partner.StartCoroutine(partner.PressButton());
-                    }
+                    DynamicButtonController.Instance.PressedButton(idx);
+
+                    if (partner._isJustButtonMode)
+                        partner.QuickPressEffect();
+                    else
+                        partner.PressButton();
                 }
             }
-            else
-            {
-                DynamicButtonController.Instance.PressedButton(buttonIdx);
+        }
+        else
+        {
+            DynamicButtonController.Instance.PressedButton(buttonIdx);
 
-                if (_isJustButtonMode)
-                    StartCoroutine(QuickPressEffect());
-                else
-                    StartCoroutine(PressButton());
-            }
+            if (_isJustButtonMode)
+                QuickPressEffect();
+            else
+                PressButton();
         }
     }
 
-    IEnumerator QuickPressEffect()
+    public void QuickPressEffect()
     {
-        // 눌림 off
-        if (_moveCoroutine != null) StopCoroutine(_moveCoroutine);
-        _moveCoroutine = StartCoroutine(MoveButton(_pressedPosition));
+        if (_isPressed) return;
+        _isPressed = true;
+        _buttonCollider.enabled = false;
 
-        if (_colorCoroutine != null) StopCoroutine(_colorCoroutine);
-        _colorCoroutine = StartCoroutine(ChangeColor(pressedColor));
+        Debug.Log("quick press");
 
-        yield return new WaitForSeconds(0.1f); // 매우 짧은 눌림 효과
-
-        // 복귀 on
-        _moveCoroutine = StartCoroutine(MoveButton(_originalPosition));
-        _colorCoroutine = StartCoroutine(ChangeColor(defaultColor));
+        // DOTween 시퀀스
+        Sequence seq = DOTween.Sequence();
+        seq.Append(transform.DOLocalMove(_pressedPosition, 0.1f))
+           .Join(buttonRenderer.material.DOColor(pressedColor, "_BaseColor", 0.1f))
+           .AppendInterval(0.1f)
+           .Append(transform.DOLocalMove(_originalPosition, 0.1f))
+           .Join(buttonRenderer.material.DOColor(defaultColor, "_BaseColor", 0.1f))
+           .OnComplete(() =>
+           {
+               _isPressed = false;
+               _buttonCollider.enabled = true;
+           });
     }
 
-    IEnumerator PressButton()
+    public void PressButton()
     {
+        if (_isPressed) return;
         _isPressed = true;
+        _buttonCollider.enabled = false;
 
-       
+        Debug.Log("press");
 
-        // 위치 이동 및 색상 변경 // off
-        if (_moveCoroutine != null) StopCoroutine(_moveCoroutine);
-        _moveCoroutine = StartCoroutine(MoveButton(_pressedPosition));
-
-        if (_colorCoroutine != null) StopCoroutine(_colorCoroutine);
-        _colorCoroutine = StartCoroutine(ChangeColor(pressedColor));
-
-        // 눌려 있는 시간
-        yield return new WaitForSeconds(pressDuration + 0.1f);
-
-        // 복귀 on
-        _moveCoroutine = StartCoroutine(MoveButton(_originalPosition));
-        _colorCoroutine = StartCoroutine(ChangeColor(defaultColor));
-
-        yield return new WaitForSeconds(pressDuration);
-
-        _isPressed = false;
+        Sequence seq = DOTween.Sequence();
+        seq.Append(transform.DOLocalMove(_pressedPosition, pressDuration))
+           .Join(buttonRenderer.material.DOColor(pressedColor, "_BaseColor", pressDuration))
+           .AppendInterval(0.1f)
+           .Append(transform.DOLocalMove(_originalPosition, pressDuration))
+           .Join(buttonRenderer.material.DOColor(defaultColor, "_BaseColor", pressDuration))
+           .OnComplete(() =>
+           {
+               _isPressed = false;
+               _buttonCollider.enabled = true;
+           });
     }
 
     public void SetButton(bool type)
@@ -118,64 +122,29 @@ public class ConsoleButton : MonoBehaviour
         _isJustButtonMode = type;
         OnOffButton(true);
     }
-    
-    
-    
+
     public void OnOffButton(bool isOn)
     {
         buttonRenderer.enabled = isOn;
+
         Vector3 targetPosition = isOn ? _originalPosition : _pressedPosition;
         Color targetColor = isOn ? defaultColor : pressedColor;
 
-        if (_moveCoroutine != null) StopCoroutine(_moveCoroutine);
-        _moveCoroutine = StartCoroutine(MoveButton(targetPosition));
+        // 기존 Tween 제거 후 새로 실행
+        _moveTween?.Kill();
+        _colorTween?.Kill();
 
-        if (_colorCoroutine != null) StopCoroutine(_colorCoroutine);
-        _colorCoroutine = StartCoroutine(ChangeColor(targetColor)); 
-        
-    }
-    //눌리자마자 콜리더는 꺼져야함
-    //전체가 다 눌렸으면 meshrenderer는 꺼져야고
-    //올라오기 시작하자마자 meshrender는 켜져야하고
-    //다 올라오면 콜리더는 켜져야함
-    private IEnumerator MoveButton(Vector3 targetPosition)
-    {
-
-
-        _isMoving = true;
-
-        
-        Vector3 startPos = transform.localPosition;
-        float elapsed = 0f;
-
-        while (elapsed < pressDuration)
-        {
-            transform.localPosition = Vector3.Lerp(startPos, targetPosition, elapsed / pressDuration);
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        transform.localPosition = targetPosition;
-        
-        _isMoving = false;
+        _moveTween = transform.DOLocalMove(targetPosition, pressDuration);
+        _colorTween = buttonRenderer.material.DOColor(targetColor, "_BaseColor", pressDuration);
     }
 
-    private IEnumerator ChangeColor(Color targetColor)
+    public void MakeCoolTime()
     {
-        if (buttonRenderer == null || buttonRenderer.material == null)
-            yield break;
-
-        Color startColor = buttonRenderer.material.GetColor("_BaseColor");
-        float elapsed = 0f;
-
-        while (elapsed < pressDuration)
+        GetComponent<Collider>().enabled = false;
+        
+        DOVirtual.DelayedCall(0.5f, () =>
         {
-            Color newColor = Color.Lerp(startColor, targetColor, elapsed / pressDuration);
-            buttonRenderer.material.SetColor("_BaseColor", newColor);
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        buttonRenderer.material.SetColor("_BaseColor", targetColor);
+            GetComponent<Collider>().enabled = true;
+        });
     }
 }

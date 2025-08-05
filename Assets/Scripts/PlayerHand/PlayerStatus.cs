@@ -11,7 +11,8 @@ public class PlayerStatus : MonoBehaviour
 
     public DamageController damageController;
     public HPIndicator hpIndicator;
-    
+
+    public AudioClip openWeaponUiSfx;
     
     public enum WeaponType
     {
@@ -68,7 +69,7 @@ public class PlayerStatus : MonoBehaviour
         damageController = GetComponent<DamageController>();
       
         
-       ArmoryScript.instance.StartWeapon();
+       //ArmoryScript.instance.StartWeapon();
     }
 
     public WeaponData GetWeaponData(bool isLeftHand, WeaponType type)
@@ -487,6 +488,11 @@ public class PlayerStatus : MonoBehaviour
     
     public void UpdateWeaponUI()
     {
+        SoundManager.Instance.PlaySound(openWeaponUiSfx); //무기 Ui키는 소리
+        if (GameManager.instance.isTraitUiQuestOn)
+        {
+            GameManager.instance.isTraitUiOn = true;
+        }
         foreach (var weaponUI in _weaponUILists)
         {
             

@@ -41,7 +41,7 @@ public class ControlCenter : MonoBehaviour
 
     
     
-    public void  FixData() // 각 버튼에 따라 아웃라인 만들어야함 
+    public void FixData() // 각 버튼에 따라 아웃라인 만들어야함 
     {
         if (_selectedIdx == -1) //만약 아무 선택을 안한 상태라면
         {
@@ -50,11 +50,23 @@ public class ControlCenter : MonoBehaviour
             return;
         }
 
-        _selectedIdx = -1;
+       
         DataConfirm();
         
     }
-    
+    public void DeleteData() // 각 버튼에 따라 아웃라인 만들어야함 
+    {
+        if (_selectedIdx == -1) //만약 아무 선택을 안한 상태라면
+        {
+            DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DataSelect);
+            DialogueText.Instance.PrintDebug("there is no selected data");
+            return;
+        }
+
+        
+        DeleteDataConfirm();
+        
+    }
     
     public void SelectData(int idx) // 각 버튼에 따라 아웃라인 만들어야함 
     {
@@ -66,7 +78,8 @@ public class ControlCenter : MonoBehaviour
             outline.SetActive(false);
         }
         
-        outlineList[_selectedIdx].SetActive(true);
+        if(idx != -1)
+            outlineList[_selectedIdx].SetActive(true);
             
     }
     
@@ -75,7 +88,12 @@ public class ControlCenter : MonoBehaviour
     
     
     
-    
+    public void DeleteDataConfirm() //데이터 선택 확인 
+    {
+        
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.DataDeleteConfirm);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.SelectConfirm);
+    }
     
     
     public void DataConfirm() //데이터 선택 확인 
@@ -85,6 +103,15 @@ public class ControlCenter : MonoBehaviour
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.SelectConfirm);
     }
 
+    public void DataLoad()
+    {
+        
+        GameManager.instance.SetCurrentPlayData(SaveManager.Instance.GetPlayerData(_selectedIdx)); // 우선 플레이어 데이터를 가져오고 
+        
+        SelectData(-1);
+        //_selectedIdx = -1;
+    }
+    
     public void MappingStart() //매핑시작
     {
         DialogueText.Instance.ShowDialogue(3);
@@ -95,9 +122,7 @@ public class ControlCenter : MonoBehaviour
 
     public void DefualtUIOn() //기본 UIOn
     {
-        GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.DefaultUI);
-        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
     }
 
     public void SelectLevel() //난이도 선택 
@@ -116,16 +141,43 @@ public class ControlCenter : MonoBehaviour
 
     public void OpenOption() // 옵션 선택
     {
-        //DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Option);
-        //DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Option);
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Option);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Option);
     }
 
+    public void TutorialSelect()
+    {
+        GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Tutorial);
+        SpaceMappingController.Instance.SwitchAllCubes(false);
+        DialogueText.Instance.ShowDialogue(19);//20~25IDX //튜토리얼 스타트 
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
+    }
+
+    public void CloseTutorial() // 튜토리얼이 시작될때 등장한 적이나 모든것들파괴
+    {
+        SpaceMappingController.Instance.SwitchAllCubes(true);
+        DialogueText.Instance.StopDialogue();
+    }
+    public void LogoutConfirm()
+    {
+        DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.LogoutConfirm);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.SelectConfirm);
+    }
+    
     public void SelectLogout() // 로그아웃선택
     {
+        GameManager.instance.DataUseEnd();
         SpaceMappingController.Instance.RemoveMRRoom();
+       
     }
 
-
+    public void ConfirmDeleteData()
+    {
+        SaveManager.Instance.InitPlayerData(_selectedIdx);
+        SelectDataStart();
+        SelectData(-1);
+    }
     public void StartGame()
     {
         if (_selectedIdx == -1) //만약 아무 선택을 안한 상태라면

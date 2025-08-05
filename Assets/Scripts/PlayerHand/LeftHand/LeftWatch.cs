@@ -20,7 +20,7 @@ public class LeftWatch : MonoBehaviour
 
     void Update()
     {
-        bool currentState = IsObjectFacingCamera() && isCanOn;
+        bool currentState = IsObjectFacingCamera() && isCanOn&&IsHandNotFast();
 
         if (currentState != prevState)
         {
@@ -44,6 +44,11 @@ public class LeftWatch : MonoBehaviour
         float dot = Vector3.Dot(-objectForward, toCamera);
 
         return dot > dotThreshold;
+    }
+    
+    private bool IsHandNotFast()
+    {
+        return HandStatusDetectScript.instance.leftVelocity <0.2f;
     }
 
     private void OnBecameTrue()

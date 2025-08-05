@@ -96,6 +96,16 @@ public class WatchController : MonoBehaviour
                 PlayerStatus.instance.damageController.OnLongEnhancer();
                 break;
             }
+            case ChipCreator.ChipType.ParingFailAttackFeedBack:
+            {
+                PlayerStatus.instance.damageController.OnParingFeedBack();
+                break;
+            }
+            case ChipCreator.ChipType.ParingFailDefenseFeedBack:
+            {
+                PlayerStatus.instance.damageController.OnParingDefense();
+                break;
+            }
     }
         
         
@@ -114,5 +124,10 @@ public class WatchController : MonoBehaviour
         {
             watchIndicator.SetCanOnHandStatus(canOn);
         }
+    }
+
+    public int GetAbsorbedChipCount()
+    {
+        return _collectedChips.Count;
     }
 }

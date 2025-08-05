@@ -200,7 +200,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825:8"
+  m_text: "\uACF5\uACA9\uB825:80"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bdef6b4beb4c1b49b1684f4154201e0, type: 2}
   m_sharedMaterial: {fileID: -3912242401253149990, guid: 7bdef6b4beb4c1b49b1684f4154201e0,
@@ -457,6 +457,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: ae5b753ee13899747b5f4d8438b1fd9b,
         type: 3}
+    - target: {fileID: 2714841507476356672, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_text
+      value: "\uC2A4\uD14C\uC774\uC9C0 \uD074\uB9AC\uC5B4"
+      objectReference: {fileID: 0}
     - target: {fileID: 3111574140261648594, guid: 40cb1f9001d60a844a337f85354c28a1,
         type: 3}
       propertyPath: m_text
@@ -503,6 +508,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5223561207527431033, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.039
+      objectReference: {fileID: 0}
+    - target: {fileID: 5223561207527431033, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.076
       objectReference: {fileID: 0}
     - target: {fileID: 5314823179213625185, guid: 40cb1f9001d60a844a337f85354c28a1,
         type: 3}
@@ -634,6 +649,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: WeaponSelecter_Long3 Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7623714325871212569, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_text
+      value: "\uD68D\uB4DD \uBC29\uBC95 : \uBCF4\uD1B5\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7846620753506469503, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7846620753506469503, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.065
+      objectReference: {fileID: 0}
+    - target: {fileID: 7846620753506469503, guid: 40cb1f9001d60a844a337f85354c28a1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

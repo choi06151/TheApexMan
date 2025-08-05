@@ -25,6 +25,8 @@ public class HPIndicator : MonoBehaviour
 
     public void UpdateHp()
     {
+        if (barImage ==null||text==null)
+            return;
         PlayerStatus player=PlayerStatus.instance;
         text.text = Mathf.Floor(player.getCurrentHpStat()) + "/" + Mathf.Floor(player.getMaxHpStat());
         SetHPBarParcent(player.getMaxHpStat(), player.getCurrentHpStat());

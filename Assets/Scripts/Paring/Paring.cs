@@ -53,6 +53,7 @@ public class Paring : MonoBehaviour
         
   
         this.transform.localScale = targetScale;
+        GetComponent<BulletDetecter>()?.IsKnifeIn();
         
         Destroy(gameObject);
     }

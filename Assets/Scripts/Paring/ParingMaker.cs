@@ -7,6 +7,7 @@ public class ParingMaker : MonoBehaviour
     public static ParingMaker instance { get; private set; }
     
     public GameObject paringPrefab;
+    public GameObject bulletParingPrefab;
     [SerializeField] private GameObject circleParingPrefab;
 
     // Start is called before the first frame update
@@ -60,8 +61,9 @@ public class ParingMaker : MonoBehaviour
 
     public void SpawnBulletParing(float paringTime, GameObject caller, Vector3 midPoint, float distance, Vector3 direction)
     {
+        
         // 🔹 생성
-        GameObject bullet = Instantiate(paringPrefab);
+        GameObject bullet = Instantiate(bulletParingPrefab);
         bullet.transform.position = midPoint;
 
         // ✅ 길이를 y축으로 설정

@@ -18,7 +18,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject _boss2Prefab;
 
     [SerializeField] private Transform[] _spawnPositions;
-
+    [SerializeField] private Transform _tutorialSpawnPositon;
     [SerializeField] private DifficultyController _difficultyController;
 
     private void Update()
@@ -47,14 +47,14 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e1Clone = Instantiate(_enemy1Prefab);
-
+        WarningMaker.Instance.NotifyWarning(e1Clone);
         if (isTester)
         {
             e1Clone.transform.position = _spawnPositions[posNum].position;
             
             Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
             enemy1.Initialize(_player, _difficultyController.GetEnemy1Data());
-            //WarningMaker.Instance.NotifyWarning(e1Clone);
+            
         }
         else
         {
@@ -73,7 +73,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e2Clone = Instantiate(_enemy2Prefab);
-        
+        WarningMaker.Instance.NotifyWarning(e2Clone);
 
         if (isTester)
         {
@@ -81,7 +81,7 @@ public class EnemySpawner : MonoBehaviour
             
             Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
             enemy2.Initialize(_player);
-            //WarningMaker.Instance.NotifyWarning(e2Clone);
+            
         }
         else
         {
@@ -102,7 +102,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e3Clone = Instantiate(_enemy3Prefab);
-        //WarningMaker.Instance.NotifyWarning(e3Clone);
+        WarningMaker.Instance.NotifyWarning(e3Clone);
         if (isTester)
         {
             e3Clone.transform.position = _spawnPositions[posNum].position ;
@@ -128,7 +128,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e4Clone = Instantiate(_enemy4Prefab);
-        //WarningMaker.Instance.NotifyWarning(e4Clone);
+        WarningMaker.Instance.NotifyWarning(e4Clone);
         if (isTester)
         {
             e4Clone.transform.position = _spawnPositions[posNum].position ;
@@ -157,14 +157,14 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e5Clone = Instantiate(_enemy5Prefab);
-       
+        WarningMaker.Instance.NotifyWarning(e5Clone);
         if (isTester)
         {
             e5Clone.transform.position = _spawnPositions[posNum].position ;
             
             Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
             enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
-            //WarningMaker.Instance.NotifyWarning(e5Clone);
+            
         }
         else
         {
@@ -186,13 +186,14 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e6Clone = Instantiate(_enemy6Prefab);
+        WarningMaker.Instance.NotifyWarning(e6Clone);
         if (isTester)
         {
             e6Clone.transform.position = _spawnPositions[posNum].position ;
             
             Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
             enemy6.Initialize(_player);
-            //WarningMaker.Instance.NotifyWarning(e6Clone);
+            
         }
         else
         {
@@ -215,13 +216,14 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject b1Clone = Instantiate(_boss1Prefab);
+        WarningMaker.Instance.NotifyWarning(b1Clone);
         if (isTester)
         {
             b1Clone.transform.position = _spawnPositions[posNum].position;
             
             Boss1 boss1 = b1Clone.GetComponent<Boss1>();
             boss1.Initialize(_player);
-            //WarningMaker.Instance.NotifyWarning(b1Clone);
+            
         }
         else
         {
@@ -240,13 +242,14 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject b2Clone = Instantiate(_boss2Prefab);
+        WarningMaker.Instance.NotifyWarning(b2Clone);
         if (isTester)
         {
             b2Clone.transform.position = _spawnPositions[posNum].position;
             
             Boss2 boss2 = b2Clone.GetComponent<Boss2>();
             boss2.Initialize(_player);
-            //WarningMaker.Instance.NotifyWarning(b2Clone);
+            
         }
         else
         {
@@ -322,5 +325,18 @@ public class EnemySpawner : MonoBehaviour
                 _difficultyController.SetDifficulty(Difficulty.Hard);
                 break;
         }
+    }
+
+    public void SpawnTutorialEnemy()
+    {
+        
+
+        GameObject e5Clone = Instantiate(_enemy5Prefab);
+        WarningMaker.Instance.NotifyWarning(e5Clone);
+      
+            e5Clone.transform.position = _tutorialSpawnPositon.position ;
+            
+            Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
+            enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
     }
 }
