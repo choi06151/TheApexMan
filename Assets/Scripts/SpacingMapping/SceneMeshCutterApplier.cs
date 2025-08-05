@@ -13,6 +13,8 @@ public class SceneMeshCutterApplier : MonoBehaviour
     public float explosionRadius = 1.5f;
     public float upwardsModifier = 0.2f;
 
+    public AudioClip brokenSfx;
+    
     public class SceneCubeReplica
     {
         public GameObject replicaObject;
@@ -96,12 +98,13 @@ public class SceneMeshCutterApplier : MonoBehaviour
         // 4. 크기 및 메쉬 변경 (선택)
         cube.transform.localScale = brokenScale;
 
+        SoundManager.Instance.PlaySound(brokenSfx,0.1f); //벽 폭발 소리
         // 5. 폭발력
         Vector3 explosionPos = cube.transform.position + Vector3.up * 0.1f;
         rb.AddExplosionForce(explosionForce, explosionPos, explosionRadius, upwardsModifier, ForceMode.Impulse);
 
         GameManager.instance.AddNewDestroyedCube(replicaCubes);
-        Destroy(cube, 7f);
+        Destroy(cube, 4f);
     }
 }
 

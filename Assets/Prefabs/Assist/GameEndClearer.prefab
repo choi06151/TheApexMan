@@ -146,3 +146,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4f538a8e305cc94c97aeb6217c9c0b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  expandSfx: {fileID: 8300000, guid: 7299a812dc8a88a449d53d63b4211f32, type: 3}

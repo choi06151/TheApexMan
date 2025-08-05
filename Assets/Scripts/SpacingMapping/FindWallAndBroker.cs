@@ -19,8 +19,9 @@ public class FindWallAndBroker : MonoBehaviour
     [Header("표면으로부터의 오프셋")] 
     public float offsetFromWall = 0;
 
-
-
+    public AudioClip destroysfx;
+    public AudioClip hoverSpawnSfx;
+    public AudioClip platformSpawnSfx;
     
     [SerializeField] 
     private List<GameObject> _platforms;
@@ -91,7 +92,7 @@ public class FindWallAndBroker : MonoBehaviour
     {
         // 1. beforeExplosionEffect 생성
         GameObject before = Instantiate(beforeExplosionEffect, position, rotation, transform);
-
+        SoundManager.Instance.PlaySound(destroysfx);
         // 2. 1초 대기
         yield return new WaitForSeconds(1f);
 
@@ -147,7 +148,7 @@ public class FindWallAndBroker : MonoBehaviour
     {
         _spawnedObjects[0].AddComponent<BossIndicator>();
     }
-    
+    SoundManager.Instance.PlaySound(platformSpawnSfx); // 플랫폼 소환 소리 
     if (platform != null)
     {
         Vector3 originalPos = platform.transform.position;
@@ -257,7 +258,7 @@ public class FindWallAndBroker : MonoBehaviour
 
         // Hover 시작 위치로 이동
         hover.transform.position = startPos;
-
+        SoundManager.Instance.PlaySound(hoverSpawnSfx); // 호버 소환 소리 
         Sequence seq = DOTween.Sequence();
 
         // 적을 hover에 부착 (이동 전)

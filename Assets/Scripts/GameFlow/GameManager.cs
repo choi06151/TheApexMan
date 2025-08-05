@@ -54,7 +54,25 @@ public class GameManager : MonoBehaviour
 
     public static GameManager instance { get; private set; }
     public GameState CurrentState { get; private set; }
-    
+    [Header("SFXForOnes")] 
+    public AudioClip armoryWeaponDisappearSfx;
+    public AudioClip armoryWeaponSetSfx;
+    public AudioClip throwStartSfx; //표창 던지기 시작소리 
+    public AudioClip throwHitSfx; //표창 피격소리 
+    public AudioClip knifeSlashSfx; //칼 피격소리 
+    public AudioClip paringSuccessSfx;
+    [Header("SFX")]
+    public AudioClip pauseSfx;
+    public AudioClip pauseCancelSfx;
+    public AudioClip stageClearSfx;
+    public AudioClip bossRoundBackGroundSfx;
+    public AudioClip inGameBackGroundSfx;
+    public AudioClip tutorialBackGroundSfx;
+    public AudioClip armoryBackGroundSfx;
+    public AudioClip robbyBackGroundSfx;
+    public AudioClip vrRoomBackGroundSfx;
+        
+        
     [Header("GameEnd UISettings")]
     [SerializeField]
     private List<GameObject> endObjects = new List<GameObject>(); // 0 - 성공 1 -실패 
@@ -81,7 +99,7 @@ public class GameManager : MonoBehaviour
     public List<StageInfo> stages = new List<StageInfo>();
     private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
-    public int maxStage = 9;
+    private int maxStage = 9;
 
     [Header("Spawn Settings")]
     public Boss1Data boss1Data;
@@ -92,8 +110,12 @@ public class GameManager : MonoBehaviour
     public Enemy4Data enemy4Data;
     public Enemy6Data enemy6Data;
 
-
- 
+    [Header("Tutorial")]
+    public bool isParingSuccess=false;
+    public bool isTraitUiQuestOn=false;
+    public bool isTraitUiOn=false;
+    
+    
     
     private float stageTimer = 0f;
     private bool _isPaused = false;
@@ -104,7 +126,8 @@ public class GameManager : MonoBehaviour
     public PlayerData currentplayerData;
     public ChipCreator chipCreator;
     
-    
+    private bool _isDataSelected = false;
+    private float _dataPlaytime = 0;
    
     private void Awake()
     {
@@ -116,6 +139,12 @@ public class GameManager : MonoBehaviour
 
         instance = this;
         
+    }
+
+    private void Update()
+    {
+        if(_isDataSelected)
+            _dataPlaytime+=Time.deltaTime;
     }
 
     private void Start()
@@ -161,6 +190,7 @@ public class GameManager : MonoBehaviour
     {
         WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 생성 불가능 
+        SoundManager.Instance.PlayBackGroundSound(vrRoomBackGroundSfx);
         if (_isFirstConneted)
         {
             
@@ -177,6 +207,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleWeaponSelect()
     {
+        SoundManager.Instance.PlayBackGroundSound(armoryBackGroundSfx);
         // 플레이어 무기고에서 
         WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
@@ -187,6 +218,7 @@ public class GameManager : MonoBehaviour
     {
         HandStatusDetectScript.instance.SwitchIsMakeAble(true);// 플레이어 무기 생성가능 
         WatchController.Instance.SetCanOnHandStatusAll(true);
+       
         // 시작 연출
         OffBarrier();
         
@@ -207,7 +239,14 @@ public class GameManager : MonoBehaviour
         bossDefeated = false;
         SetStageDetail();
 
-       
+        if (stage.enemySpawnType ==EnemySpawnType.RandomWave)  //라운드에 따라 소리내기
+        {
+            SoundManager.Instance.PlayBackGroundSound(inGameBackGroundSfx);
+        }
+        else if(stage.enemySpawnType == EnemySpawnType.BossOnly)
+        {
+            SoundManager.Instance.PlayBackGroundSound(bossRoundBackGroundSfx);
+        }
         
         
         // 적 스폰 방식 처리
@@ -308,17 +347,19 @@ public class GameManager : MonoBehaviour
         {
             if (stage.enemyIdx.Count > 0)//&& stage.enemyPrefabs.Count > 0
             {
-                int random = Random.Range(0, 2);
-
+                //int random = Random.Range(0, 2); //몇명 소환할지 결정 
+                int random = 0;
                 if (random == 0)//한명소환 or 여러명 소환 
                 {
-                    int randomIndex = Random.Range(0, stage.enemyIdx.Count);
+                    int randomIndex = Random.Range(0, stage.enemyIdx.Count); //몇개의 리스트 후보가 있는지 
                     int randomValue = stage.enemyIdx[randomIndex]; //소환가능 한 적들중랜덤한 적 소환
-                    if (randomValue == 3 )//비행형 적이라면
+                    Debug.Log(randomValue+"소환된 적 idx");
+                    if (randomValue == 2 )//비행형 적이라면
                     {
                         FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(true);
+                        Debug.Log("자폭형 적 소환");
                     }
-                    else if ( randomValue == 4)
+                    else if ( randomValue == 3)
                     {
                         FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(false);
                     }
@@ -331,14 +372,14 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    int randomCount = Random.Range(2, 3); // 2 또는 3개
+                    int randomCount = Random.Range(2, 3); // 몇명을 소환할지 ,2명으로 고정시킨상태
 
                     List<int> selectedValues = new List<int>();
                     for (int i = 0; i < randomCount; i++)
                     {
-                        int randIdx = Random.Range(0, stage.enemyIdx.Count);
+                        int randIdx = Random.Range(0, stage.enemyIdx.Count); //리스트에 가능한 애들중하나고르기
                         
-                        if (stage.enemyIdx[randIdx]==3)
+                        if (stage.enemyIdx[randIdx]==2)
                         {
                             FindWallAndBroker.Instance.enemySpawner. SpawnAirEnemy(true);
                         }
@@ -401,6 +442,7 @@ public class GameManager : MonoBehaviour
 
     private void EndStage()
     {
+        SoundManager.Instance.PlaySound(stageClearSfx); // 스테이지 클리어
         percentBar.SetActive(false);
         percentText.text = "특성칩을 선택하세요";
         
@@ -464,8 +506,8 @@ public class GameManager : MonoBehaviour
         
         
         
-        currentplayerData.UpdateClearedStage(_currentDifficulty,currentStage);
-        SaveManager.Instance.SavePlayerData(currentplayerData);
+        currentplayerData.UpdateClearedStage(_currentDifficulty,currentStage-1);
+        DataUseEnd();
     }
     private void HandleChoosingTraits()
     {
@@ -598,7 +640,7 @@ public class GameManager : MonoBehaviour
             playTimeText[1].text = "플레이 시간:"+currentplayerData.GetAllPlayTime();
         }
 
-        SaveManager.Instance.SavePlayerData(currentplayerData);
+        DataUseEnd();
         ReStartCountdown();
     }
    
@@ -627,6 +669,7 @@ public class GameManager : MonoBehaviour
 
     public void SetPause(bool isPause)
     {
+        
         _isPaused=isPause;
         Animator animator=pauseUiObject.GetComponent<Animator>();
         animator.speed = 3f;
@@ -651,7 +694,7 @@ public class GameManager : MonoBehaviour
             
             animator.runtimeAnimatorController = boxController;
             animator.Play("BOXAnimation");
-            
+            SoundManager.Instance.PlaySound(pauseSfx);//일시 정지 소리 
             
             pauseUiObject.SetActive(true);
             
@@ -669,7 +712,7 @@ public class GameManager : MonoBehaviour
             
             animator.runtimeAnimatorController = reverseController;
             animator.Play("BOXAnimation");
-            
+            SoundManager.Instance.PlaySound(pauseCancelSfx);//일시 정지 해제  소리 
             
             DOVirtual.DelayedCall(1f, () =>
             {
@@ -692,6 +735,8 @@ public class GameManager : MonoBehaviour
 
     public void SetCurrentPlayData(PlayerData targetData) //현재 플레이할때 사용될 데이터
     {
+        _isDataSelected = true;
+        
         currentplayerData = targetData;
         if (currentplayerData.allPlayTime == 0)//최초 데이터 접속임
         {
@@ -704,5 +749,12 @@ public class GameManager : MonoBehaviour
         
         ArmoryScript.instance.ArmoryUpdateAsSave(currentplayerData);
     }
-    
+
+    public void DataUseEnd()
+    {
+        _isDataSelected = false;
+        currentplayerData.allPlayTime += _dataPlaytime;
+        
+        SaveManager.Instance.SavePlayerData(currentplayerData);
+    }
 }

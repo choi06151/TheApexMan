@@ -34,6 +34,7 @@ public class BulletDetecter : MonoBehaviour
             
             if (hit.CompareTag("PlayerWeapon"))
             {
+                SoundManager.Instance.PlaySound(GameManager.instance.paringSuccessSfx);
                 GameObject vfx = Instantiate(successVfx, hit.transform.position, Quaternion.identity);  
                 Destroy(vfx, 0.7f);
                 return;

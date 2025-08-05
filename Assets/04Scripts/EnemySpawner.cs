@@ -18,7 +18,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject _boss2Prefab;
 
     [SerializeField] private Transform[] _spawnPositions;
-
+    [SerializeField] private Transform _tutorialSpawnPositon;
     [SerializeField] private DifficultyController _difficultyController;
 
     private void Update()
@@ -325,5 +325,18 @@ public class EnemySpawner : MonoBehaviour
                 _difficultyController.SetDifficulty(Difficulty.Hard);
                 break;
         }
+    }
+
+    public void SpawnTutorialEnemy()
+    {
+        
+
+        GameObject e5Clone = Instantiate(_enemy5Prefab);
+        WarningMaker.Instance.NotifyWarning(e5Clone);
+      
+            e5Clone.transform.position = _tutorialSpawnPositon.position ;
+            
+            Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
+            enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
     }
 }

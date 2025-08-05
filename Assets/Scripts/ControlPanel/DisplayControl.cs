@@ -16,7 +16,7 @@ public class DisplayControl : MonoBehaviour
     public AnimatorController boxControllerInverse;
     public AnimatorController boxController;
     public DataSelectInteracter dataSelectInteracter;
-    
+    public LevelSelectInteract levelSelectInteract;
     private int _selectedIdx=-1;
     public enum PanelType
     {
@@ -35,6 +35,11 @@ public class DisplayControl : MonoBehaviour
     private PanelType _currentPanelType;
     
     public PanelType CurrentPanelType => _currentPanelType;
+
+
+
+    public AudioClip uiOpenSfx;
+    public AudioClip uiCloseSfx;
     // Start is called before the first frame update
     void Start()
     {
@@ -71,10 +76,12 @@ public class DisplayControl : MonoBehaviour
         if (panelType != PanelType.Nothing && panelType != PanelType.DataSelectConfirm &&
             panelType != PanelType.DataDeleteConfirm&&panelType != PanelType.DataSelect)
         {
-            SwitchAnimator(false); //닫히고 
+            SoundManager.Instance.PlaySound(uiCloseSfx);
+            //SwitchAnimator(false); //닫히고 
             yield return new WaitForSeconds(0.5f);
         }
-
+        
+        SoundManager.Instance.PlaySound(uiOpenSfx);
         if (panelType == PanelType.DefaultUI)
         {
             DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.DefaultUI);
@@ -87,7 +94,7 @@ public class DisplayControl : MonoBehaviour
             OffAllPanels();
             
         }
-
+        
         switch (panelType)
         {
             case PanelType.Nothing:
@@ -114,6 +121,7 @@ public class DisplayControl : MonoBehaviour
                 displayPanel[5].SetActive(true);
                 break;
             case PanelType.SelectLevel:
+                levelSelectInteract.UpdateUI();
                 displayPanel[6].SetActive(true);
                 break;
             case PanelType.Armory:

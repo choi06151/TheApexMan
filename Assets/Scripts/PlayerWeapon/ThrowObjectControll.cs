@@ -79,7 +79,7 @@ public class ThrowObjectControll : MonoBehaviour
         _rb.useGravity = true;
         
         transform.SetParent(null);
-        
+        SoundManager.Instance.PlaySound(GameManager.instance.throwStartSfx); //표창 투척 시작 소리 
         
         
         
@@ -105,6 +105,7 @@ public class ThrowObjectControll : MonoBehaviour
         Debug.Log(collision.gameObject.name);
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            SoundManager.Instance.PlaySound(GameManager.instance.throwHitSfx);// 적에게 피격 소리 
             ContactPoint contact = collision.contacts[0]; 
             GameObject hitEffect=Instantiate(WeaponControl.instance.throwHitEffect, contact.point, Quaternion.LookRotation(contact.normal));
             Destroy(hitEffect,1);//히트 판정 2초후 알아서 삭제

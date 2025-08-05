@@ -92,7 +92,12 @@ public class ChipCreator : MonoBehaviour
                 Destroy(chip);
             }
         }
-        GameManager.instance.OnTraitsSelected();
+
+        if (GameManager.instance.CurrentState != GameManager.GameState.WeaponSelect)
+        {
+            GameManager.instance.OnTraitsSelected();
+        }
+       
     }
     private ChipType GetRandomChipType()
     {

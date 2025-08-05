@@ -125,4 +125,9 @@ public class WatchController : MonoBehaviour
             watchIndicator.SetCanOnHandStatus(canOn);
         }
     }
+
+    public int GetAbsorbedChipCount()
+    {
+        return _collectedChips.Count;
+    }
 }

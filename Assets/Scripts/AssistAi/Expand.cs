@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class Expand : MonoBehaviour
 {
+    public AudioClip expandSfx;
     private void Start()
     {
         transform.localScale = Vector3.zero;
+        SoundManager.Instance.PlaySound(expandSfx);
         StartCoroutine(GrowAndDestroy());
     }
 

@@ -63,7 +63,7 @@ public class ControlCenter : MonoBehaviour
             return;
         }
 
-        _selectedIdx = -1;
+        
         DeleteDataConfirm();
         
     }
@@ -78,7 +78,8 @@ public class ControlCenter : MonoBehaviour
             outline.SetActive(false);
         }
         
-        outlineList[_selectedIdx].SetActive(true);
+        if(idx != -1)
+            outlineList[_selectedIdx].SetActive(true);
             
     }
     
@@ -107,8 +108,8 @@ public class ControlCenter : MonoBehaviour
         
         GameManager.instance.SetCurrentPlayData(SaveManager.Instance.GetPlayerData(_selectedIdx)); // 우선 플레이어 데이터를 가져오고 
         
-        
-        _selectedIdx = -1;
+        SelectData(-1);
+        //_selectedIdx = -1;
     }
     
     public void MappingStart() //매핑시작
@@ -148,9 +149,16 @@ public class ControlCenter : MonoBehaviour
     {
         GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Tutorial);
+        SpaceMappingController.Instance.SwitchAllCubes(false);
+        DialogueText.Instance.ShowDialogue(19);//20~25IDX //튜토리얼 스타트 
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
     }
 
+    public void CloseTutorial() // 튜토리얼이 시작될때 등장한 적이나 모든것들파괴
+    {
+        SpaceMappingController.Instance.SwitchAllCubes(true);
+        DialogueText.Instance.StopDialogue();
+    }
     public void LogoutConfirm()
     {
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.LogoutConfirm);
@@ -159,10 +167,17 @@ public class ControlCenter : MonoBehaviour
     
     public void SelectLogout() // 로그아웃선택
     {
+        GameManager.instance.DataUseEnd();
         SpaceMappingController.Instance.RemoveMRRoom();
+       
     }
 
-
+    public void ConfirmDeleteData()
+    {
+        SaveManager.Instance.InitPlayerData(_selectedIdx);
+        SelectDataStart();
+        SelectData(-1);
+    }
     public void StartGame()
     {
         if (_selectedIdx == -1) //만약 아무 선택을 안한 상태라면

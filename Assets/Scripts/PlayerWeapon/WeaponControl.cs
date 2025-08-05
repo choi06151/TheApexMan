@@ -7,7 +7,7 @@ public class WeaponControl : MonoBehaviour
 {
     public static WeaponControl instance { get; private set; }
 
-    
+    public AudioClip weaponCreateSfx;
     public GameObject throwEffect;
     public GameObject throwHitEffect;
     
@@ -155,7 +155,7 @@ public class WeaponControl : MonoBehaviour
         
         WeaponData data = PlayerStatus.instance.GetWeaponData(isLeftHand, type);
         
-
+        SoundManager.Instance.PlaySound(weaponCreateSfx);
 
         if (isLeftHand) //왼손 무기 생성일때
         {

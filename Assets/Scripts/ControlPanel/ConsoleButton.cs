@@ -42,7 +42,7 @@ public class ConsoleButton : MonoBehaviour
     {
         if (_isPressed || !other.CompareTag("PlayerFinger"))
             return;
-        
+        SoundManager.Instance.PlaySound(DynamicButtonController.Instance.pushButtonSfx);
         DynamicButtonController.Instance.AllButtonsOnCoolTime();
         
         

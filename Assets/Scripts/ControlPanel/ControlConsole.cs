@@ -26,6 +26,7 @@ public class ControlConsole : MonoBehaviour
     
     public static ControlConsole Instance { get; private set; }
 
+    public AudioClip hackedSfx;
     // Start is called before the first frame update
     private bool _ishandIn;
 
@@ -184,6 +185,7 @@ public class ControlConsole : MonoBehaviour
 
     public void HackedStart()
     {
+        SoundManager.Instance.PlaySound(hackedSfx);
         _ControlConsoleCollider.enabled = false;
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);  
         DialogueText.Instance.ShowDialogue(6);

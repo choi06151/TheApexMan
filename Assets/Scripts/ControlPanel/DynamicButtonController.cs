@@ -28,7 +28,7 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69 ,35,44,53} },
         { PadType.LevelSelect, new List<int> { 0, 29, 31, 33, 38, 40, 42,47,49,51,66,67,68 } },
         { PadType.Armory, new List<int> { 57,58,59,66,67,68 } },
-        { PadType.Option, new List<int> { 57,58,59,66,67,68 } }
+        { PadType.Option, new List<int> { 57,58,59,66,67,68 ,19,20,24,25} }
     };
     
     //각 챕터로 넘어가는 역할을 하는 버튼들 
@@ -40,7 +40,7 @@ public class DynamicButtonController : MonoBehaviour
         { PadType.DefaultUI, new List<int> { 11, 12, 13,14,15,29,30,31,32,33,47,48,49,50,51,65,66,67,68,69,35,44,53 } },
         { PadType.LevelSelect, new List<int> { 0,66,67,68 } },
         { PadType.Armory, new List<int> { 57,58,59,66,67,68 } },
-        { PadType.Option, new List<int> { 57,58,59,66,67,68 } }
+        { PadType.Option, new List<int> { 57,58,59,66,67,68,19,20,24,25 } }
     };
     
     // 각 PadType마다 묶어서 눌려야 하는 버튼 그룹들
@@ -101,7 +101,9 @@ public class DynamicButtonController : MonoBehaviour
             new List<List<int>>
             {
                 
-                new List<int> { 57,58,59,66,67,68}
+                new List<int> { 57,58,59,66,67,68},
+                new List<int> { 19,20},
+                new List<int> { 24,25}
             }
         }
         // 필요 시 다른 PadType도 추가
@@ -110,6 +112,8 @@ public class DynamicButtonController : MonoBehaviour
     
     
     private PadType _currentPadType = PadType.Nothing;
+
+    public AudioClip pushButtonSfx;
     
     private void Awake()
     {
@@ -167,7 +171,7 @@ public class DynamicButtonController : MonoBehaviour
     
     public void PressedButton(int buttonIdx)//실제 버튼에 따른 상호작용
     {
-        
+        SoundManager.Instance.PlaySound(pushButtonSfx);
         switch (_currentPadType)
         {
             case PadType.Nothing:
@@ -213,12 +217,12 @@ public class DynamicButtonController : MonoBehaviour
                 {
                     if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.Armory)//아머리 상태에서라면
                     {
-                        //ArmoryScript.instance.CloseArmory();
+                        ArmoryScript.instance.CloseArmory();
                         
                     }
                     else if(DisplayControl.Instance.CurrentPanelType==DisplayControl.PanelType.Tutorial)
                     {
-                        //closetutorial
+                        ControlCenter.Instance.CloseTutorial();
                     }
                     GameManager.instance.SetState(GameManager.GameState.WaitingToStart);
                     ControlCenter.Instance.DefualtUIOn();
@@ -295,6 +299,7 @@ public class DynamicButtonController : MonoBehaviour
                     }
                     else if(DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.DataDeleteConfirm) //데이터 삭제 수락 
                     {
+                        ControlCenter.Instance.ConfirmDeleteData();
                         //데이터 삭제해야함
                     }
                     else if (DisplayControl.Instance.CurrentPanelType == DisplayControl.PanelType.LogoutConfirm)//로그아웃 수락
@@ -333,7 +338,14 @@ public class DynamicButtonController : MonoBehaviour
                 {
                     ControlCenter.Instance.DefualtUIOn();
                 }
-                
+                else if (buttonIdx == 19 || buttonIdx == 20)//끄기
+                {
+                    SoundManager.Instance.VolumeOnOff(false);
+                }
+                else if (buttonIdx == 24 || buttonIdx == 25)//켜기
+                {
+                    SoundManager.Instance.VolumeOnOff(true);
+                }
 
                 break;
             }

@@ -79,6 +79,7 @@ public class SaveManager : MonoBehaviour
         if (_currentDataIdx < 0 || _currentDataIdx >= _gameSave.slots.Length)
             return;
 
+        
         _gameSave.slots[_currentDataIdx] = data;
         SaveGame();
     }
@@ -86,11 +87,13 @@ public class SaveManager : MonoBehaviour
     // 특정 슬롯 초기화
     public void InitPlayerData(int slotIndex)
     {
+        Debug.Log(slotIndex+"데이터초기화");
         if (slotIndex < 0 || slotIndex >= _gameSave.slots.Length)
             return;
 
         _gameSave.slots[slotIndex] = new PlayerData();
         _gameSave.slots[slotIndex].DataInitialization();
+      
         SaveGame();
     }
     

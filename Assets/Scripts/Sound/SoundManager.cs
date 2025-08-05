@@ -1,11 +1,18 @@
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager Instance { get; private set; }
 
     [Header("Audio Source Settings")]
+    [SerializeField]
     private AudioSource _audioSource; // 복제용 AudioSource (소리 출력용 프리팹)
+    [SerializeField]
+    private AudioSource _backgroundAudioSource; // 복제용 AudioSource (소리 출력용 프리팹)
+    public Image offImage;
+    public Image onImage;
     
     private void Awake()
     {
@@ -16,10 +23,11 @@ public class SoundManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+      
+        VolumeOnOff(true);
     }
 
-    public void PlaySound(AudioClip clip, float volume = 1f)
+    public void PlaySound(AudioClip clip,float volume = 1.0f)
     {
         if (_audioSource == null)
         {
@@ -28,8 +36,66 @@ public class SoundManager : MonoBehaviour
 
         // 동적으로 AudioSource 생성
         
-        _audioSource.PlayOneShot(clip, volume);
+        _audioSource.PlayOneShot(clip, _audioSource.volume*volume);
 
         // clip 길이 후 자동 파괴
     }
+    
+    public void StopSound()
+    {
+        if (_audioSource.isPlaying)
+        {
+            // 현재 재생중인 사운드를 페이드아웃
+            _audioSource.DOFade(0f, 0.5f)
+                .OnComplete(() =>
+                {
+                    _audioSource.Stop();      // 재생 종료
+                    _audioSource.volume = 1f; // 볼륨 초기화
+                });
+        }
+    }
+    
+
+    public void VolumeOnOff(bool isOn)
+    {
+        _audioSource.volume = isOn ? 1f : 0f;
+        _backgroundAudioSource.volume = isOn ? 0f : 1f;
+        if (isOn)
+        {
+            onImage.enabled = true;
+            offImage.enabled = false;
+        }
+        else
+        {
+            onImage.enabled = false;
+            offImage.enabled = true;
+        }
+    }
+    
+    public void PlayBackGroundSound(AudioClip clip)
+    {
+        if (_backgroundAudioSource == null)
+        {
+            _backgroundAudioSource = GetComponent<AudioSource>();
+        }
+
+        // 동적으로 AudioSource 생성
+        if (_backgroundAudioSource.isPlaying)
+        {
+            // 현재 재생중인 사운드를 페이드아웃
+            _backgroundAudioSource.DOFade(0f, 0.5f)
+                .OnComplete(() =>
+                {
+                    _backgroundAudioSource.Stop();      // 재생 종료
+                    _backgroundAudioSource.PlayOneShot(clip);
+                });
+        }
+        else
+        {
+            _backgroundAudioSource.PlayOneShot(clip);
+        }
+        
+    }
+   
+    
 }

@@ -125,6 +125,7 @@ MonoBehaviour:
   explosionForce: 150
   explosionRadius: 2
   upwardsModifier: 0.2
+  brokenSfx: {fileID: 8300000, guid: 196cd9364bcad9a47a9a4e7db2b488f4, type: 3}
 --- !u!54 &4895156335728343249
 Rigidbody:
   m_ObjectHideFlags: 0

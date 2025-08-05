@@ -119,6 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd2a9344c5b9a53419b14464f1ad49ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  burstStartSfx: {fileID: 8300000, guid: 7299a812dc8a88a449d53d63b4211f32, type: 3}
 --- !u!54 &6211856141141985768
 Rigidbody:
   m_ObjectHideFlags: 0

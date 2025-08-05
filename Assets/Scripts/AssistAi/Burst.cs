@@ -4,9 +4,14 @@ using UnityEngine;
 
 public class Burst : MonoBehaviour
 {
+    
+    public AudioClip burstStartSfx;
+    
+    
     private void Start()
     {
         transform.localScale = Vector3.zero;
+        SoundManager.Instance.PlaySound(burstStartSfx);
         StartCoroutine(GrowAndDestroy());
     }
 

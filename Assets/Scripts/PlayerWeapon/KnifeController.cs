@@ -37,9 +37,7 @@ public class KnifeController : MonoBehaviour
     private void Update()
     {
         
-        // _lastPosition = transform.position;
         
-        DialogueText.Instance.PrintDebug(currentSpeed.ToString());
 
     }
 
@@ -71,6 +69,7 @@ public class KnifeController : MonoBehaviour
 
                 DOVirtual.DelayedCall(0.05f, () =>
                 {
+                    SoundManager.Instance.PlaySound(GameManager.instance.knifeSlashSfx,0.2f);
                     GameObject hit = Instantiate(hitEffect, gameObject.transform.position, hitRotation);
                  
                     hit.transform.localScale = Vector3.zero;

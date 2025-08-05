@@ -9,6 +9,8 @@ public class ArmoryScript : MonoBehaviour
 {
     public static ArmoryScript instance { get; private set; }
 
+    public AudioClip openArmorySfx;
+    public AudioClip closeArmorySfx;
 
     [Header("현재 소유한 무기종류")] public List<WeaponData> longSwords;
     public List<WeaponData> shortSwords;
@@ -74,7 +76,7 @@ public class ArmoryScript : MonoBehaviour
             Debug.LogError("MRUK Room 정보를 찾을 수 없습니다.");
             return;
         }
-
+        SoundManager.Instance.PlaySound(openArmorySfx); //무기고 열리는소리
         List<Vector3> wallCenters = new List<Vector3>();
         foreach (var anchor in room.Anchors)
         {
@@ -190,6 +192,8 @@ public class ArmoryScript : MonoBehaviour
         {
             Destroy(temp);
         }
+        
+        SoundManager.Instance.PlaySound(closeArmorySfx); //무기고 닫히는 소리 
     }
 
     public void ArmoryUpdateAsSave(PlayerData Data)
