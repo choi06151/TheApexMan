@@ -83,7 +83,7 @@ public class Enemy1 : BaseObject
         _states[(int)Enemy1State.Die] = new E1DieState();
 
         _stateMachine = new StateMachine<Enemy1>();
-        _stateMachine.SetUp(this, _states[(int)Enemy1State.Idle]);
+        _stateMachine.SetUp(this, _states[(int)Enemy1State.Walk]);
     }
 
     public override void Updated()

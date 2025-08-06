@@ -3287,7 +3287,6 @@ GameObject:
   - component: {fileID: 287332661125055123}
   - component: {fileID: 6249210379467126943}
   - component: {fileID: 2249381721884020525}
-  - component: {fileID: 4195306208393378204}
   - component: {fileID: 8579966758555176358}
   m_Layer: 7
   m_Name: Enemy5-SKM_SciFiTrooperGirlV2
@@ -3400,33 +3399,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _data: {fileID: 11400000, guid: 010a66a1daed79648897f091cb2424f7, type: 2}
   _handlerTransform: {fileID: 2538413995192281392}
---- !u!54 &4195306208393378204
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7952342373064420668}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!114 &8579966758555176358
 MonoBehaviour:
   m_ObjectHideFlags: 0
