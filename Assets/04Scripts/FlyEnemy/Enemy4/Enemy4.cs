@@ -20,12 +20,14 @@ public class Enemy4 : BaseObject
     private GameObject _target;
     private E4ExplosionHandler _explosionHandler;
     private E4DamageHandler _damageHandler;
+    private E4SoundHandler _soundHandler;
 
     public Transform HandlerTransform => _handlerTransform;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public GameObject Target => _target;
     public E4ExplosionHandler ExplosionHandler => _explosionHandler;
     public E4DamageHandler DamageHandler => _damageHandler;
+    public E4SoundHandler SoundHandler => _soundHandler;
 
     protected override void Awake()
     {
@@ -33,6 +35,7 @@ public class Enemy4 : BaseObject
 
         _explosionHandler = _handlerTransform.GetComponent<E4ExplosionHandler>();
         _damageHandler = _handlerTransform.GetComponent<E4DamageHandler>();
+        _soundHandler = _handlerTransform.GetComponent<E4SoundHandler>();
 
         _explosionHandler.Initialize(_data.ExplosionPrefab);
         _damageHandler.Initialize(this, _data.MaxHealth);

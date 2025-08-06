@@ -135,6 +135,7 @@ public class B1Phaze1KneelShootState : State<Boss1>
             _direction = (to - from).normalized;
             _distance = Vector3.Distance(from, to);
 
+            enemy.SoundHandler.PlayShootSound();
             enemy.Animator.Play("KneelShoot", 0, 0f);
             ParingMaker.instance.SpawnBulletParing(_parringExistTime, enemy.gameObject, _midPoint, _distance, _direction);
 
@@ -149,7 +150,6 @@ public class B1Phaze1KneelShootState : State<Boss1>
         {
             enemy.ShootHandler.SpawnBullet(0.1f, _midPoint, _distance, _direction);
             _curShootCount++;
-
             _curTime = 0f;
             _step = PhaseStep.Aim;
         }

@@ -17,6 +17,8 @@ public class E6WalkState : State<Enemy6>
     public override void Enter(Enemy6 enemy)
     {
         Debug.Log("WalkState");
+        enemy.SoundHandler.MoveBGM();
+
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;

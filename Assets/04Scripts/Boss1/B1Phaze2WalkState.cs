@@ -16,6 +16,8 @@ public class B1Phaze2WalkState : State<Boss1>
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("WalkState2");
+        enemy.SoundHandler.Phaze2MoveBGM();
+
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.speed = _walkSpeed;
         enemy.NavMeshAgent.SetDestination(enemy.Target.transform.position);

@@ -21,6 +21,8 @@ public class E1WalkState : State<Enemy1>
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _walkSpeed;
+
+        enemy.SoundHandler.MoveBGM();
     }
 
     public override void Execute(Enemy1 enemy)

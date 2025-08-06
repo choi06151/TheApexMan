@@ -18,6 +18,8 @@ public class E6AttackStanceState : State<Enemy6>
     public override void Enter(Enemy6 enemy)
     {
         Debug.Log("AttackStanceState");
+        enemy.SoundHandler.StopBGM();
+
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;

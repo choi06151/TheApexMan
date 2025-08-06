@@ -17,6 +17,7 @@ public class E1DieState : State<Enemy1>
     {
         Debug.Log("B2DieState");
         enemy.DamageHandler.ResetIsDamaged();
+        enemy.SoundHandler.StopBGM();
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.NavMeshAgent.velocity = Vector3.zero;

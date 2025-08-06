@@ -22,6 +22,8 @@ public class E1AttackStanceState : State<Enemy1>
         enemy.NavMeshAgent.updatePosition = true;
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _attackStanceSpeed;
+
+        enemy.SoundHandler.StopBGM();
     }
 
     public override void Execute(Enemy1 enemy)

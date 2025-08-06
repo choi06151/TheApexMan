@@ -47,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e1Clone = Instantiate(_enemy1Prefab);
-        WarningMaker.Instance.NotifyWarning(e1Clone);
+        //WarningMaker.Instance.NotifyWarning(e1Clone);
         if (isTester)
         {
             e1Clone.transform.position = _spawnPositions[posNum].position;
@@ -77,7 +77,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e2Clone = Instantiate(_enemy2Prefab);
-        WarningMaker.Instance.NotifyWarning(e2Clone);
+        //WarningMaker.Instance.NotifyWarning(e2Clone);
 
         if (isTester)
         {
@@ -139,7 +139,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e4Clone = Instantiate(_enemy4Prefab);
-        WarningMaker.Instance.NotifyWarning(e4Clone);
+        //WarningMaker.Instance.NotifyWarning(e4Clone);
         if (isTester)
         {
             e4Clone.transform.position = _spawnPositions[posNum].position ;
@@ -168,7 +168,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e5Clone = Instantiate(_enemy5Prefab);
-        WarningMaker.Instance.NotifyWarning(e5Clone);
+        //WarningMaker.Instance.NotifyWarning(e5Clone);
         if (isTester)
         {
             e5Clone.transform.position = _spawnPositions[posNum].position ;
@@ -203,7 +203,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e6Clone = Instantiate(_enemy6Prefab);
-        WarningMaker.Instance.NotifyWarning(e6Clone);
+        //WarningMaker.Instance.NotifyWarning(e6Clone);
         if (isTester)
         {
             e6Clone.transform.position = _spawnPositions[posNum].position ;
@@ -238,7 +238,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject b1Clone = Instantiate(_boss1Prefab);
-        WarningMaker.Instance.NotifyWarning(b1Clone);
+        //WarningMaker.Instance.NotifyWarning(b1Clone);
         if (isTester)
         {
             b1Clone.transform.position = _spawnPositions[posNum].position;
@@ -270,7 +270,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject b2Clone = Instantiate(_boss2Prefab);
-        WarningMaker.Instance.NotifyWarning(b2Clone);
+        //WarningMaker.Instance.NotifyWarning(b2Clone);
         if (isTester)
         {
             b2Clone.transform.position = _spawnPositions[posNum].position;

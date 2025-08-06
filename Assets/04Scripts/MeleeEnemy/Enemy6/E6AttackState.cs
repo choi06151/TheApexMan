@@ -52,6 +52,7 @@ public class E6AttackState : State<Enemy6>
         Debug.Log("E6 AttackState");
 
         enemy.StunHandler.StopStun();
+        enemy.SoundHandler.StopBGM();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
@@ -143,6 +144,7 @@ public class E6AttackState : State<Enemy6>
             _step = Step.Attack;
             _curTime = 0f;
 
+            enemy.SoundHandler.PlayAttackSound(_randomAttackIndex);
             enemy.Animator.SetFloat("moveSpeed", 0f);
             enemy.Animator.SetTrigger("doAttack");         
         }
