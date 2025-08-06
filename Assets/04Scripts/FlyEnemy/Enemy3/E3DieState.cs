@@ -82,7 +82,8 @@ public class E3DieState : State<Enemy3>
                 break;
 
             case Step.Done:
-                enemy.ExplosionHandler.ExecuteExplosion();               
+                enemy.ExplosionHandler.ExecuteExplosion();   
+                enemy.gameObject.SetActive(false);
                 break;
         }
     }
