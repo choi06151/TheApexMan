@@ -37,7 +37,6 @@ public class E4VibrateBeforeAttackState : State<Enemy4>
     {
         Debug.Log("Enter E4VibrateBeforeAttackState");
 
-        enemy.SoundHandler.RunBGM();
         _step = Step.VibrateMove;
         _timer = 0f;
         _cumulativeMoveOffset = Vector3.zero;
