@@ -9,6 +9,8 @@ public class PlayerParingDetecter : MonoBehaviour
     public GameObject successVfx;
     public Transform handler;
     private IStunable Istunable;
+    public IDamageable Damageable=>Idamageable;
+    
     private IDamageable Idamageable;
     private IJudgeAttackable iJudgeAttackable;
     // Start is called before the first frame update
@@ -55,7 +57,7 @@ public class PlayerParingDetecter : MonoBehaviour
             }
             
             // 패링 성공 처리
-            Idamageable.GetDamaged(10);
+            Idamageable.GetDamaged(0.1f);
             PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
                 WatchController.WatchType.LeftWatch, gameObject);
 

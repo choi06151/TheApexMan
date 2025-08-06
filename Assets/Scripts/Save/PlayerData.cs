@@ -57,6 +57,7 @@ public class PlayerData
         {
             clearedStages.Add(new ClearedStageEntry { difficulty = difficulty, stage = stage });
         }
+        
     }
 
     // 최대 스테이지 반환

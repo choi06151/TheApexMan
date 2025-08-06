@@ -37,7 +37,16 @@ public class DataSelectInteracter : MonoBehaviour
             _dfficultyBar[j+2].fillAmount=data.GetClearedStage(GameManager.GameDifficulty.Hard)*0.115f;
             
             _collectedText[i].text = "모은 무기 개수 :" + data.GetCollectedWeaponAmount();
-            _playTimeText[i].text = "누적 플레이 시간 : " + data.GetAllPlayTime();
+            float playTime = data.GetAllPlayTime(); // 예: 3723.5초
+            System.TimeSpan timeSpan = System.TimeSpan.FromSeconds(playTime);
+
+            _playTimeText[i].text = string.Format(
+                "누적 플레이 시간 : {0:D2}:{1:D2}:{2:D2}",
+                timeSpan.Hours,
+                timeSpan.Minutes,
+                timeSpan.Seconds
+            );
+
 
             
         }

@@ -7,12 +7,12 @@ public class HandUIAttackStat : MonoBehaviour
 {
     public PlayerStatus.WeaponType textType;
     public WatchController.WatchType handLocation;
-    private TextMeshProUGUI text;
+    public TextMeshProUGUI text;
     
     // Start is called before the first frame update
     void Start()
     {
-        text=GetComponent<TextMeshProUGUI>();
+        
         
     }
 
@@ -24,6 +24,17 @@ public class HandUIAttackStat : MonoBehaviour
 
     public void UpdateText()
     {
+
+        if (text == null)
+        {
+            Debug.Log(textType);
+            Debug.Log(handLocation);
+            Debug.Log("존재하지안습니다");
+        }
+        else
+        {
+            Debug.Log("업데이트 완료");
+        }
         text.text="Attack:"+PlayerStatus.instance.GetCaledDamage(handLocation, textType);
     }
 }

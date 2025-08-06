@@ -64,7 +64,11 @@ public class EnemySpawner : MonoBehaviour
             agent.enabled = false;
    
             Enemy1 enemy1 = e1Clone.GetComponent<Enemy1>();
-            enemy1.Initialize(_player, _difficultyController.GetEnemy1Data()); // AI 본격 시작
+            
+            DOVirtual.DelayedCall(2.5f, () =>
+            {
+                enemy1.Initialize(_player, _difficultyController.GetEnemy1Data()); 
+            });
         }     
     }
 
@@ -91,7 +95,13 @@ public class EnemySpawner : MonoBehaviour
             agent.enabled = false;
 
             Enemy2 enemy2 = e2Clone.GetComponent<Enemy2>();
-            enemy2.Initialize(_player);
+            
+            DOVirtual.DelayedCall(2.5f, () =>
+            {
+                enemy2.Initialize(_player);
+            });
+            
+           
         }
         
         
@@ -118,6 +128,7 @@ public class EnemySpawner : MonoBehaviour
             agent.enabled = false;
 
      
+            
             Enemy3 enemy3 = e3Clone.GetComponent<Enemy3>();
             enemy3.Initialize(_player);
         }
@@ -175,7 +186,13 @@ public class EnemySpawner : MonoBehaviour
 
      
             Enemy1 enemy5 = e5Clone.GetComponent<Enemy1>();
-            enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
+            
+            DOVirtual.DelayedCall(2.5f, () =>
+            {
+                enemy5.Initialize(_player, _difficultyController.GetEnemy5Data());
+            });
+            
+            
         }
         
 
@@ -203,8 +220,13 @@ public class EnemySpawner : MonoBehaviour
             agent.enabled = false;
 
      
+            
+            
             Enemy6 enemy6 = e6Clone.GetComponent<Enemy6>();
-            enemy6.Initialize(_player);
+            DOVirtual.DelayedCall(2.5f, () =>
+            {
+                enemy6.Initialize(_player);
+            });
         }
 
      
@@ -234,7 +256,13 @@ public class EnemySpawner : MonoBehaviour
 
      
             Boss1 boss1 = b1Clone.GetComponent<Boss1>();
-            boss1.Initialize(_player);
+            
+            DOVirtual.DelayedCall(2.5f, () =>
+            {
+                boss1.Initialize(_player);
+            });
+            
+            
         }
     }
     private void SpawnBoss2AtRandomSpawnPosition(bool isTester = true)
@@ -260,8 +288,11 @@ public class EnemySpawner : MonoBehaviour
 
 
             Boss2 boss2 = b2Clone.GetComponent<Boss2>();
-            boss2.Initialize(_player);
-
+           
+            DOVirtual.DelayedCall(2.5f, () =>
+            {
+                boss2.Initialize(_player);
+            });
 
         }
     }

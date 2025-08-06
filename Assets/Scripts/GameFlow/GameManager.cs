@@ -128,7 +128,9 @@ public class GameManager : MonoBehaviour
     
     private bool _isDataSelected = false;
     private float _dataPlaytime = 0;
-   
+    private float _previousDataPlaytime = 0;
+    private bool _isFirstDataSelected = false;
+    public bool isFirstDataSelected => _isFirstDataSelected;
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -150,8 +152,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
        
-        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        SetState(GameState.WaitingToStart);
+        HandStatusDetectScript.instance.SwitchIsMakeAble(true);
+        //SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
@@ -272,6 +274,12 @@ public class GameManager : MonoBehaviour
         {
             case 1:
             {
+                if (_isFirstDataSelected)
+                {
+                  
+                    
+                }
+                
                 FindWallAndBroker.Instance.BreakWall();
                 break;
             }
@@ -286,10 +294,15 @@ public class GameManager : MonoBehaviour
             }
             case 4:
             {
+                if(_isFirstDataSelected)
+                    DialogueText.Instance.ShowDialogue(65);
+                
                 break;
             }
             case 5:
             {
+                if(_isFirstDataSelected)
+                    DialogueText.Instance.ShowDialogue(70);
                 FindWallAndBroker.Instance.BreakWall();
                 FindWallAndBroker.Instance.BreakWall();
                 break;
@@ -450,10 +463,9 @@ public class GameManager : MonoBehaviour
         OnBarrier();
         
         //각 스테이지가 끝날대마다 저장 
-        GetStageEndReward();
-         
-        
-        
+       
+        currentplayerData.UpdateClearedStage(_currentDifficulty,currentStage); //현재까지 클리어한 데이터 저장 
+        DataRecordMiddle();
         
         if (currentStage < maxStage)
         {
@@ -465,9 +477,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void GetStageEndReward()
+    private void GetStageEndReward() //종료 라운드에 따른 아이템 획득 
     {
-        if (currentStage == 5) // 무기 획득 
+        List<WeaponData> getWeapons = new List<WeaponData>();
+            
+        
+        if (currentStage >= 5) // 무기 획득 
         {
             switch (_currentDifficulty)
             {
@@ -475,35 +490,59 @@ public class GameManager : MonoBehaviour
                     
                     break;
                 case GameDifficulty.Normal:
-                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Short2"));
-                    currentplayerData.GetNewWeapon("Short2");
-                    break;
+                    if (!currentplayerData.CheckIsCollected("short2"))
+                    {
+                        getWeapons.Add(ArmoryScript.instance.GetWeaponDatainDB("Short2"));
+                        //rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Short2"));
+                        currentplayerData.GetNewWeapon("Short2");
+                        
+                    }break;
                 case GameDifficulty.Hard:
-                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Short3"));
-                    currentplayerData.GetNewWeapon("Short3");
+                    if (!currentplayerData.CheckIsCollected("short3"))
+                    {
+                        getWeapons.Add(ArmoryScript.instance.GetWeaponDatainDB("Short3"));
+                        //rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Short3"));
+                        currentplayerData.GetNewWeapon("Short3");
+                    }
                     break;
             }
         }
-        else if (currentStage == 7)
+        
+        if (currentStage >= 7)
         {
             switch (_currentDifficulty)
             {
                 case GameDifficulty.Easy:
-                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long2"));
-                    currentplayerData.GetNewWeapon("Long2");
+                    if (!currentplayerData.CheckIsCollected("Long2"))
+                    {
+                        getWeapons.Add(ArmoryScript.instance.GetWeaponDatainDB("Long2"));
+                        //rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long2"));
+                        currentplayerData.GetNewWeapon("Long2");
+                    }
+
                     break;
                 case GameDifficulty.Normal:
-                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long3"));
-                    currentplayerData.GetNewWeapon("Long3");
+                    if (!currentplayerData.CheckIsCollected("Long3"))
+                    {
+                        getWeapons.Add(ArmoryScript.instance.GetWeaponDatainDB("Long3"));
+                        //rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long3"));
+                        currentplayerData.GetNewWeapon("Long3");
+                    }
+
                     break;
                 case GameDifficulty.Hard:
-                    rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long4"));
-                    currentplayerData.GetNewWeapon("Long4");
+                    if (!currentplayerData.CheckIsCollected("Long4"))
+                    {
+                        getWeapons.Add(ArmoryScript.instance.GetWeaponDatainDB("Long4"));
+                        //rewardUI.ShowReward(ArmoryScript.instance.GetWeaponDatainDB("Long4"));
+                        currentplayerData.GetNewWeapon("Long4");
+                    }
+
                     break;
             }
         }
         
-        
+        rewardUI.ShowRewards(getWeapons);
         
         
         currentplayerData.UpdateClearedStage(_currentDifficulty,currentStage-1);
@@ -529,6 +568,7 @@ public class GameManager : MonoBehaviour
     {
         WatchController.Instance.SetCanOnHandStatusAll(false);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
+        
         SetEndUI(true);
         // 최종 게임 종료 처리
     }
@@ -578,6 +618,14 @@ public class GameManager : MonoBehaviour
     public void SetEndUI(bool isSuccess)
     {
         Instantiate(AssistAIController.Instance.gameEndClearer);//적들 다 클리어 
+        
+        
+        
+        
+        GetStageEndReward();
+        
+        
+        
         
         if (isSuccess)//성공이라면
         {
@@ -740,6 +788,7 @@ public class GameManager : MonoBehaviour
         currentplayerData = targetData;
         if (currentplayerData.allPlayTime == 0)//최초 데이터 접속임
         {
+            _isFirstDataSelected = true;
             currentplayerData.GetNewWeapon("Short1");
             currentplayerData.GetNewWeapon("Long1");
             currentplayerData.GetNewWeapon("ThrowObject1");
@@ -753,8 +802,49 @@ public class GameManager : MonoBehaviour
     public void DataUseEnd()
     {
         _isDataSelected = false;
-        currentplayerData.allPlayTime += _dataPlaytime;
+        if (_previousDataPlaytime != 0)//이미 기록 된 적이 있다면 
+        {
+            currentplayerData.allPlayTime +=_dataPlaytime-_previousDataPlaytime; // 차이값만 더함
+        }
+        else // 새로 기록이라면 
+        {
+            currentplayerData.allPlayTime +=_dataPlaytime;
+            _previousDataPlaytime = _dataPlaytime;
+        }
         
         SaveManager.Instance.SavePlayerData(currentplayerData);
     }
+
+    public void DataRecordMiddle()
+    {
+        
+
+        if (_previousDataPlaytime != 0)//이미 기록 된 적이 있다면 
+        {
+            currentplayerData.allPlayTime +=_dataPlaytime-_previousDataPlaytime; // 차이값만 더함
+        }
+        else // 새로 기록이라면 
+        {
+            currentplayerData.allPlayTime +=_dataPlaytime;
+            _previousDataPlaytime = _dataPlaytime;
+        }
+        
+        SaveManager.Instance.SavePlayerData(currentplayerData);
+    }
+
+    public void GetFirstItemReward()
+    {
+        //처음 시도하는 전투네 내가 기본 무기를 줄게  
+        List<WeaponData> getLists = new List<WeaponData>();
+        getLists.Add(ArmoryScript.instance.GetWeaponDatainDB("Short1"));
+        getLists.Add(ArmoryScript.instance.GetWeaponDatainDB("Long1"));
+        getLists.Add(ArmoryScript.instance.GetWeaponDatainDB("ThrowObject1"));
+        rewardUI.ShowRewards(getLists);
+        
+        
+        
+    }
+    
+    
+    
 }

@@ -84,21 +84,28 @@ public class ParingMaker : MonoBehaviour
     {
         if (caller == null || circleParingPrefab == null) return;
 
-        Transform cam = Camera.main.transform;
+        Transform enemy = caller.transform;
 
-        // ✅ 카메라에서 caller까지 방향
-        Vector3 toCallerDir = (caller.transform.position - cam.position).normalized;
+        // ✅ caller 기준 위치 (SwordParing처럼 앞/위 + 로컬 오프셋)
+        Vector3 forward = enemy.forward;
+        Vector3 up = enemy.up;
+        float forwardDistance = 0.35f;
 
-        // ✅ 카메라와 caller 사이 중간 위치 (Z 보정 포함)
-        Vector3 midPoint = cam.position + toCallerDir * 2.0f + Vector3.up * 0.2f+ offset;
+        // 로컬 offset 적용
+        Vector3 localOffset = enemy.TransformDirection(offset);
 
-        // 🔹 프리팹 생성
-        GameObject circle = Instantiate(circleParingPrefab, midPoint, Quaternion.identity);
+        Vector3 spawnPos = enemy.position 
+                           + forward * forwardDistance 
+                           + up * 1.0f 
+                           + localOffset;
 
-        // 🔹 caller 방향 바라보게 + X축 90도 회전 + Z축 고정
-        Quaternion lookRotation = Quaternion.LookRotation(caller.transform.position - midPoint);
+        // 🔹 circle 생성
+        GameObject circle = Instantiate(circleParingPrefab, spawnPos, Quaternion.identity);
+
+        // 🔹 caller 방향 바라보게 + X축 90도 회전
+        Quaternion lookRotation = Quaternion.LookRotation(-forward);  // Sword처럼 caller 뒤쪽 바라보기
         Vector3 euler = lookRotation.eulerAngles;
-        euler.x = 90f;   // 수직 회전 고정
+        euler.x = 90f; // 원판이 수평으로 보이게
         circle.transform.rotation = Quaternion.Euler(euler);
 
         // 🔹 ShrinkOverTime 호출

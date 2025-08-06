@@ -15,7 +15,8 @@ public class WatchController : MonoBehaviour
 
     private List<(ChipCreator.ChipType chipType, WatchType watchType)> _collectedChips
         = new List<(ChipCreator.ChipType, WatchType)>();
-    List<HandUIAttackStat> UILists = new List<HandUIAttackStat>();
+    
+    [SerializeField]private List<HandUIAttackStat> UILists = new List<HandUIAttackStat>();
     [SerializeField] private List<WatchIndicator> _watchIndicators = new List<WatchIndicator>();
 
     private void Awake()
@@ -33,7 +34,7 @@ public class WatchController : MonoBehaviour
     void Start()
     {
  
-        UILists = new List<HandUIAttackStat>(FindObjectsOfType<HandUIAttackStat>());
+       // UILists = new List<HandUIAttackStat>(FindObjectsOfType<HandUIAttackStat>());
 
     }
 

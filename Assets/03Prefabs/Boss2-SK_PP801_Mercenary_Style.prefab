@@ -21761,6 +21761,7 @@ GameObject:
   - component: {fileID: 6061257160146074564}
   - component: {fileID: 88732616801321931}
   - component: {fileID: 5217929740472695093}
+  - component: {fileID: 3989582793780710666}
   m_Layer: 3
   m_Name: Sword
   m_TagString: Untagged
@@ -21871,8 +21872,34 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.027814392, y: 0.11682448, z: 1.0792686}
+  m_Size: {x: 0.027814392, y: 0.1, z: 1.0792686}
   m_Center: {x: 0.00000050638175, y: -0.005891011, z: 0.33912873}
+--- !u!114 &3989582793780710666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9034967106634794797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae77eea601df214c945999d7df2c5ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sphereRadius: 0.25
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  drawRuntimeSpheres: 0
+  sphereSteps: 20
+  sphereLifetime: 0.2
+  debugMaterial: {fileID: 6071763957209451253, guid: 3617665d3ed413a47868a365a69b839e,
+    type: 3}
+  xOffset: 0.15
+  paringSuccessVfx: {fileID: 3630950076977652491, guid: d0ee11761a4137645a9a1b0bd1ea7e53,
+    type: 3}
+  paringSuccessSfx: {fileID: 8300000, guid: dfe77b0662d798544b858921f56b9ba6, type: 3}
+  playerParingDetecter: {fileID: 88732616801321931}
 --- !u!1 &9088204445532854316
 GameObject:
   m_ObjectHideFlags: 0

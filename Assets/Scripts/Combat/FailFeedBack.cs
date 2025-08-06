@@ -33,8 +33,11 @@ public class FailFeedBack : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            other.GetComponentInChildren<IStunable>().ParingSuccessed();
-           
+            var stunable = other.GetComponentInChildren<IStunable>();
+            if (stunable != null)
+            {
+                stunable.ParingSuccessed();
+            }
         }
     }
 }
