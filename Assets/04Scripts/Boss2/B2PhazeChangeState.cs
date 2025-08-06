@@ -15,6 +15,7 @@ public class B2PhazeChangeState : State<Boss2>
     public override void Enter(Boss2 enemy)
     {
         Debug.Log("B2PhazeChange");
+        enemy.SoundHandler.StopBGM();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.ResetPath();

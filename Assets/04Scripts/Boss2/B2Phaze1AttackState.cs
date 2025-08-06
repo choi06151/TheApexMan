@@ -44,6 +44,7 @@ public class B2Phaze1AttackState : State<Boss2>
     public override void Enter(Boss2 enemy)
     {
         Debug.Log("B2Phaze1AttackState");
+        enemy.SoundHandler.StopBGM();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.ResetPath();
@@ -93,6 +94,7 @@ public class B2Phaze1AttackState : State<Boss2>
                 {
                     _step = PhaseStep.WaitAttack;
                     _curTime = 0f;
+                    enemy.SoundHandler.Phaze1AttackSound();
                     ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
                 }
                 break;

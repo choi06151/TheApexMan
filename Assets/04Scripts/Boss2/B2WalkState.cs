@@ -25,6 +25,7 @@ public class B2WalkState : State<Boss2>
     public override void Enter(Boss2 enemy)
     {
         Debug.Log("WalkState");
+        enemy.SoundHandler.MoveBGM();
 
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.ResetPath();
