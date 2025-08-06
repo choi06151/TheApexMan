@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class B1SoundHandler : MonoBehaviour
 {
-    [Header("ÇÑ ¹ø¸¸ Àç»ıµÇ´Â ¼Ò¸®")]
+    [Header("í•œ ë²ˆë§Œ ì¬ìƒë˜ëŠ” ì†Œë¦¬")]
     [SerializeField] private AudioClip _shootClip;
 
     [SerializeField] private AudioClip _attack0Clip;
@@ -16,14 +16,14 @@ public class B1SoundHandler : MonoBehaviour
     [SerializeField] private AudioClip _jumpSwing0Clip;
     [SerializeField] private AudioClip _jumpSwing1Clip;
 
-    [Header("Ç×»ó Àç»ıµÇ´Â ±âº» ¼Ò¸®")]
+    [Header("í•­ìƒ ì¬ìƒë˜ëŠ” ê¸°ë³¸ ì†Œë¦¬")]
     [SerializeField] private AudioClip _p1WalkClip;
     [SerializeField] private AudioClip _p2WalkClip;
 
-    [Header("Trigger AudioSource ÄÄÆ÷³ÍÆ®")]
+    [Header("Trigger AudioSource ì»´í¬ë„ŒíŠ¸")]
     [SerializeField] private AudioSource _audioSource;
 
-    [Header("BGM AudioSource ÄÄÆ÷³ÍÆ®")]
+    [Header("BGM AudioSource ì»´í¬ë„ŒíŠ¸")]
     [SerializeField] private AudioSource _ambientAudioSource;
 
     private void Awake()
@@ -93,7 +93,7 @@ public class B1SoundHandler : MonoBehaviour
     }
     private IEnumerator DelayedComboSound()
     {
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.7f);
         _audioSource.PlayOneShot(_jumpSwing1Clip);
     }
 
@@ -103,7 +103,7 @@ public class B1SoundHandler : MonoBehaviour
     }
     private IEnumerator DelayedAlbowComboSound()
     {
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(1f);
         _audioSource.PlayOneShot(_jumpSwing0Clip);
     }
 

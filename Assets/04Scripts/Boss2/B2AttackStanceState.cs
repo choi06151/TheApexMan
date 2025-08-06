@@ -29,6 +29,8 @@ public class B2AttackStanceState : State<Boss2>
     {
         Debug.Log("AttackStanceState");
 
+        enemy.SoundHandler.MoveBGM();
+
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.ResetPath();
         enemy.NavMeshAgent.velocity = Vector3.zero;
@@ -86,6 +88,7 @@ public class B2AttackStanceState : State<Boss2>
     {
         if (_curTime >= _moveTime)
         {
+            enemy.SoundHandler.StopBGM();
             _currentState = InternalState.Paused;
             _curTime = 0f;
             enemy.NavMeshAgent.ResetPath();
@@ -114,6 +117,7 @@ public class B2AttackStanceState : State<Boss2>
     {
         if (_curTime >= _pauseTime)
         {
+            enemy.SoundHandler.MoveBGM();
             _currentState = InternalState.Moving;
             _curTime = 0f;
             SetNewDestination(enemy);

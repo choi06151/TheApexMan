@@ -10,6 +10,7 @@ public class B1PhazeChangeState : State<Boss1>
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("B1PhazeChangeState");
+        enemy.SoundHandler.StopBGM();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;

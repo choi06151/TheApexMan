@@ -40,6 +40,7 @@ public class B2Phaze2AttackState : State<Boss2>
     public override void Enter(Boss2 enemy)
     {
         Debug.Log("B2Phaze2AttackState Enter");
+        enemy.SoundHandler.StopBGM();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.ResetPath();
@@ -84,6 +85,7 @@ public class B2Phaze2AttackState : State<Boss2>
 
                 _attackRot = Random.Range(-90, 90);
                 enemy.Animator.SetTrigger("doPhaze2Attack");
+                enemy.SoundHandler.Phaze2AttackSound();
                 ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attackRot, _attackAddPos);
                 enemy.WeaponParticleHandler.ResumeParticle();
                 _currentAttack++;
