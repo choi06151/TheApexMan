@@ -47,7 +47,7 @@ public class E3DamageHandler : MonoBehaviour, IDamageable, IHealthable
             return;
         }
 
-        if (!_isDead)
-            _isDamaged = true;
+        //if (!_isDead)
+        //    _isDamaged = true;
     }
 }

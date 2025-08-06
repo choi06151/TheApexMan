@@ -53,7 +53,7 @@ public class E2DamageHandler : MonoBehaviour, IDamageable, IHealthable
             return;
         }
 
-        if (!_avoidHandler.IsAvoid && !_isDead)
-            _isDamaged = true;
+        //if (!_avoidHandler.IsAvoid && !_isDead)
+        //    _isDamaged = true;
     }
 }

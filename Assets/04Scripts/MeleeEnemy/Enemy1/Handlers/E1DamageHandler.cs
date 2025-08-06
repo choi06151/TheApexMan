@@ -53,8 +53,8 @@ public class E1DamageHandler : MonoBehaviour, IDamageable, IHealthable
             _enemy.ChangeState(Enemy1State.Die);
             return;
         }
-        Debug.Log(_curHealth);
-        if (!_avoidHandler.IsAvoid && !_isDead)
-            _isDamaged = true;
+        //Debug.Log(_curHealth);
+        //if (!_avoidHandler.IsAvoid && !_isDead)
+        //    _isDamaged = true;
     }
 }

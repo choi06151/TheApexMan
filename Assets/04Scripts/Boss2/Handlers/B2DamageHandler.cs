@@ -62,7 +62,7 @@ public class B2DamageHandler : MonoBehaviour, IDamageable, IHealthable
             return;
         }
 
-        if (!_avoidHandler.IsAvoid)
-            _isDamaged = true;
+        //if (!_avoidHandler.IsAvoid)
+        //    _isDamaged = true;
     }
 }

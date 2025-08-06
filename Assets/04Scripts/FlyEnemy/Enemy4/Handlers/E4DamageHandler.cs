@@ -47,7 +47,7 @@ public class E4DamageHandler : MonoBehaviour, IDamageable, IHealthable
             return;
         }
 
-        if (!_isDead)
-            _isDamaged = true;
+        //if (!_isDead)
+        //    _isDamaged = true;
     }
 }
