@@ -139,7 +139,7 @@ public class EnemySpawner : MonoBehaviour
         int posNum = Random.Range(0, 4);
 
         GameObject e4Clone = Instantiate(_enemy4Prefab);
-        WarningMaker.Instance.NotifyWarning(e4Clone);
+        //WarningMaker.Instance.NotifyWarning(e4Clone);
         if (isTester)
         {
             e4Clone.transform.position = _spawnPositions[posNum].position ;
