@@ -34,7 +34,7 @@ public class WatchIndicator : MonoBehaviour
     public void GetChip(ChipCreator.ChipType InputChip) // 해당 특성 획득
     {
         SoundManager.Instance.PlaySound(getTraitChipSfx);//특성칩 획득 소리
-        
+        Debug.Log("칩획득하였음");
         _collectedChips.Add((InputChip));
         if (InputChip == ChipCreator.ChipType.LongSwordEnhancer)
         {
@@ -42,6 +42,7 @@ public class WatchIndicator : MonoBehaviour
             rightWatch.MakeChipList(InputChip);
             WatchController.Instance.GetNewChip(InputChip,true);
             WatchController.Instance.GetNewChip(InputChip,false);
+            GameManager.instance.chipCreator.RemoveSpawnedChips();
         }
         else if (watchType==WatchController.WatchType.LeftWatch) //만약 왼손이였다면 
         {

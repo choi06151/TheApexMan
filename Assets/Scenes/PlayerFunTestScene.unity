@@ -28126,7 +28126,7 @@ Transform:
   m_GameObject: {fileID: 112657490}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.72, y: -26.4, z: 0.41155568}
+  m_LocalPosition: {x: -22.73, y: -26.4, z: 0.41155568}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28230,7 +28230,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -28238,8 +28238,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -66127,7 +66127,7 @@ Transform:
   m_GameObject: {fileID: 268119321}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.57, y: -26.4, z: 9.92}
+  m_LocalPosition: {x: 15.13, y: -26.4, z: 14.78}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -66231,7 +66231,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -66239,8 +66239,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -82423,6 +82423,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 1
   handLocation: 0
+  text: {fileID: 339420629}
 --- !u!1 &339748716
 GameObject:
   m_ObjectHideFlags: 0
@@ -106909,6 +106910,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
   - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
   - {fileID: 11400000, guid: 155c7f157bc53bd48864c71cd858d386, type: 2}
+  - {fileID: 11400000, guid: 93543796385c9d74c90fb4c6c7b604a3, type: 2}
+  - {fileID: 11400000, guid: 93dbf15f1ee5b744f90305587156a3a2, type: 2}
+  - {fileID: 11400000, guid: 41ef618fbf5d5fe428b03d621e2451de, type: 2}
+  - {fileID: 11400000, guid: 363c252d8b797f4409b7b342a51e6c58, type: 2}
+  - {fileID: 11400000, guid: 79bbb04c6aea6b44b9a52aacd0cd9434, type: 2}
+  - {fileID: 11400000, guid: f77d42f0827ed6b419973dc03607d020, type: 2}
+  - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
+  - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
+  - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
+  - {fileID: 11400000, guid: 53d1be2e16770764793f7c96a6cb9fb0, type: 2}
+  - {fileID: 11400000, guid: e63a3e7447c529544bbad065182c78f0, type: 2}
+  - {fileID: 11400000, guid: fb2edc4dc9d59844f9b2c611e032a5ce, type: 2}
+  - {fileID: 11400000, guid: 2240fcbe286410143aa61c3c33854f99, type: 2}
+  - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
+  - {fileID: 11400000, guid: 8520423b2955d114abdf9e4ab760314f, type: 2}
+  - {fileID: 11400000, guid: 280bf75e083a07246bc50e8b2c3560e0, type: 2}
+  - {fileID: 11400000, guid: ffd9221cde7fe7a46b2c5c9e414245b6, type: 2}
+  - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
+  - {fileID: 11400000, guid: b76955cf66fb5fc409974eed4659d4d5, type: 2}
+  - {fileID: 11400000, guid: d54cf8f01888b9545bc8dc150939c846, type: 2}
+  - {fileID: 11400000, guid: 8a12849f0c29ae940a26bbe99420cac5, type: 2}
   subtitlePanel: {fileID: 382564160}
   subtitleText: {fileID: 1609733070}
   typingSpeed: 0.1
@@ -107006,13 +107028,13 @@ MonoBehaviour:
   stages:
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 10
-    spawnInterval: 10
+    timeLimit: 5
+    spawnInterval: 5
     enemyIdx: 00000000
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 10
-    spawnInterval: 10
+    timeLimit: 5
+    spawnInterval: 5
     enemyIdx: 0000000001000000
   - stageType: 1
     enemySpawnType: 0
@@ -107023,12 +107045,12 @@ MonoBehaviour:
     enemySpawnType: 1
     timeLimit: 60
     spawnInterval: 10
-    enemyIdx: 0000000003000000
+    enemyIdx: 02000000
   - stageType: 0
     enemySpawnType: 1
     timeLimit: 10
     spawnInterval: 10
-    enemyIdx: 0100000002000000
+    enemyIdx: 0100000003000000
   - stageType: 1
     enemySpawnType: 0
     timeLimit: 0
@@ -107049,7 +107071,7 @@ MonoBehaviour:
     timeLimit: 0
     spawnInterval: 0
     enemyIdx: 07000000
-  currentStage: 1
+  currentStage: 6
   boss1Data: {fileID: 0}
   boss2Data: {fileID: 0}
   enemy1Data: {fileID: 0}
@@ -122253,7 +122275,7 @@ Transform:
   m_GameObject: {fileID: 509202416}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.99, y: -26.4, z: -10.52}
+  m_LocalPosition: {x: -11.75, y: -26.4, z: -20.11}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -122357,7 +122379,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -122365,8 +122387,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -124537,7 +124559,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uBB34\uAE30 "
+  m_text: "\uBB34\uAE30\uACE0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7bdef6b4beb4c1b49b1684f4154201e0, type: 2}
   m_sharedMaterial: {fileID: -3912242401253149990, guid: 7bdef6b4beb4c1b49b1684f4154201e0,
@@ -227339,6 +227361,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   handLocation: 1
+  text: {fileID: 894519764}
 --- !u!4 &895038724 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030976402, guid: abc00000000008132420826355853503,
@@ -229376,6 +229399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 2
   handLocation: 0
+  text: {fileID: 903885238}
 --- !u!4 &904085789 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030971947, guid: abc00000000008017392818973447147,
@@ -253420,7 +253444,7 @@ Transform:
   m_GameObject: {fileID: 1000220305}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.60941046, y: -26.4, z: -10.52}
+  m_LocalPosition: {x: -0.60941046, y: -26.4, z: -18.01}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -253524,7 +253548,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -253532,8 +253556,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -282783,6 +282807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 1
   handLocation: 1
+  text: {fileID: 1110589543}
 --- !u!4 &1110657114 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030971947, guid: abc00000000008017392818973447147,
@@ -314252,7 +314277,7 @@ Transform:
   m_GameObject: {fileID: 1237845863}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.57, y: -26.4, z: -10.52}
+  m_LocalPosition: {x: 14.39, y: -26.4, z: -16.72}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -314356,7 +314381,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -314364,8 +314389,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -323951,6 +323976,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 3
   handLocation: 0
+  text: {fileID: 1278331800}
 --- !u!1 &1278357171
 GameObject:
   m_ObjectHideFlags: 0
@@ -400428,7 +400454,7 @@ Transform:
   m_GameObject: {fileID: 1564439296}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.60941046, y: -26.4, z: 10.46}
+  m_LocalPosition: {x: -0.60941046, y: -26.4, z: 23.31}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -400532,7 +400558,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -400540,8 +400566,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -412275,6 +412301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textType: 3
   handLocation: 1
+  text: {fileID: 1610488505}
 --- !u!4 &1610758754 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030971947, guid: abc00000000008017392818973447147,
@@ -433609,7 +433636,7 @@ Transform:
   m_GameObject: {fileID: 1698772576}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.43, y: -26.631, z: 0.76}
+  m_LocalPosition: {x: 17.24, y: -26.631, z: 0.76}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -433713,7 +433740,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -433721,8 +433748,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -442959,6 +442986,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f03a0f0f61b8e404290ce4f47ac9295b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UILists:
+  - {fileID: 894519766}
+  - {fileID: 1110589545}
+  - {fileID: 1610488507}
+  - {fileID: 903885240}
+  - {fileID: 339420631}
+  - {fileID: 1278331802}
   _watchIndicators:
   - {fileID: 1468966696}
   - {fileID: 1327942418}
@@ -466657,7 +466691,7 @@ Transform:
   m_GameObject: {fileID: 1823206805}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.63, y: -26.4, z: 8.38}
+  m_LocalPosition: {x: -15.71, y: -26.4, z: 19.66}
   m_LocalScale: {x: 0.5, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -466677,7 +466711,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.097
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -466685,8 +466719,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 3
-  MaxDistance: 10
+  MinDistance: 0.5
+  MaxDistance: 0.505
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

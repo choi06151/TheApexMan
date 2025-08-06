@@ -30,7 +30,10 @@ public class ControlCenter : MonoBehaviour
     
     void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            GameManager.instance.SetCurrentPlayData(SaveManager.Instance.GetPlayerData(1)); // 우선 플레이어 데이터를 가져오고 
+        }
     }
 
     public void SelectDataStart() //최초 데이터 선택 
@@ -137,6 +140,11 @@ public class ControlCenter : MonoBehaviour
         GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Armory);
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
+
+        if (GameManager.instance.isFirstDataSelected)
+        {
+            DialogueText.Instance.ShowDialogue(60);
+        }
     }
 
     public void OpenOption() // 옵션 선택

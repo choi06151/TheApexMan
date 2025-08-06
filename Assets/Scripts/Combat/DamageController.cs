@@ -155,8 +155,15 @@ public class DamageController : MonoBehaviour
                 //흡수 칩을 가지고있다면 
                 PlayerStatus.instance.getHp(-inputDamage*0.5f);
             }
-            target.GetComponentInChildren<IDamageable>().GetDamaged(-inputDamage);
-            _AttackedDamage+=-inputDamage;
+
+            if (target!=null)
+            {
+                IDamageable damageable = target.GetComponentInChildren<IDamageable>();
+                if (damageable != null)
+                    damageable.GetDamaged(-inputDamage);
+                _AttackedDamage+=-inputDamage;
+            }
+            
             return;
         }
    

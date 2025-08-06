@@ -82,7 +82,7 @@ public class AssistAIController : MonoBehaviour
         if (_playerCamera == null)
             _playerCamera = Camera.main.transform;
 
-        Vector3 targetPos = _isMovingToFront ? GetFrontPosition() : GetRightSidePosition();
+        Vector3 targetPos = _isMovingToFront ? GetFrontPosition() : GetUpSidePosition();
 
         // 이동
         transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * _moveSpeed);
@@ -110,17 +110,15 @@ public class AssistAIController : MonoBehaviour
         _wasMoving = isMoving; // 상태 업데이트
     }
 
-    private Vector3 GetRightSidePosition()
+    
+    private Vector3 GetUpSidePosition()
     {
-        if (_playerRig == null) return transform.position;
+        if (_playerCamera == null) return transform.position;
 
-        // 카메라 회전 영향을 줄이기 위해 y축 기준으로만 고정
-        Vector3 right = _playerRig.right.normalized;
-        Vector3 basePosition = _playerRig.position;
-        basePosition.y = transform.position.y; // AI가 y축 흔들리지 않게 고정
-
-        return basePosition + right * _distanceRight;
+        Vector3 camPos = _playerCamera.position;
+        return new Vector3(camPos.x, camPos.y + 0.4f, camPos.z);
     }
+
 
     private Vector3 GetFrontPosition()
     {

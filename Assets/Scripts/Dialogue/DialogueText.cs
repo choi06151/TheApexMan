@@ -154,6 +154,29 @@ public class DialogueText : MonoBehaviour
                 break;
             case 43:
                 break;
+            case 51: ShowDialogue(52);
+                break;
+            case 52: ShowDialogue(53);
+                break;
+            case 53: ShowDialogue(54);
+                break;
+            case 54: 
+                GameManager.instance.GetFirstItemReward(); ShowDialogue(55);
+                break;
+            case 55: ShowDialogue(56);
+                break;
+            case 60: ShowDialogue(61);
+                break;
+            case 61: ShowDialogue(62);
+                break;
+            case 62: ShowDialogue(63);
+                break;
+            case 65: ShowDialogue(66);
+                break;
+            case 66: ShowDialogue(67);
+                break;
+            case 70: ShowDialogue(71);
+                break;
             default:
                 CloseText(_lastAudioLength);
                 break;

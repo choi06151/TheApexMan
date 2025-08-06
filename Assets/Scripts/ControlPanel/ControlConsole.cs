@@ -187,8 +187,12 @@ public class ControlConsole : MonoBehaviour
     {
         SoundManager.Instance.PlaySound(hackedSfx);
         _ControlConsoleCollider.enabled = false;
-        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);  
-        DialogueText.Instance.ShowDialogue(6);
+        DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);
+        if (GameManager.instance.isFirstDataSelected)
+        {
+            DialogueText.Instance.ShowDialogue(51);
+        }
+        //DialogueText.Instance.ShowDialogue(6);
         ConsoleAppereanceControl.Instance.ChangeToHackedMode();
 
         StartCoroutine(HackedEffect());
