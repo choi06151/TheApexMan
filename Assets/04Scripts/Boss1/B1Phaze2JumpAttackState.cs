@@ -56,6 +56,8 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("JumpAttackState");
+        enemy.SoundHandler.StopBGM();
+
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
         enemy.Animator.SetFloat("moveSpeed", 0f);
@@ -146,6 +148,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
         if (_curTime >= _jumpDuration)
         {
             _curTime = 0f;
+            enemy.SoundHandler.PlayerJumpSmashSound();
             _step = Step.WaitForThirdParing;
         }
     }
@@ -154,6 +157,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     {
         if (_curTime >= 1.9f)
         {
+            enemy.SoundHandler.PlayerJumpSwingSound(0);
             ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackThirdRot, _jumpAttackThirdAddPos);
             _curTime = 0f;
             _step = Step.WaitForFourthParing;
@@ -164,6 +168,7 @@ public class B1Phaze2JumpAttackState : State<Boss1>
     {
         if (_curTime >= 0.95f)
         {
+            enemy.SoundHandler.PlayerJumpSwingSound(1);
             ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _jumpAttackFourthRot, _jumpAttackFourthAddPos);
             _curTime = 0f;
             _step = Step.WaitBeforeEnd;

@@ -38,6 +38,7 @@ public class E2AttackState : State<Enemy2>
         Debug.Log("E2AttackState Enter");
 
         enemy.StunHandler.StopStun();
+        enemy.SoundHandler.StopBGM();
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0f;
@@ -127,6 +128,7 @@ public class E2AttackState : State<Enemy2>
             enemy.Animator.SetFloat("moveSpeed", 0f); 
             enemy.Animator.SetTrigger("doAttack");
 
+            enemy.SoundHandler.PlayAttackSound();
             ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, _attack1Rot, _attack1AddPos);
         }
     }

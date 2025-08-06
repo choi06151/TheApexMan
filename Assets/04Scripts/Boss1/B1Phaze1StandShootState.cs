@@ -135,6 +135,7 @@ public class B1Phaze1StandShootState : State<Boss1>
             _direction = (to - from).normalized;
             _distance = Vector3.Distance(from, to);
 
+            enemy.SoundHandler.PlayShootSound();
             enemy.Animator.Play("StandShoot", 0, 0f);
 
             ParingMaker.instance.SpawnBulletParing(_parringExistTime, enemy.gameObject, _midPoint, _distance, _direction);

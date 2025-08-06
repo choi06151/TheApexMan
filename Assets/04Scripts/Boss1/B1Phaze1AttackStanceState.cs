@@ -18,6 +18,8 @@ public class B1Phaze1AttackStanceState : State<Boss1>
     public override void Enter(Boss1 enemy)
     {
         Debug.Log("AttackStanceState1");
+        enemy.SoundHandler.StopBGM();
+
         enemy.Animator.Play("Phaze1Movement", 0, 0f);
         enemy.NavMeshAgent.isStopped = false;
         enemy.NavMeshAgent.updatePosition = true;

@@ -533,6 +533,7 @@ MonoBehaviour:
   - {fileID: 1844356479}
   - {fileID: 1019750159}
   - {fileID: 752443131}
+  _tutorialSpawnPositon: {fileID: 0}
   _difficultyController: {fileID: 555027124}
 --- !u!1 &752443130
 GameObject:
@@ -842,7 +843,7 @@ Transform:
   m_GameObject: {fileID: 1481371793}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.784972, y: 0.90374905, z: 21.430332}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -861,6 +862,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paringPrefab: {fileID: 6811060780871579468, guid: 68876c0092315274e90e5acaaa5340dc,
+    type: 3}
+  bulletParingPrefab: {fileID: 6811060780871579468, guid: 415962d8a1920fd42a5e343a29fb29e3,
     type: 3}
   circleParingPrefab: {fileID: 7239689419182825223, guid: 1936ed9a29033d749ba44668120c8e8a,
     type: 3}

@@ -26,6 +26,7 @@ public class Enemy1 : BaseObject
     private E1DamageHandler _damageHandler;
     private E1ExplosionHandler _explosionHandler;
     private E1JudgeAttackHandler _judgeAttackHandler;
+    private E1SoundHandler _soundHandler;
 
     public Transform HandlerTransform => _handlerTransform;
     public Animator Animator => _animator;
@@ -37,6 +38,7 @@ public class Enemy1 : BaseObject
     public E1DamageHandler DamageHandler => _damageHandler;
     public E1ExplosionHandler ExplosionHandler => _explosionHandler;
     public E1JudgeAttackHandler JudgeAttackHandler => _judgeAttackHandler;
+    public E1SoundHandler SoundHandler => _soundHandler;
 
     protected override void Awake()
     {
@@ -49,6 +51,7 @@ public class Enemy1 : BaseObject
         _damageHandler = _handlerTransform.GetComponent<E1DamageHandler>();
         _explosionHandler = _handlerTransform.GetComponent<E1ExplosionHandler>();
         _judgeAttackHandler = _handlerTransform.GetComponent<E1JudgeAttackHandler>();
+        _soundHandler = _handlerTransform.GetComponent<E1SoundHandler>();
     }
 
     private void Start()

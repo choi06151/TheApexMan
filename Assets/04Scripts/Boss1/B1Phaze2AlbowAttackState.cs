@@ -103,10 +103,12 @@ public class B1Phaze2AlbowAttackState : State<Boss1>
 
             if (_paringIndex == 0 || _paringIndex == 8 || _paringIndex == 9)
             {
+                enemy.SoundHandler.PlayerAlbowComboSound();
                 ParingMaker.instance.SpawnSwordParing(_parringExistTime, enemy.gameObject, rot, addPos);
             }
             else
             {
+                enemy.SoundHandler.PlayerComboSound();
                 ParingMaker.instance.SpawnCircleParing(_parringExistTime, enemy.gameObject, rot, addPos);
             }
 

@@ -28,6 +28,7 @@ public class Boss1 : BaseObject
     private B1DamageHandler _damageHandler;
     private B1ShootHandler _shootHandler;
     private B1JudgeAttackHandler _judgeAttackHandler;
+    private B1SoundHandler _soundHandler;
     private Boss1Phaze _boss1Phaze;
 
     public Transform HandlerTransform => _handlerTransform;
@@ -39,6 +40,7 @@ public class Boss1 : BaseObject
     public B1DamageHandler DamageHandler => _damageHandler;
     public B1ShootHandler ShootHandler => _shootHandler;
     public B1JudgeAttackHandler JudgeAttackHandler => _judgeAttackHandler;
+    public B1SoundHandler SoundHandler => _soundHandler;
     public Boss1Phaze Boss1Phaze => _boss1Phaze;
 
     protected override void Awake()
@@ -50,6 +52,7 @@ public class Boss1 : BaseObject
         _damageHandler = _handlerTransform.GetComponent<B1DamageHandler>();
         _shootHandler = _handlerTransform.GetComponent<B1ShootHandler>();
         _judgeAttackHandler = _handlerTransform.GetComponent<B1JudgeAttackHandler>();
+        _soundHandler = _handlerTransform.GetComponent<B1SoundHandler>();
 
         _avoidHandler.Initialize(this, _data.MinDamagedAvoidCount, _data.MaxDamagedAvoidCount);
         _damageHandler.Initialize(this, _data.MaxHealth);

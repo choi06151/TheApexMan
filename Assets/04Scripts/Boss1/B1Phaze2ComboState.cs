@@ -104,6 +104,7 @@ public class B1Phaze2ComboState : State<Boss1>
             float rot = (_attackIndex < _attackRots.Length) ? _attackRots[_attackIndex] : 0f;
             Vector3 addPos = (_attackIndex < _attackAddPositions.Length) ? _attackAddPositions[_attackIndex] : Vector3.zero;
 
+            enemy.SoundHandler.PlayerComboSound();
             ParingMaker.instance.SpawnCircleParing(_parringExistTime, enemy.gameObject, rot, addPos);
             _attackIndex++;
         }
