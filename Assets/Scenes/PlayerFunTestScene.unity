@@ -28230,7 +28230,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -66231,7 +66231,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -106993,13 +106993,13 @@ MonoBehaviour:
   pauseSfx: {fileID: 8300000, guid: b88cafc9c278f1a4bb4f41eaaf13e153, type: 3}
   pauseCancelSfx: {fileID: 8300000, guid: 01436b9ff405d7c4fa3645dd771267ba, type: 3}
   stageClearSfx: {fileID: 8300000, guid: e31c1f0957164574bbbbc82b2a458afb, type: 3}
-  bossRoundBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb,
+  bossRoundBackGroundSfx: {fileID: 8300000, guid: 75d45561e0f1c964f90fdd44ba557b6e,
     type: 3}
-  inGameBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb, type: 3}
-  tutorialBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb,
+  inGameBackGroundSfx: {fileID: 8300000, guid: 486dd3667ad0ac44e9115366c56ea6be, type: 3}
+  tutorialBackGroundSfx: {fileID: 8300000, guid: 6dfc46a8cfb54d842b08dea2d5e27856,
     type: 3}
-  armoryBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb, type: 3}
-  robbyBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb, type: 3}
+  armoryBackGroundSfx: {fileID: 8300000, guid: 3a8b33ce711fc21468c3706483f0bf9b, type: 3}
+  robbyBackGroundSfx: {fileID: 8300000, guid: ac901a79bb30fb746bfb1568921b93e0, type: 3}
   vrRoomBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb, type: 3}
   endObjects:
   - {fileID: 2028494358}
@@ -107071,7 +107071,7 @@ MonoBehaviour:
     timeLimit: 0
     spawnInterval: 0
     enemyIdx: 07000000
-  currentStage: 6
+  currentStage: 4
   boss1Data: {fileID: 0}
   boss2Data: {fileID: 0}
   enemy1Data: {fileID: 0}
@@ -122379,7 +122379,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -253548,7 +253548,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -314381,7 +314381,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -400558,7 +400558,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -433740,7 +433740,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -466711,7 +466711,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b2bcec2d0aab2004099d58e01f8ce4d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.65
+  m_Volume: 0.525
   m_Pitch: 1
   Loop: 1
   Mute: 0

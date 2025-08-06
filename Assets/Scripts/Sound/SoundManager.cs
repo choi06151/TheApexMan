@@ -59,7 +59,7 @@ public class SoundManager : MonoBehaviour
     public void VolumeOnOff(bool isOn)
     {
         _audioSource.volume = isOn ? 1f : 0f;
-        _backgroundAudioSource.volume = isOn ? 0f : 1f;
+        _backgroundAudioSource.volume = isOn ? 1f : 0f;
         if (isOn)
         {
             onImage.enabled = true;
@@ -74,10 +74,7 @@ public class SoundManager : MonoBehaviour
     
     public void PlayBackGroundSound(AudioClip clip)
     {
-        if (_backgroundAudioSource == null)
-        {
-            _backgroundAudioSource = GetComponent<AudioSource>();
-        }
+        
 
         // 동적으로 AudioSource 생성
         if (_backgroundAudioSource.isPlaying)
@@ -86,9 +83,12 @@ public class SoundManager : MonoBehaviour
             _backgroundAudioSource.DOFade(0f, 0.5f)
                 .OnComplete(() =>
                 {
-                    _backgroundAudioSource.Stop();      // 재생 종료
+                    _backgroundAudioSource.Stop();
+                    _backgroundAudioSource.volume = 0f;
                     _backgroundAudioSource.PlayOneShot(clip);
+                    _backgroundAudioSource.DOFade(1f, 0.5f); // 새 소리 페이드 인
                 });
+
         }
         else
         {

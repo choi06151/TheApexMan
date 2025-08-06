@@ -27,7 +27,7 @@ public class BulletDetecter : MonoBehaviour
             if (hit.CompareTag("SceneCube"))
             {
                 DestroyWall(hit.gameObject);
-
+                break;
 
             }
             
