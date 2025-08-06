@@ -38,8 +38,8 @@ public class DamageController : MonoBehaviour
     private float _longFullBonus = 0.05f; // 5%
     private float _longBonusReset = 0.001f; // 때릴 때 초기화 값
     private float _longChargeTime = 5f; // 5초
-    private bool _longEnhancerOn;
-    
+    private bool _longEnhancerOn; 
+    private bool _isPlayerParingSuccess;
     // Start is called before the first frame update
     void Start()
     {
@@ -75,7 +75,9 @@ public class DamageController : MonoBehaviour
     public void CalculateGetDamage(float input)  //플레이어 데미지 받았을대 - 패링실패시
     {
 
-        if (_isParingShieldOn)
+        
+        
+        if (_isParingShieldOn||_isPlayerParingSuccess)
         {
             return;
         }
@@ -319,5 +321,14 @@ public class DamageController : MonoBehaviour
             _isParingShieldOn = false;
         });
         
+    }
+
+    public void OnParingSuccess()
+    {
+        _isPlayerParingSuccess=true;
+        DOVirtual.DelayedCall(1f, () =>
+        {
+            _isPlayerParingSuccess=false;
+        });
     }
 }

@@ -125,6 +125,9 @@ public class ConsoleButton : MonoBehaviour
 
     public void OnOffButton(bool isOn)
     {
+
+
+        _buttonCollider.enabled = isOn;
         buttonRenderer.enabled = isOn;
 
         Vector3 targetPosition = isOn ? _originalPosition : _pressedPosition;

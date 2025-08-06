@@ -1,8 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Animations;
 using UnityEngine;
-using UnityEngine.UI;
+
 
 public class DisplayControl : MonoBehaviour
 {
@@ -13,8 +12,8 @@ public class DisplayControl : MonoBehaviour
     
     [SerializeField]
     private List<Animator> animators=new List<Animator>();
-    public AnimatorController boxControllerInverse;
-    public AnimatorController boxController;
+    public RuntimeAnimatorController  boxControllerInverse;
+    public RuntimeAnimatorController  boxController;
     public DataSelectInteracter dataSelectInteracter;
     public LevelSelectInteract levelSelectInteract;
     private int _selectedIdx=-1;

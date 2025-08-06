@@ -71,7 +71,8 @@ public class GameManager : MonoBehaviour
     public AudioClip armoryBackGroundSfx;
     public AudioClip robbyBackGroundSfx;
     public AudioClip vrRoomBackGroundSfx;
-        
+    public AudioClip GameOverSfx;
+    public AudioClip ChipCreateSfx;
         
     [Header("GameEnd UISettings")]
     [SerializeField]
@@ -99,7 +100,7 @@ public class GameManager : MonoBehaviour
     public List<StageInfo> stages = new List<StageInfo>();
     private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
-    private int maxStage = 9;
+    private int maxStage = 8;
 
     [Header("Spawn Settings")]
     public Boss1Data boss1Data;
@@ -550,6 +551,7 @@ public class GameManager : MonoBehaviour
     }
     private void HandleChoosingTraits()
     {
+        SoundManager.Instance.PlayBackGroundSound(ChipCreateSfx);
         WatchController.Instance.SetCanOnHandStatusAll(true);
         HandStatusDetectScript.instance.SwitchIsMakeAble(false);// 플레이어 무기 
         chipCreator.Create3PiecesChip();
@@ -618,8 +620,7 @@ public class GameManager : MonoBehaviour
     public void SetEndUI(bool isSuccess)
     {
         Instantiate(AssistAIController.Instance.gameEndClearer);//적들 다 클리어 
-        
-        
+        SoundManager.Instance.PlaySound(GameOverSfx);        
         
         
         GetStageEndReward();

@@ -37,6 +37,7 @@ public class PlayerParingDetecter : MonoBehaviour
     {
         if (other.CompareTag("PlayerWeapon") && iJudgeAttackable.IsAttacking)
         {
+            PlayerStatus.instance.damageController.OnParingSuccess();
             SoundManager.Instance.PlaySound(GameManager.instance.paringSuccessSfx);
             // 트리거 충돌 위치 유사값 계산
             Vector3 hitPoint = other.ClosestPoint(transform.position);
@@ -57,7 +58,7 @@ public class PlayerParingDetecter : MonoBehaviour
             }
             
             // 패링 성공 처리
-            Idamageable.GetDamaged(0.1f);
+            Idamageable.GetDamaged(10);
             PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
                 WatchController.WatchType.LeftWatch, gameObject);
 

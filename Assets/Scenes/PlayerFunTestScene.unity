@@ -107001,6 +107001,8 @@ MonoBehaviour:
   armoryBackGroundSfx: {fileID: 8300000, guid: 3a8b33ce711fc21468c3706483f0bf9b, type: 3}
   robbyBackGroundSfx: {fileID: 8300000, guid: ac901a79bb30fb746bfb1568921b93e0, type: 3}
   vrRoomBackGroundSfx: {fileID: 8300000, guid: 164f33f60d4d185439fc4089e48dd5fb, type: 3}
+  GameOverSfx: {fileID: 8300000, guid: 98f7eb1516914a74d875d187a1f4098b, type: 3}
+  ChipCreateSfx: {fileID: 8300000, guid: aa4a5daa95b949e4098263772ddb35dc, type: 3}
   endObjects:
   - {fileID: 2028494358}
   - {fileID: 703544265}
@@ -107028,13 +107030,13 @@ MonoBehaviour:
   stages:
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 5
-    spawnInterval: 5
+    timeLimit: 60
+    spawnInterval: 13
     enemyIdx: 00000000
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 5
-    spawnInterval: 5
+    timeLimit: 60
+    spawnInterval: 13
     enemyIdx: 0000000001000000
   - stageType: 1
     enemySpawnType: 0
@@ -107044,12 +107046,12 @@ MonoBehaviour:
   - stageType: 0
     enemySpawnType: 1
     timeLimit: 60
-    spawnInterval: 10
+    spawnInterval: 15
     enemyIdx: 02000000
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 10
-    spawnInterval: 10
+    timeLimit: 60
+    spawnInterval: 15
     enemyIdx: 0100000003000000
   - stageType: 1
     enemySpawnType: 0
@@ -107058,20 +107060,20 @@ MonoBehaviour:
     enemyIdx: 06000000
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 10
-    spawnInterval: 8
+    timeLimit: 60
+    spawnInterval: 13
     enemyIdx: 0200000003000000
   - stageType: 0
     enemySpawnType: 1
-    timeLimit: 10
-    spawnInterval: 10
+    timeLimit: 60
+    spawnInterval: 15
     enemyIdx: 0000000001000000020000000300000005000000
   - stageType: 1
     enemySpawnType: 0
     timeLimit: 0
     spawnInterval: 0
     enemyIdx: 07000000
-  currentStage: 4
+  currentStage: 1
   boss1Data: {fileID: 0}
   boss2Data: {fileID: 0}
   enemy1Data: {fileID: 0}

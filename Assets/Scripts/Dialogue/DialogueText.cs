@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEditor.Animations;
+
 using DG.Tweening; // DOTween 네임스페이스 추가
 
 public class DialogueText : MonoBehaviour
@@ -14,8 +14,8 @@ public class DialogueText : MonoBehaviour
     [Header("UI Components")]
     public GameObject warningImage;
     public Animator warningAnimator;
-    public AnimatorController boxControllerInverse;
-    public AnimatorController boxController;
+    public RuntimeAnimatorController boxControllerInverse;
+    public RuntimeAnimatorController boxController;
 
     public List<DialogueData> dialogueDatas = new List<DialogueData>();
     public GameObject subtitlePanel;

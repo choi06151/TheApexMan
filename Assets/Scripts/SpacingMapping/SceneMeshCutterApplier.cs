@@ -104,7 +104,7 @@ public class SceneMeshCutterApplier : MonoBehaviour
         rb.AddExplosionForce(explosionForce, explosionPos, explosionRadius, upwardsModifier, ForceMode.Impulse);
 
         GameManager.instance.AddNewDestroyedCube(replicaCubes);
-        Destroy(cube, 4f);
+        Destroy(cube, 2f);
     }
 }
 
