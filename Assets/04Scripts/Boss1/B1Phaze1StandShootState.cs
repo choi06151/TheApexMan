@@ -31,7 +31,7 @@ public class B1Phaze1StandShootState : State<Boss1>
     private PhaseStep _step;
 
     public B1Phaze1StandShootState(float parringExistTime, float standShootWaitTime, int shootCount, float shootDelay, Vector3 targetOffset,
-     float minAddTargetOffset, float maxAddTargetOffset)
+     float minAddTargetOffset, float maxAddTargetOffset, float afterShootWaitTime)
     {
         _parringExistTime = parringExistTime;
         _waitBeforeShoot = standShootWaitTime;
@@ -40,6 +40,7 @@ public class B1Phaze1StandShootState : State<Boss1>
         _targetOffset = targetOffset;
         _minAddTargetOffset = minAddTargetOffset;
         _maxAddTargetOffset = maxAddTargetOffset;
+        _afterShootWaitTime = afterShootWaitTime;
     }
 
     public override void Enter(Boss1 enemy)
@@ -113,7 +114,6 @@ public class B1Phaze1StandShootState : State<Boss1>
             enemy.AvoidHandler.ResetIsAvoid();
             enemy.JudgeAttackHandler.ResetIsAttacking();
             _step = PhaseStep.WaitAfterShoot;
-            _afterShootWaitTime = Random.Range(2f, 4f);
             _curAfterShootWaitTime = 0f;
             return;
         }
