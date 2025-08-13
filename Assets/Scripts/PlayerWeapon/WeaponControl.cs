@@ -152,6 +152,8 @@ public class WeaponControl : MonoBehaviour
 
         if (type == PlayerStatus.WeaponType.None)
             return;
+        if (PlayerStatus.instance.GetWeaponData(isLeftHand, type) == null)
+            return;
         
         WeaponData data = PlayerStatus.instance.GetWeaponData(isLeftHand, type);
         

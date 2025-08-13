@@ -1,6 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+
 using UnityEngine;
 
 public class HandStatusDetectScript : MonoBehaviour
@@ -69,10 +67,19 @@ public class HandStatusDetectScript : MonoBehaviour
         instance = this;
     }
 
-    void Update()
-    {
-        if (!_isMakeAble) return;
+    private void Update()
+    {   
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index).ToString()+"middle"+_rightVelocity);
+        }
 
+        //Debug.Log("VAR");
+        if (!_isMakeAble) return;
+       //Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Index).ToString()+"index");
+   
+   
+       //Debug.Log(rightHand.GetFingerPinchStrength(OVRHand.HandFinger.Ring).ToString()+"ring");
         // ✅ 슬로우 모션 무시: 실제 시간 기준으로만 계산
         _gestureCheckTimer += Time.unscaledDeltaTime;
         if (_gestureCheckTimer < _gestureCheckInterval) return;
@@ -103,9 +110,9 @@ public class HandStatusDetectScript : MonoBehaviour
                 !PlayerStatus.instance.CheckPlayerHasLongSword())
             {
                 if (leftHandWrist.transform.position.y > rightHandWrist.transform.position.y) 
-                    WeaponControl.instance.EquipLongSword(true);
-                else
-                    WeaponControl.instance.EquipLongSword(false);
+                    //WeaponControl.instance.EquipLongSword(true);
+                //else
+                    //WeaponControl.instance.EquipLongSword(false);
 
                 _distanceTimer = 0;
             }
@@ -163,7 +170,7 @@ public class HandStatusDetectScript : MonoBehaviour
 
         index = hand.GetFingerPinchStrength(OVRHand.HandFinger.Index) < 0.5f &&
                 IsIndexFingerTracked(skeleton);
-
+        
         middle = hand.GetFingerPinchStrength(OVRHand.HandFinger.Middle) < 0.3f &&
                  IsMiddleFingerTracked(skeleton);
 
@@ -206,6 +213,7 @@ public class HandStatusDetectScript : MonoBehaviour
                 return bone.Transform != null;
         }
         return false;
+        
     }
 
     bool IsMiddleFingerTracked(OVRSkeleton skeleton) =>
@@ -226,7 +234,11 @@ public class HandStatusDetectScript : MonoBehaviour
         IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_Index3) &&
         IsFingerBoneTracked(skeleton, OVRSkeleton.BoneId.Hand_IndexTip);
 
-    public void SwitchIsMakeAble(bool input) => _isMakeAble = input;
+    public void SwitchIsMakeAble(bool input)
+    {
+        _isMakeAble = input;
+        Debug.Log($"[HandStatusDetect] SwitchIsMakeAble({input}) on {GetInstanceID()} (time={Time.time})");
+    }
 
     public bool IsGrabHand(bool isLeft)
     {

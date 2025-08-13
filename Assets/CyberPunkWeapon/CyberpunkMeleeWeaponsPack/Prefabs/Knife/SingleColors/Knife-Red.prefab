@@ -162,7 +162,7 @@ BoxCollider:
   m_Material: {fileID: 13400000, guid: 87f973bbd5cc76f4e956d71f1c358c20, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0

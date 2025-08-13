@@ -270,7 +270,7 @@ public class SpaceMappingController : MonoBehaviour
         List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
       
         float elapsed = 0f;
-        float totalDuration = 5f;
+        float totalDuration = 10f;
 
         int index = 0;
         bool endDialogueShown = false;  // 추가: 한번만 실행되도록

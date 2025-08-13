@@ -276,6 +276,9 @@ public class PlayerStatus : MonoBehaviour
     public void getHp(float input) //체력을 얻기 
     {
         _currentHp += input;
+        if(_currentHp >= _maxHp)
+            _currentHp = _maxHp;
+        hpIndicator.UpdateHp();
     }
     public float getCurrentHpStat()
     {

@@ -100,7 +100,7 @@ public class GameManager : MonoBehaviour
     public List<StageInfo> stages = new List<StageInfo>();
     private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
-    private int maxStage = 8;
+    private int maxStage => stages?.Count ?? 0;
 
     [Header("Spawn Settings")]
     public Boss1Data boss1Data;
@@ -153,8 +153,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
        
-        HandStatusDetectScript.instance.SwitchIsMakeAble(true);
-        //SetState(GameState.WaitingToStart);
+        //HandStatusDetectScript.instance.SwitchIsMakeAble(true);
+        SetState(GameState.WaitingToStart);
     }
 
     public void SetState(GameState newState)
