@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Paring : MonoBehaviour
@@ -54,8 +55,8 @@ public class Paring : MonoBehaviour
   
         this.transform.localScale = targetScale;
         GetComponent<BulletDetecter>()?.IsKnifeIn();
-        
-        Destroy(gameObject);
+
+        Destroy(this.gameObject);
     }
     
     

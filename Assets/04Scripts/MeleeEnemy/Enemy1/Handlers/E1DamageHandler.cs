@@ -10,6 +10,8 @@ public class E1DamageHandler : MonoBehaviour, IDamageable, IHealthable
     private bool _isDamaged;
     private bool _isDead;
     private E1AvoidHandler _avoidHandler;
+    private E1AttackTimeHandler _attackTimeHandler;
+    private E1JudgeAttackHandler _judgeAttackHandler;
     private Enemy1 _enemy;
 
     public bool IsDamaged => _isDamaged;
@@ -19,6 +21,8 @@ public class E1DamageHandler : MonoBehaviour, IDamageable, IHealthable
     private void Awake()
     {
         _avoidHandler = GetComponent<E1AvoidHandler>();
+        _attackTimeHandler = GetComponent<E1AttackTimeHandler>();
+        _judgeAttackHandler = GetComponent<E1JudgeAttackHandler>();
     }
 
     public void Initialize(Enemy1 enemy, float maxHealth)
@@ -43,7 +47,9 @@ public class E1DamageHandler : MonoBehaviour, IDamageable, IHealthable
 
     public void GetDamaged(float damage)
     {
-        
+        if (_isDead)
+            return;
+
         _curHealth -= damage;
         _curHealth = Mathf.Clamp(_curHealth, 0f, _maxHealth);
 
@@ -53,8 +59,15 @@ public class E1DamageHandler : MonoBehaviour, IDamageable, IHealthable
             _enemy.ChangeState(Enemy1State.Die);
             return;
         }
-        //Debug.Log(_curHealth);
-        //if (!_avoidHandler.IsAvoid && !_isDead)
-        //    _isDamaged = true;
+
+        if(_judgeAttackHandler.IsAttacking)
+        {
+            _isDamaged = true;
+        }
+
+        if (!_attackTimeHandler.CanAttack)
+        {
+            _isDamaged = true;
+        }
     }
 }
