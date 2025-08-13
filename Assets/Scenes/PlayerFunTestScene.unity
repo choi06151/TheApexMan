@@ -7993,7 +7993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemy1Datas:
-  - {fileID: 11400000, guid: 079623ab0c53cb048842ea9192c57509, type: 2}
+  - {fileID: 11400000, guid: 6fba4a3a9cca9e9418039a772a2b2956, type: 2}
   - {fileID: 11400000, guid: 201dfa4351ca35747b8c05140344c3ee, type: 2}
   - {fileID: 11400000, guid: e0fd621124124a7498e877edf056176f, type: 2}
   _enemy2Datas:
@@ -10299,7 +10299,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!23 &66300024
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -54145,6 +54145,8 @@ MonoBehaviour:
   isParingSuccess: 0
   isTraitUiQuestOn: 0
   isTraitUiOn: 0
+  slashVFX: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889,
+    type: 3}
   currentplayerData:
     clearedStages: []
     allPlayTime: 0
@@ -152688,6 +152690,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2022204482668887935, guid: 90f759f9f3485f343b6b6ba43abffdef,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 581330fca0b9f924b9fd9eaedaec71f6, type: 2}
     m_RemovedComponents:
     - {fileID: 2022204482362467054, guid: 90f759f9f3485f343b6b6ba43abffdef, type: 3}
     - {fileID: 2022204482659390063, guid: 90f759f9f3485f343b6b6ba43abffdef, type: 3}
@@ -169141,7 +169148,7 @@ MonoBehaviour:
   vfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347, type: 3}
   watchType: 0
   leftWatch: {fileID: 1327942419}
-  rightWatch: {fileID: 0}
+  rightWatch: {fileID: 1468966699}
   getTraitChipSfx: {fileID: 8300000, guid: 24f712c3d8a884146b954a6a22f3ef08, type: 3}
 --- !u!114 &1327942419
 MonoBehaviour:
@@ -187815,9 +187822,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vfxSlot: {fileID: 1475267722}
-  vfx: {fileID: 9080140021571130472, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
+  vfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347, type: 3}
   watchType: 1
-  leftWatch: {fileID: 0}
+  leftWatch: {fileID: 1327942419}
   rightWatch: {fileID: 1468966699}
   getTraitChipSfx: {fileID: 8300000, guid: 24f712c3d8a884146b954a6a22f3ef08, type: 3}
 --- !u!114 &1468966699
