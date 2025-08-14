@@ -20,7 +20,7 @@ public class E1SoundHandler : MonoBehaviour
 
     private void Awake()
     {
-        MoveBGM();
+        //MoveBGM();
         _ambientAudioSource.loop = true;
         _ambientAudioSource.playOnAwake = true;
         _ambientAudioSource.spatialBlend = 1f;

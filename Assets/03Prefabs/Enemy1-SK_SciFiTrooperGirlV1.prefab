@@ -2149,7 +2149,7 @@ GameObject:
   - component: {fileID: 5301360585329948564}
   - component: {fileID: 2841659940542159147}
   m_Layer: 7
-  m_Name: SoundTrigger
+  m_Name: SoundSFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
