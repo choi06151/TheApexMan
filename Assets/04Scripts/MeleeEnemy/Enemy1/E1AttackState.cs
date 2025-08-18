@@ -40,7 +40,7 @@ public class E1AttackState : State<Enemy1>
         Debug.Log("AttackState");
 
         enemy.StunHandler.StopStun();
-        enemy.SoundHandler.StopBGM();
+        SoundController.Instance.StopOn(enemy.BGM);
 
         enemy.NavMeshAgent.isStopped = true;
         enemy.NavMeshAgent.speed = 0;
@@ -132,7 +132,7 @@ public class E1AttackState : State<Enemy1>
             _step = Step.Attack;
             _curTime = 0f;
 
-            enemy.SoundHandler.PlayAttackSound(_randomAttackIndex);
+            SoundController.Instance.PlaySFXOn(enemy.SFX, $"E1Attack{_randomAttackIndex}");
             enemy.Animator.SetFloat("moveSpeed", 0f);
             enemy.Animator.SetTrigger("doAttack");         
         }

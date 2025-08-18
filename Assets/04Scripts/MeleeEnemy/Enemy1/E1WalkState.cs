@@ -22,7 +22,7 @@ public class E1WalkState : State<Enemy1>
         enemy.NavMeshAgent.updateRotation = true;
         enemy.NavMeshAgent.speed = _walkSpeed;
 
-        enemy.SoundHandler.MoveBGM();
+        SoundController.Instance.PlayBGMOn(enemy.BGM, $"E1Walk");
     }
 
     public override void Execute(Enemy1 enemy)

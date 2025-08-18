@@ -42,4 +42,9 @@ public static class Extension
     {
         return Util.FindChild<T>(go, name, recursive);
     }
+
+    public static T AddChildWithComponent<T>(this GameObject parent, string childName) where T : Component
+    {
+        return Util.AddChildWithComponent<T>(parent, childName);
+    }
 }

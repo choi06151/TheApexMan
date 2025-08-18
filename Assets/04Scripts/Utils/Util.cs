@@ -78,4 +78,11 @@ public static class Util
 
         return null;
     }
+
+    public static T AddChildWithComponent<T>(GameObject parent, string childName) where T : Component
+    {
+        var go = new GameObject(childName);
+        go.transform.SetParent(parent.transform, false);
+        return go.AddComponent<T>();
+    }
 }
