@@ -9,47 +9,39 @@ using UnityEngine.UI;
 
 public class SpaceMappingController : MonoBehaviour
 {
-    public static SpaceMappingController Instance { get; private set; }
+    //public static SpaceMappingController Instance { get; private set; }
 
+    [Header("SFX")]
     public AudioClip generateRoomSfx;
     public AudioClip deGenerateRoomSfx;
     public AudioClip generateTutorialroomSfx;
     
+    
+    [Header("Background Object")]
     public GameObject afterConnectBackGround;
     public GameObject beforeConnectBackGround;
     
     
     [Header("Scene Mesh")]
     private GameObject _sceneMeshObject;
-
-    [Header("Cube Settings")]
-    public float cubeSize = 0.2f;
-    public Material cubeMaterial;
-
+    
     [Header("Generation Settings")]
-    public bool generateOnStart = true;
-
-    public Image GenerateBar;
-    
-    
-    
+    public bool generateOnStart = true; //시작하자마자 만들것인가 
     private Vector2 roomGridSize;
     private Vector3 roomGridCenter;
     
-    private List<GameObject> allCubes = new List<GameObject>(); // 생성된 모든 큐브 저장
+    
+    [Header("Cube Settings")]
+    public float cubeSize = 0.2f;
+    public Material cubeMaterial;
+    private List<GameObject> _allCubes = new List<GameObject>(); // 생성된 모든 큐브 저장
+    
+    [Header("UI Objects")]
     public GameObject loadingContext;
     public GameObject loadingCompleteContext;
     public Animator loadingCircleAnimator;
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
-
-    }
+    public Image GenerateBar;
+    
     private void Start()
     {
         if (generateOnStart)
@@ -64,7 +56,7 @@ public class SpaceMappingController : MonoBehaviour
 
         if (_sceneMeshObject == null)
         {
-            Debug.LogError("SceneMesh 태그가 붙은 오브젝트를 찾을 수 없습니다.");
+            
             return;
         }
 
@@ -76,7 +68,7 @@ public class SpaceMappingController : MonoBehaviour
         var room = MRUK.Instance.GetCurrentRoom();
         if (room == null)
         {
-            Debug.LogError("MRUK Room 정보를 찾을 수 없습니다.");
+            Debug.LogError("MRUK Room not found.");
             return;
         }
 
@@ -168,7 +160,7 @@ public class SpaceMappingController : MonoBehaviour
                 if (cubeMaterial != null)
                     cube.GetComponent<Renderer>().material = cubeMaterial;
 
-                allCubes.Add(cube); // 배열에 추가
+                _allCubes.Add(cube); // 배열에 추가
                 cube.SetActive(false);
             }
         }
@@ -219,7 +211,7 @@ public class SpaceMappingController : MonoBehaviour
                 if (cubeMaterial != null)
                     cube.GetComponent<Renderer>().material = cubeMaterial;
 
-                allCubes.Add(cube); // 배열에 추가
+                _allCubes.Add(cube); // 배열에 추가
                 cube.SetActive(false);
             }
         }
@@ -234,14 +226,14 @@ public class SpaceMappingController : MonoBehaviour
         Sequence seq = DOTween.Sequence();
         seq.SetId("SwitchCubesSequence");
 
-        for (int i = 0; i < allCubes.Count; i++)
+        for (int i = 0; i < _allCubes.Count; i++)
         {
             int index = i; // 클로저 문제 방지
             seq.AppendCallback(() =>
             {
-                if (allCubes[index] != null)
+                if (_allCubes[index] != null)
                 {
-                    allCubes[index].SetActive(isOn);
+                    _allCubes[index].SetActive(isOn);
                 }
             });
             seq.AppendInterval(0.001f); // 각 큐브마다 0.1초 간격
@@ -249,12 +241,12 @@ public class SpaceMappingController : MonoBehaviour
     }
     public void DestroyAllCubes()
     {
-        foreach (var cube in allCubes)
+        foreach (var cube in _allCubes)
         {
             if (cube != null) Destroy(cube);
         }
 
-        allCubes.Clear();
+        _allCubes.Clear();
     }
 
     public void MakeMRRoom()
@@ -264,10 +256,10 @@ public class SpaceMappingController : MonoBehaviour
 
     private IEnumerator RevealCubesWithTiming()
     {
-        if (allCubes == null || allCubes.Count == 0)
+        if (_allCubes == null || _allCubes.Count == 0)
             yield break;
         SoundManager.Instance.PlaySound(generateRoomSfx);
-        List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
+        List<GameObject> shuffledCubes = _allCubes.OrderBy(_ => Random.value).ToList();
       
         float elapsed = 0f;
         float totalDuration = 10f;
@@ -347,10 +339,10 @@ public class SpaceMappingController : MonoBehaviour
 
     private IEnumerator DestroyCubesWithTiming()
     {
-        if (allCubes == null || allCubes.Count == 0)
+        if (_allCubes == null || _allCubes.Count == 0)
             yield break;
 
-        List<GameObject> shuffledCubes = allCubes.OrderBy(_ => Random.value).ToList();
+        List<GameObject> shuffledCubes = _allCubes.OrderBy(_ => Random.value).ToList();
 
         float elapsed = 0f;
         float totalDuration = 10f;
@@ -386,7 +378,7 @@ public class SpaceMappingController : MonoBehaviour
             }
         }
 
-        allCubes.Clear();
+        _allCubes.Clear();
 
         SoundManager.Instance.StopSound(); 
         ControlCenter.Instance.SelectDataStart();

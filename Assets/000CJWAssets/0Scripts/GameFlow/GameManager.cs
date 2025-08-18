@@ -101,24 +101,12 @@ public class GameManager : MonoBehaviour
     private GameDifficulty _currentDifficulty;
     public int currentStage = 1;
     private int maxStage => stages?.Count ?? 0;
-
-    [Header("Spawn Settings")]
-    public Boss1Data boss1Data;
-    public Boss2Data boss2Data;
-    public Enemy1Data enemy1Data;
-    public Enemy2Data enemy2Data;
-    public Enemy3Data enemy3Data;
-    public Enemy4Data enemy4Data;
-    public Enemy6Data enemy6Data;
+    
 
     [Header("Tutorial")]
     public bool isParingSuccess=false;
     public bool isTraitUiQuestOn=false;
     public bool isTraitUiOn=false;
-    
-    
-    
-    public GameObject slashVFX;
     
     private float stageTimer = 0f;
     private bool _isPaused = false;
@@ -143,7 +131,25 @@ public class GameManager : MonoBehaviour
         }
 
         instance = this;
+        PoolManager.Instance.Initialize();
         
+        
+        PoolManager.Instance.CreatePool("Throw1", size: 1);
+        PoolManager.Instance.CreatePool("Short1", size: 1);
+        PoolManager.Instance.CreatePool("Short2", size: 1);
+        PoolManager.Instance.CreatePool("Short3", size: 1);
+        PoolManager.Instance.CreatePool("Long1", size: 1);
+        PoolManager.Instance.CreatePool("Long2", size: 1);
+        PoolManager.Instance.CreatePool("Long3", size: 1);
+        PoolManager.Instance.CreatePool("Long4", size: 1);
+        PoolManager.Instance.CreatePool("CircleParing", size: 1);
+        PoolManager.Instance.CreatePool("BulletParing", size: 1);
+        PoolManager.Instance.CreatePool("Paring", size: 1);
+        PoolManager.Instance.CreatePool("SlashVFX", size: 0);
+        PoolManager.Instance.CreatePool("ThrowHitVFX", size: 0);
+        PoolManager.Instance.CreatePool("ThrowVFX", size: 0);
+        PoolManager.Instance.CreatePool("ParingSuccessVFX", size: 1);
+        PoolManager.Instance.CreatePool("BulletParingSuccessVFX", size: 0);
     }
 
     private void Update()

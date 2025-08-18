@@ -6,8 +6,8 @@ public class SaveManager : MonoBehaviour
 {
     public static SaveManager Instance { get; private set; }
 
-    private GameSave _gameSave;
-    private string savePath;
+    [SerializeField] private GameSave _gameSave;
+    [SerializeField] private string _savePath;
 
 
     private int _currentDataIdx;
@@ -20,14 +20,13 @@ public class SaveManager : MonoBehaviour
         }
         Instance = this;
 
-        savePath = Path.Combine(Application.persistentDataPath, "save.json");
+        _savePath = Path.Combine(Application.persistentDataPath, "save.json");
         LoadGame();
     }
 
     
     private void Update()
     {
-        // ✅ J 키를 누르면 save.json 삭제
         if (Input.GetKeyDown(KeyCode.J))
         {
             DeleteSaveFile();
@@ -37,9 +36,9 @@ public class SaveManager : MonoBehaviour
     // 게임 저장 구조 로드
     public void LoadGame()
     {
-        if (File.Exists(savePath))
+        if (File.Exists(_savePath))
         {
-            string json = File.ReadAllText(savePath);
+            string json = File.ReadAllText(_savePath);
             _gameSave = JsonUtility.FromJson<GameSave>(json);
         }
         else
@@ -60,7 +59,7 @@ public class SaveManager : MonoBehaviour
     public void SaveGame()
     {
         string json = JsonUtility.ToJson(_gameSave, true);
-        File.WriteAllText(savePath, json);
+        File.WriteAllText(_savePath, json);
     }
 
     // 특정 슬롯의 데이터 반환
@@ -99,10 +98,10 @@ public class SaveManager : MonoBehaviour
     
     public void DeleteSaveFile()
     {
-        if (File.Exists(savePath))
+        if (File.Exists(_savePath))
         {
-            File.Delete(savePath);
-            Debug.Log($"[SaveManager] 저장 파일 삭제 완료: {savePath}");
+            File.Delete(_savePath);
+            Debug.Log($"[SaveManager] 저장 파일 삭제 완료: {_savePath}");
         }
         else
         {

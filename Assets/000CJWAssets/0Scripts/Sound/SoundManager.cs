@@ -11,6 +11,8 @@ public class SoundManager : MonoBehaviour
     private AudioSource _audioSource; // 복제용 AudioSource (소리 출력용 프리팹)
     [SerializeField]
     private AudioSource _backgroundAudioSource; // 복제용 AudioSource (소리 출력용 프리팹)
+    
+    [Header("Audio Settings Image")]
     public Image offImage;
     public Image onImage;
     
@@ -76,23 +78,24 @@ public class SoundManager : MonoBehaviour
     {
         
 
-        // 동적으로 AudioSource 생성
         if (_backgroundAudioSource.isPlaying)
         {
-            // 현재 재생중인 사운드를 페이드아웃
             _backgroundAudioSource.DOFade(0f, 0.5f)
                 .OnComplete(() =>
                 {
                     _backgroundAudioSource.Stop();
+                    _backgroundAudioSource.clip = clip;
                     _backgroundAudioSource.volume = 0f;
-                    _backgroundAudioSource.PlayOneShot(clip);
-                    _backgroundAudioSource.DOFade(1f, 0.5f); // 새 소리 페이드 인
+                    _backgroundAudioSource.loop = true;
+                    _backgroundAudioSource.Play();
+                    _backgroundAudioSource.DOFade(1f, 0.5f);
                 });
-
         }
         else
         {
-            _backgroundAudioSource.PlayOneShot(clip);
+            _backgroundAudioSource.clip = clip;
+            _backgroundAudioSource.loop = true;
+            _backgroundAudioSource.Play();
         }
         
     }

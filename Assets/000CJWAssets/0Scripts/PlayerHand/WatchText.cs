@@ -17,7 +17,7 @@ public class WatchText : MonoBehaviour
 
         Vector3 dirToCamera = transform.position - Camera.main.transform.position;
 
-        // LookRotation with upward direction
+       
         transform.rotation = Quaternion.LookRotation(dirToCamera, Vector3.up);
     }
 

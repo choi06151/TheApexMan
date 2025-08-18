@@ -52,7 +52,7 @@ public class WarningMaker : MonoBehaviour
                         return;
                     }
 
-                    // 👇 월드 기준 → 카메라의 로컬 좌표계로 변환
+                   //월드 좌표를 카메라 기준 좌표로 변환한다
                     Vector3 localDir = cam.InverseTransformDirection(toEnemy).normalized;
 
                     float xVal = Mathf.Clamp(localDir.x, -1f, 1f);

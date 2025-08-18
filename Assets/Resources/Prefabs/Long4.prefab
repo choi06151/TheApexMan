@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 994520091893422980}
   - component: {fileID: 6409123007621210861}
   m_Layer: 6
-  m_Name: LongSword4
+  m_Name: Long4
   m_TagString: PlayerWeapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

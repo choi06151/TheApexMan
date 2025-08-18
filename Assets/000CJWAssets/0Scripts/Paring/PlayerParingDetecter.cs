@@ -6,20 +6,20 @@ using UnityEngine;
 
 public class PlayerParingDetecter : MonoBehaviour
 {
-    public GameObject successVfx;
-    public Transform handler;
-    private IStunable Istunable;
-    public IDamageable Damageable=>Idamageable;
     
-    private IDamageable Idamageable;
-    private IJudgeAttackable iJudgeAttackable;
+    public Transform handler;
+    private IStunable _Istunable;
+    public IDamageable Damageable=>_Idamageable;
+    
+    private IDamageable _Idamageable;
+    private IJudgeAttackable _iJudgeAttackable;
     // Start is called before the first frame update
 
     private void Awake()
     {
-        Istunable=handler.GetComponent<IStunable>();
-        Idamageable=handler.GetComponent<IDamageable>();
-        iJudgeAttackable=handler.GetComponent<IJudgeAttackable>();
+        _Istunable=handler.GetComponent<IStunable>();
+        _Idamageable=handler.GetComponent<IDamageable>();
+        _iJudgeAttackable=handler.GetComponent<IJudgeAttackable>();
     }
 
     void Start()
@@ -35,7 +35,7 @@ public class PlayerParingDetecter : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("PlayerWeapon") && iJudgeAttackable.IsAttacking)
+        if (other.CompareTag("PlayerWeapon") && _iJudgeAttackable.IsAttacking)
         {
             PlayerStatus.instance.damageController.OnParingSuccess();
             SoundManager.Instance.PlaySound(GameManager.instance.paringSuccessSfx);
@@ -43,22 +43,27 @@ public class PlayerParingDetecter : MonoBehaviour
             Vector3 hitPoint = other.ClosestPoint(transform.position);
 
             // 이펙트 소환
-            GameObject vfx = Instantiate(successVfx, hitPoint, Quaternion.identity);
-            vfx.transform.localScale = Vector3.one * 0.7f;
+   
+            GameObject paringSuccessEffect=PoolManager.Instance.GetFromPool("ParingSuccessVFX");
+            paringSuccessEffect.transform.position = hitPoint;
+            paringSuccessEffect.transform.rotation = Quaternion.identity;
+            paringSuccessEffect.transform.localScale = Vector3.one*0.7f;
 
-            // 일정 시간 후 제거
-            Destroy(vfx, 2.0f);
+            DOVirtual.DelayedCall(2.0f, () =>
+            {
+                paringSuccessEffect.GetComponent<Poolable>().ReturnToPool();
+            });
 
             
             if (GameManager.instance.CurrentState == GameManager.GameState.WeaponSelect)//튜토리얼중이라면 
             {
                 GameManager.instance.isParingSuccess = true;
-                Idamageable.GetDamaged(999999);
+                _Idamageable.GetDamaged(999999);
                 return;
             }
             
             // 패링 성공 처리
-            Idamageable.GetDamaged(10);
+            _Idamageable.GetDamaged(10);
             PlayerStatus.instance.damageController.CalculateDamage(-10, PlayerStatus.WeaponType.LongSword,
                 WatchController.WatchType.LeftWatch, gameObject);
 
@@ -73,7 +78,7 @@ public class PlayerParingDetecter : MonoBehaviour
             // });
             
         }
-        else if (other.CompareTag("MainCamera")&&iJudgeAttackable.IsAttacking)
+        else if (other.CompareTag("MainCamera")&&_iJudgeAttackable.IsAttacking)
         {
             PlayerStatus.instance.damageController.CalculateGetDamage(10); //플레이어한테 데미지 주기
         }

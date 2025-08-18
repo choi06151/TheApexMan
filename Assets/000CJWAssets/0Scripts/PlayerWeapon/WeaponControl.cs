@@ -7,10 +7,17 @@ public class WeaponControl : MonoBehaviour
 {
     public static WeaponControl instance { get; private set; }
 
+    [Header("Weapon Equip SFX , VFX")]
     public AudioClip weaponCreateSfx;
-    public GameObject throwEffect;
-    public GameObject throwHitEffect;
+    public Vector3 leftHandVelocity { get; private set; }
+    public Vector3 rightHandVelocity { get; private set; }
     
+    [Header("Weapon Equip Location")]
+    private Vector3 _lastLeftPos;
+    private Vector3 _lastRightPos;
+
+    
+    [Header("Weapon Equip Location")]
     public GameObject leftHand;
     public GameObject rightHand;
 
@@ -21,20 +28,12 @@ public class WeaponControl : MonoBehaviour
     public GameObject leftLongWordSlot;
     public GameObject rightLongWordSlot;
     
+    [Header("Current Equiped Object")]
     [SerializeField]
     private GameObject _leftSpawnedWeapon;
     [SerializeField]
     private GameObject _rightSpawnedWeapon;
-
- 
-
-  
-    public Vector3 leftHandVelocity { get; private set; }
-    public Vector3 rightHandVelocity { get; private set; }
     
-    private Vector3 _lastLeftPos;
-    private Vector3 _lastRightPos;
-
     
     private void Awake()
     {
@@ -44,8 +43,6 @@ public class WeaponControl : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
-        
         
         instance = this;
 
@@ -162,6 +159,8 @@ public class WeaponControl : MonoBehaviour
         if (isLeftHand) //왼손 무기 생성일때
         {
             
+            //_leftSpawnedWeapon=PoolManager.Instance.GetFromPool(data.prefab.name);
+            
             _leftSpawnedWeapon = Instantiate(data.prefab);
 
             if (type == PlayerStatus.WeaponType.ThrowObject)// 부모 설정
@@ -199,9 +198,9 @@ public class WeaponControl : MonoBehaviour
         }
         else //오른손 무기 생성일때
         {
+            
+            //_rightSpawnedWeapon=PoolManager.Instance.GetFromPool(data.prefab.name);
             _rightSpawnedWeapon = Instantiate(data.prefab);
-            
-            
             if (type == PlayerStatus.WeaponType.ThrowObject)// 부모 설정
             {
                 _rightSpawnedWeapon.transform.SetParent(rightThrowObjectSlot.transform);

@@ -8,7 +8,7 @@ public class SceneMeshCutterApplier : MonoBehaviour
     public Material barrierMaterial;
     public Material brokenMaterial;
     private Vector3 brokenScale = new Vector3(0.1f, 0.1f, 0.1f);
-    public Mesh brokenMesh;  // ✅ 추가된 부서진 Mesh
+    public Mesh brokenMesh; 
     public float explosionForce = 150f;
     public float explosionRadius = 1.5f;
     public float upwardsModifier = 0.2f;
@@ -33,7 +33,7 @@ public class SceneMeshCutterApplier : MonoBehaviour
 
         GameObject cube = other.gameObject;
         Destroy(cube.GetComponent<NavMeshObstacle>());
-        // ✅ 복제 생성
+       
         GameObject replica = GameObject.CreatePrimitive(PrimitiveType.Cube);
         replica.transform.position = cube.transform.position;
         replica.transform.rotation = cube.transform.rotation;
@@ -46,8 +46,7 @@ public class SceneMeshCutterApplier : MonoBehaviour
         {
             copyMesh.mesh = origMesh.mesh;
         }
-
-        // ✅ 메터리얼 비활성화 (투명)
+        
         Renderer rend = replica.GetComponent<Renderer>();
         if (rend != null)
         {
@@ -55,16 +54,14 @@ public class SceneMeshCutterApplier : MonoBehaviour
             rend.enabled = false; // 완전히 안 보이게
         }
 
-        // ✅ Collider만 유지, 충돌용
+       
         Collider col = replica.GetComponent<Collider>();
         if (col != null)
         {
             Destroy(col);
         }
 
-        // ✅ Rigidbody 없이 고정 상태 유지
-
-        // ✅ 리스트에 저장
+        
         SceneCubeReplica info = new SceneCubeReplica
         {
             replicaObject = replica,
@@ -75,19 +72,18 @@ public class SceneMeshCutterApplier : MonoBehaviour
 
         replicaCubes.Add(info);
 
-        // 👇 원본 큐브 파괴 처리 -------------------------
+  
 
-        // 1. Rigidbody
         Rigidbody rb = cube.AddComponent<Rigidbody>();
         rb.mass = 0.5f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
-        // 2. Collider
+     
         Collider origCol = cube.GetComponent<Collider>();
         if (origCol != null)
             origCol.isTrigger = false;
 
-        // 3. 머티리얼
+      
         if (brokenMaterial != null)
         {
             Renderer renderer = cube.GetComponent<Renderer>();

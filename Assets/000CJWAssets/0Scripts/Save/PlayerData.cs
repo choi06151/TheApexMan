@@ -12,13 +12,12 @@ public class PlayerData
         public GameManager.GameDifficulty difficulty;
         public int stage;
     }
-
-    // ✅ Dictionary 대신 직렬화 가능한 List
+    
     public List<ClearedStageEntry> clearedStages = new List<ClearedStageEntry>();
 
     public float allPlayTime;
 
-    // WeaponData를 직접 저장하면 JSON 직렬화가 힘드니 이름(ID)만 저장
+
     public List<string> collectedWeapons = new List<string>();
 
     public int SeletedShortL;

@@ -7,7 +7,7 @@ public class HandUIWeapon : MonoBehaviour
 {
     public PlayerStatus.WeaponType weaponType;
     public WatchController.WatchType handLocation;
-    private MeshFilter renderer;
+    private MeshFilter _renderer;
     
     // Start is called before the first frame update
     void Start()
@@ -30,21 +30,21 @@ public class HandUIWeapon : MonoBehaviour
         if (newMesh != null)
         {
             
-            if (renderer != null)
+            if (_renderer != null)
             {
-                renderer.mesh = newMesh;
+                _renderer.mesh = newMesh;
                 ApplyDisplayOffset(PlayerStatus.instance.GetWeaponData(handLocation,weaponType));
             }
             else
             {
-                renderer=GetComponent<MeshFilter>();
+                _renderer=GetComponent<MeshFilter>();
                
                 UpdateRenderer();
             }
         }
         else
         {
-            Debug.Log("NULL");
+            
         }
     }
     

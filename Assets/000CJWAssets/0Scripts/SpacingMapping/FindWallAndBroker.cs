@@ -32,7 +32,7 @@ public class FindWallAndBroker : MonoBehaviour
     [SerializeField] private List<GameObject> _spawnedObjects;
     public static FindWallAndBroker Instance { get; private set; }
 
-    
+    public SpaceMappingController spaceMappingController; 
     public EnemySpawner enemySpawner; 
     
     private void Awake()
@@ -80,7 +80,7 @@ public class FindWallAndBroker : MonoBehaviour
                 finalPos.y = -0.2f;
                 Quaternion rot = Quaternion.LookRotation(-normal);
 
-                // 👇 코루틴으로 벽 폭발 시퀀스 실행
+               
                 StartCoroutine(HandleWallBreak(finalPos, rot));
                 WarningMaker.Instance.NotifyWarning(gameObject);
                 spawned++;
@@ -185,8 +185,7 @@ public class FindWallAndBroker : MonoBehaviour
         seq.AppendInterval(0.5f);
         seq.Append(platform.transform.DOMove(targetPos, 2f).SetEase(Ease.OutCubic));
         seq.Join(platform.transform.DOLookAt(playerPos, 2f, AxisConstraint.Y).SetEase(Ease.OutCubic));
-
-        // ✅ 도착 후 적 내리기 + NavMeshAgent 활성화
+        
         seq.AppendCallback(() =>
         {
             foreach (var enemy in _spawnedObjects)

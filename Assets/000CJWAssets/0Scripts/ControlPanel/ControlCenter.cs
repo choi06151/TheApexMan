@@ -120,7 +120,7 @@ public class ControlCenter : MonoBehaviour
         DialogueText.Instance.ShowDialogue(3);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.MappingLoading); //디스플레이변경
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Nothing);//키보드변경
-        SpaceMappingController.Instance.MakeMRRoom();//방생성 시작
+        FindWallAndBroker.Instance.spaceMappingController.MakeMRRoom();
     }
 
     public void DefualtUIOn() //기본 UIOn
@@ -157,14 +157,14 @@ public class ControlCenter : MonoBehaviour
     {
         GameManager.instance.SetState(GameManager.GameState.WeaponSelect);
         DisplayControl.Instance.ChangeDisplay(DisplayControl.PanelType.Tutorial);
-        SpaceMappingController.Instance.SwitchAllCubes(false);
+        FindWallAndBroker.Instance.spaceMappingController.SwitchAllCubes(false);
         DialogueText.Instance.ShowDialogue(19);//20~25IDX //튜토리얼 스타트 
         DynamicButtonController.Instance.SwitchStatus(DynamicButtonController.PadType.Armory);
     }
 
     public void CloseTutorial() // 튜토리얼이 시작될때 등장한 적이나 모든것들파괴
     {
-        SpaceMappingController.Instance.SwitchAllCubes(true);
+        FindWallAndBroker.Instance.spaceMappingController.SwitchAllCubes(true);
         DialogueText.Instance.StopDialogue();
     }
     public void LogoutConfirm()
@@ -176,8 +176,7 @@ public class ControlCenter : MonoBehaviour
     public void SelectLogout() // 로그아웃선택
     {
         GameManager.instance.DataUseEnd();
-        SpaceMappingController.Instance.RemoveMRRoom();
-       
+        FindWallAndBroker.Instance.spaceMappingController.RemoveMRRoom();
     }
 
     public void ConfirmDeleteData()

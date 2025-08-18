@@ -7993,7 +7993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enemy1Datas:
-  - {fileID: 11400000, guid: 6fba4a3a9cca9e9418039a772a2b2956, type: 2}
+  - {fileID: 11400000, guid: 6d0bc0db794deb24ba5b886c70cfc83e, type: 2}
   - {fileID: 11400000, guid: 201dfa4351ca35747b8c05140344c3ee, type: 2}
   - {fileID: 11400000, guid: e0fd621124124a7498e877edf056176f, type: 2}
   _enemy2Datas:
@@ -23893,6 +23893,7 @@ MonoBehaviour:
   - {fileID: 871351197}
   - {fileID: 468330900}
   _spawnedObjects: []
+  spaceMappingController: {fileID: 1611502390}
   enemySpawner: {fileID: 177799625}
 --- !u!1 &170082149
 GameObject:
@@ -53808,7 +53809,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443352944}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -53863,7 +53864,8 @@ Transform:
   m_LocalPosition: {x: -0.0000036271683, y: -0.049995307, z: 0.19999865}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2120242459}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &443352948
@@ -54135,18 +54137,9 @@ MonoBehaviour:
     spawnInterval: 0
     enemyIdx: 07000000
   currentStage: 1
-  boss1Data: {fileID: 0}
-  boss2Data: {fileID: 0}
-  enemy1Data: {fileID: 0}
-  enemy2Data: {fileID: 0}
-  enemy3Data: {fileID: 0}
-  enemy4Data: {fileID: 0}
-  enemy6Data: {fileID: 0}
   isParingSuccess: 0
   isTraitUiQuestOn: 0
   isTraitUiOn: 0
-  slashVFX: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889,
-    type: 3}
   currentplayerData:
     clearedStages: []
     allPlayTime: 0
@@ -54183,6 +54176,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3424444f983354a45ab6cdc3f4ededb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _gameSave:
+    slots:
+    - clearedStages: []
+      allPlayTime: 0
+      collectedWeapons: []
+      SeletedShortL: 0
+      SeletedShortR: 0
+      SeletedThrowL: 0
+      SeletedThrowR: 0
+      SeletedLong: 0
+    - clearedStages: []
+      allPlayTime: 0
+      collectedWeapons: []
+      SeletedShortL: 0
+      SeletedShortR: 0
+      SeletedThrowL: 0
+      SeletedThrowR: 0
+      SeletedLong: 0
+    - clearedStages: []
+      allPlayTime: 0
+      collectedWeapons: []
+      SeletedShortL: 0
+      SeletedShortR: 0
+      SeletedThrowL: 0
+      SeletedThrowR: 0
+      SeletedLong: 0
+  _savePath: 
 --- !u!114 &443352957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115696,12 +115716,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef42413a7fca57947b1765ed984641f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  paringPrefab: {fileID: 6811060780871579468, guid: 68876c0092315274e90e5acaaa5340dc,
-    type: 3}
-  bulletParingPrefab: {fileID: 6811060780871579468, guid: 415962d8a1920fd42a5e343a29fb29e3,
-    type: 3}
-  circleParingPrefab: {fileID: 7239689419182825223, guid: 1936ed9a29033d749ba44668120c8e8a,
-    type: 3}
 --- !u!4 &906483341
 Transform:
   m_ObjectHideFlags: 0
@@ -169145,7 +169159,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vfxSlot: {fileID: 1937953405}
-  vfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347, type: 3}
   watchType: 0
   leftWatch: {fileID: 1327942419}
   rightWatch: {fileID: 1468966699}
@@ -187822,7 +187835,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vfxSlot: {fileID: 1475267722}
-  vfx: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347, type: 3}
   watchType: 1
   leftWatch: {fileID: 1327942419}
   rightWatch: {fileID: 1468966699}
@@ -206946,13 +206958,13 @@ MonoBehaviour:
     type: 3}
   afterConnectBackGround: {fileID: 66300023}
   beforeConnectBackGround: {fileID: 1917444518}
+  generateOnStart: 0
   cubeSize: 0.2
   cubeMaterial: {fileID: 2100000, guid: b74efa4663b1a9c458f8ee0f0bd6c2d1, type: 2}
-  generateOnStart: 0
-  GenerateBar: {fileID: 1383768689}
   loadingContext: {fileID: 387516854}
   loadingCompleteContext: {fileID: 931222221}
   loadingCircleAnimator: {fileID: 2125978319}
+  GenerateBar: {fileID: 1383768689}
 --- !u!4 &1611721003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030976393, guid: abc00000000015427300739328684862,
@@ -221624,10 +221636,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponCreateSfx: {fileID: 8300000, guid: 2f0ff11193530a0469bcbce8cfe5d548, type: 3}
-  throwEffect: {fileID: 3473529909581181512, guid: bc142210df3ec4545a4e3e1f21e00da7,
-    type: 3}
-  throwHitEffect: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347,
-    type: 3}
   leftHand: {fileID: 856022269}
   rightHand: {fileID: 168621754}
   leftThrowObjectSlot: {fileID: 1946914806}
@@ -273949,6 +273957,50 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: abc00000000009400537599012663651, type: 3}
+--- !u!1 &2120242458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2120242459}
+  - component: {fileID: 2120242460}
+  m_Layer: 0
+  m_Name: PoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2120242459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120242458}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 443352947}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2120242460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120242458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42f965828024fd14ca6c5c9874889ac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2120500727
 GameObject:
   m_ObjectHideFlags: 0

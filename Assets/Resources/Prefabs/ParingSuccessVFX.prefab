@@ -9806,7 +9806,7 @@ GameObject:
   - component: {fileID: 8837642355254070977}
   - component: {fileID: 3282742276812559341}
   m_Layer: 0
-  m_Name: Hit_1_Red
+  m_Name: ParingSuccessVFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

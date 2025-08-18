@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -35,8 +36,18 @@ public class BulletDetecter : MonoBehaviour
             if (hit.CompareTag("PlayerWeapon"))
             {
                 SoundManager.Instance.PlaySound(GameManager.instance.paringSuccessSfx);
-                GameObject vfx = Instantiate(successVfx, hit.transform.position, Quaternion.identity);  
-                Destroy(vfx, 0.7f);
+          
+                GameObject paringSuccessEffect=PoolManager.Instance.GetFromPool("BulletParingSuccessVFX");
+                paringSuccessEffect.transform.localScale = Vector3.one * 0.7f;
+                paringSuccessEffect.transform.position = hit.transform.position;
+                paringSuccessEffect.transform.rotation = Quaternion.identity;
+
+                DOVirtual.DelayedCall(0.7f, () =>
+                {
+                    paringSuccessEffect.GetComponent<Poolable>().ReturnToPool();
+                });
+                
+               
                 return;
                 
             }

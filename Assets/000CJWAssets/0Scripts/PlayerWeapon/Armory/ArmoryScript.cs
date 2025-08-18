@@ -9,13 +9,16 @@ public class ArmoryScript : MonoBehaviour
 {
     public static ArmoryScript instance { get; private set; }
 
+    [Header("SFX")]
     public AudioClip openArmorySfx;
     public AudioClip closeArmorySfx;
 
-    [Header("현재 소유한 무기종류")] public List<WeaponData> longSwords;
+    [Header("Weapons in Data")] 
+    public List<WeaponData> longSwords;
     public List<WeaponData> shortSwords;
     public List<WeaponData> throwObjects;
 
+    [Header("weapon Database")] 
     private Dictionary<string, WeaponData> weaponDB = new Dictionary<string, WeaponData>();
 
     [SerializeField] private List<GameObject> allWeaponCreator;

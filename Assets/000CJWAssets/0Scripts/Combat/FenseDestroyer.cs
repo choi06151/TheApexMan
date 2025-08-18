@@ -33,9 +33,6 @@ public class FenseDestroyer : MonoBehaviour
                 fenceRb.AddForce(forceDir * forcePower, ForceMode.Impulse);
 
              
-                Debug.DrawRay(other.transform.position, forceDir * 2, Color.green, 2f);
-                Debug.Log($"Fence에 Force {forceDir * forcePower} 적용");
-
                 Destroy(other.gameObject, 1f);
             }
         }

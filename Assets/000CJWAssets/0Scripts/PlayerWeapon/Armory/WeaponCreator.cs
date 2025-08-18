@@ -5,28 +5,36 @@ using UnityEngine;
 public class WeaponCreator : MonoBehaviour
 {
     public DisplayWeapon displayWeapon;
-    private Transform playerCamera;
-    private Vector3 originPosition;
-    public float moveSpeed = 2f;
-    private float moveDistance = 0.7f;
+    
+    [Header("Setting")]
+    [SerializeField]
+    private Transform _playerCamera;
+    [SerializeField]
+    private Vector3 _originPosition;
+    [SerializeField]
+    private float _moveSpeed = 2f;
+    [SerializeField]
+    private float _moveDistance = 0.7f;
+    [SerializeField]
     private bool _isPlayerHave;
     [SerializeField]
+    private bool _hasTargetPos = false;
+    [SerializeField]
+    private Vector3 _triggeredTargetPos;
+    [Header("WeaponSet")]
     private WeaponData myData;
-
-    public Material originMaterial;
     public Material holoMaterial;
     public GameObject ableVFX;//무기가 불가능할때 생기는 안개
     public GameObject disableVFX;//무기가 불가능할때 생기는 안개
     public Renderer weaponRenderer; //무기의 랜더러  
     public DisPlayWeaponInteract displayInteract;
-    private bool isTriggered = false;
-    private bool hasTargetPos = false;
-    private Vector3 triggeredTargetPos;
+    
+
     // Start is called before the first frame update
     void Start()
     {
-        playerCamera = Camera.main.transform;
-        originPosition = transform.position;
+        _playerCamera = Camera.main.transform;
+        _originPosition = transform.position;
         InitSetting();
     }
  
@@ -35,32 +43,32 @@ public class WeaponCreator : MonoBehaviour
 
     void Update()
     {
-        Vector3 dirToWeapon = (transform.position - playerCamera.position).normalized;
-        float dot = Vector3.Dot(playerCamera.forward, dirToWeapon);
+        Vector3 dirToWeapon = (transform.position - _playerCamera.position).normalized;
+        float dot = Vector3.Dot(_playerCamera.forward, dirToWeapon);
 
         if (dot > 0.8f) // 플레이어가 바라보기 시작했을 때
         {
-            if (!hasTargetPos && dot > 0.99f)
+            if (!_hasTargetPos && dot > 0.99f)
             {
                 // dot이 거의 1일 때만 이동 목표 위치 기록
-                triggeredTargetPos = playerCamera.position + playerCamera.forward.normalized * moveDistance;
-                hasTargetPos = true;
+                _triggeredTargetPos = _playerCamera.position + _playerCamera.forward.normalized * _moveDistance;
+                _hasTargetPos = true;
             }
 
-            if (hasTargetPos)
+            if (_hasTargetPos)
             {
                 displayWeapon.enabled = false;
-                transform.position = Vector3.Lerp(transform.position, triggeredTargetPos, Time.deltaTime * moveSpeed);
+                transform.position = Vector3.Lerp(transform.position,_triggeredTargetPos, Time.deltaTime * _moveSpeed);
             }
         }
         else
         {
-            transform.position = Vector3.Lerp(transform.position, originPosition, Time.deltaTime * moveSpeed);
+            transform.position = Vector3.Lerp(transform.position, _originPosition, Time.deltaTime * _moveSpeed);
 
-            if (transform.position == originPosition)
+            if (transform.position == _originPosition)
             {
                 displayWeapon.enabled = true;
-                hasTargetPos = false; // 원위치에서 초기화
+                _hasTargetPos = false; // 원위치에서 초기화
             }
         }
     }
@@ -192,8 +200,8 @@ public class WeaponCreator : MonoBehaviour
     
     private bool IsPlayerLookingAtMe()
     {
-        Vector3 dirToWeapon = (transform.position - playerCamera.position).normalized;
-        float dot = Vector3.Dot(playerCamera.forward, dirToWeapon);
+        Vector3 dirToWeapon = (transform.position - _playerCamera.position).normalized;
+        float dot = Vector3.Dot(_playerCamera.forward, dirToWeapon);
         return dot > 0.98f; // 1에 가까울수록 정면, 0.7 정도면 약간 시야에 들어올 때
     }
 

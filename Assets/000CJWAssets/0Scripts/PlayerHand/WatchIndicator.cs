@@ -1,11 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 public class WatchIndicator : MonoBehaviour
 {
     public Transform vfxSlot;
-    public GameObject vfx;
     public WatchController.WatchType watchType;
     
     public LeftWatch leftWatch;
@@ -27,8 +27,15 @@ public class WatchIndicator : MonoBehaviour
     
     public void MakeVFX()
     {
-        GameObject makedVfx=Instantiate(vfx,vfxSlot.localPosition,vfxSlot.rotation);
-        Destroy(makedVfx,1f);
+        GameObject makeEffect=PoolManager.Instance.GetFromPool("ThrowHitVFX");
+        makeEffect.transform.position=vfxSlot.localPosition;
+        makeEffect.transform.rotation=vfxSlot.rotation;
+
+        DOVirtual.DelayedCall(1, () =>
+        {
+            makeEffect.GetComponent<Poolable>().ReturnToPool();
+        });
+        
     }
 
     public void GetChip(ChipCreator.ChipType InputChip) // 해당 특성 획득

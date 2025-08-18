@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 public class ThrowObjectControll : MonoBehaviour
@@ -9,6 +10,7 @@ public class ThrowObjectControll : MonoBehaviour
     private Transform _target;
     private bool _isOnHomingMode;
     private Rigidbody _rb;
+    private GameObject _throwEffect;
     
     public float homingRadius = 4.5f;
     public float baseHomingStrength = 10f;  // 기본값
@@ -20,7 +22,10 @@ public class ThrowObjectControll : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-     Destroy(gameObject,5);   
+        DOVirtual.DelayedCall(5f, () =>
+        {
+            DestroySelf();
+        });
     }
 
     // Update is called once per frame
@@ -66,7 +71,7 @@ public class ThrowObjectControll : MonoBehaviour
             float adjustedHomingStrength = Mathf.Lerp(maxStrength, minStrength, speed / maxSpeed); 
             
             _rb.velocity = Vector3.Lerp(_rb.velocity, direction * speed, Time.deltaTime * adjustedHomingStrength);
-            // 또는 rb.AddForce(...) 방식도 가능
+            
         }
     }
 
@@ -92,7 +97,12 @@ public class ThrowObjectControll : MonoBehaviour
         _rb.angularVelocity= transform.forward * 30;
         
         
-        Instantiate(WeaponControl.instance.throwEffect, transform.position, transform.rotation, transform);
+        _throwEffect = PoolManager.Instance.GetFromPool("ThrowVFX");
+        _throwEffect.transform.SetParent(transform);
+        _throwEffect.transform.localPosition = Vector3.zero;
+        _throwEffect.transform.localRotation = Quaternion.identity; 
+        
+        
         _isOnHomingMode = true;
 
 
@@ -102,15 +112,32 @@ public class ThrowObjectControll : MonoBehaviour
     public void OnCollisionEnter(Collision  collision)
     {
         
-        Debug.Log(collision.gameObject.name);
         if (collision.gameObject.CompareTag("Enemy"))
         {
             SoundManager.Instance.PlaySound(GameManager.instance.throwHitSfx);// 적에게 피격 소리 
             ContactPoint contact = collision.contacts[0]; 
-            GameObject hitEffect=Instantiate(WeaponControl.instance.throwHitEffect, contact.point, Quaternion.LookRotation(contact.normal));
-            Destroy(hitEffect,1);//히트 판정 2초후 알아서 삭제
+            
+            
+            var throwHitEffect= PoolManager.Instance.GetFromPool("ThrowHitVFX");
+            throwHitEffect.transform.position = contact.point;
+            throwHitEffect.transform.rotation = Quaternion.LookRotation(contact.normal);
+            DOVirtual.DelayedCall(1f, () =>
+            {
+                throwHitEffect.GetComponent<Poolable>().ReturnToPool();
+            });
+
+            
             GetComponent<WeaponDamageTag>().StartDamageCal(collision.gameObject,1);
-            Destroy(gameObject);
+
+            DestroySelf();
         }
+    }
+
+
+
+    private void DestroySelf()
+    {
+        _throwEffect.GetComponent<Poolable>().ReturnToPool();
+        Destroy(gameObject);
     }
 }

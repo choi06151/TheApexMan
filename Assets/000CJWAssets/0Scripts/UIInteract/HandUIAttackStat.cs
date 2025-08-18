@@ -24,17 +24,7 @@ public class HandUIAttackStat : MonoBehaviour
 
     public void UpdateText()
     {
-
-        if (text == null)
-        {
-            Debug.Log(textType);
-            Debug.Log(handLocation);
-            Debug.Log("존재하지안습니다");
-        }
-        else
-        {
-            Debug.Log("업데이트 완료");
-        }
+        
         text.text="Attack:"+PlayerStatus.instance.GetCaledDamage(handLocation, textType);
     }
 }

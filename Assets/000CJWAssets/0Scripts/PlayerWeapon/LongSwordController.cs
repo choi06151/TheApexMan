@@ -8,8 +8,7 @@ public class LongSwordController : MonoBehaviour
     private Transform _leftHand;
     private Transform _rightHand;
 
-    public float currentSpeed { get; private set; }
-        
+    private float _currentSpeed; 
     private Transform _mainHand;
     private Transform _subHand;
     private bool _isActive;
@@ -81,41 +80,47 @@ public class LongSwordController : MonoBehaviour
                     }
                 }
                 
-                
-                
-    
                     Quaternion hitRotation = transform.rotation;
     
     
                     DOVirtual.DelayedCall(0.01f, () =>
                     {
                         SoundManager.Instance.PlaySound(GameManager.instance.knifeSlashSfx,0.2f);
-                        GameObject hit = Instantiate(GameManager.instance.slashVFX, gameObject.transform.position, hitRotation);
-                     
-                        hit.transform.localScale = Vector3.zero;
+                        
+                        var slashEffect=PoolManager.Instance.GetFromPool("SlashVFX");
+                        slashEffect.transform.position=transform.position;
+                        slashEffect.transform.rotation=hitRotation;
                         
                         float speedScale;
                         
                         if (_MainHandLoc)
                         {
-                           speedScale = hand.leftVelocity*0.06f;
+                            speedScale = hand.leftVelocity*0.06f;
                         }
                         else
                         {
                             speedScale = hand.rightVelocity*0.06f;
                         }
-    
-                        currentSpeed=speedScale;
-                        hit.transform.DOScale(Vector3.one * speedScale, 0.2f); // 1.2
-    
-    
-    
+                        
+                        
+                        _currentSpeed=speedScale;
+                        slashEffect.transform
+                            .DOScale(Vector3.one * speedScale, 1f)
+                            .OnComplete(()=>
+                        {
+                            slashEffect.GetComponent<Poolable>().ReturnToPool();
+                        });
+
+
+
+
+
                     });
     
     
     
     
-                    GetComponent<WeaponDamageTag>().StartDamageCal(other.gameObject, currentSpeed);
+                    GetComponent<WeaponDamageTag>().StartDamageCal(other.gameObject, _currentSpeed);
                 
             }
         }
